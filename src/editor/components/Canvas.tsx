@@ -408,13 +408,13 @@ export function Canvas() {
   const css = useMemo(
     () =>
       compileStyles(doc.elements, compilerConfig(breakpoints), {
-        mode: 'container',
-        containerName: 'avb-canvas',
+        mode: 'device',
+        device,
         hiddenDeclaration: preview ? 'display:none!important' : 'opacity:.35;outline:1px dashed #94a3b8',
         pageStyle: doc.settings.pageStyle,
         pageSelector: `.avb-doc-${postId}`,
       }),
-    [doc.elements, doc.settings.pageStyle, breakpoints, postId, preview],
+    [doc.elements, doc.settings.pageStyle, breakpoints, postId, preview, device],
   );
 
   const width = device === 'desktop' ? undefined : DEVICE_WIDTHS[device];
@@ -526,7 +526,7 @@ export function Canvas() {
   return (
     <div className={`avb-canvas-scroll${preview ? ' is-preview' : ''}`} ref={setScroller} data-device={device}>
       <div className="avb-canvas-frame" style={{ width: width ? width : '100%', transform: zoom !== 1 ? `scale(${zoom})` : undefined }}>
-        <div className="avb-canvas-viewport" onClickCapture={preview ? undefined : undefined}>
+        <div className="avb-canvas-viewport">
           <style>{css + componentCss}</style>
           <div
             ref={rootRef}

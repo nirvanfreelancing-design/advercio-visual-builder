@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "type": "page",
+  "settings": { "layout": "full-width", "hideTitle": true },
+  "elements": [
+    {
+      "id": "vhero001", "type": "container", "props": { "contentWidth": "boxed", "tag": "section" },
+      "style": { "desktop": { "display": "flex", "flexDirection": "column", "gap": "16px", "padding": "64px 24px", "backgroundColor": "#0f172a" }, "mobile": { "padding": "32px 16px" } },
+      "children": [
+        { "id": "vhead001", "type": "heading", "props": { "text": "आपका स्वागत है — Welcome to a deliberately long bilingual headline that must wrap gracefully on every device", "tag": "h1" }, "style": { "desktop": { "color": "#ffffff", "fontSize": "48px", "lineHeight": "1.15" }, "tablet": { "fontSize": "36px" }, "mobile": { "fontSize": "28px" } } },
+        { "id": "vtext001", "type": "text", "props": { "content": "<p>हिन्दी और English दोनों भाषाओं में लंबा पाठ: Supercalifragilisticexpialidocious-unbroken-tokens-should-not-overflow-the-viewport-at-all and देवनागरी संयुक्ताक्षर क्ष त्र ज्ञ श्र must render correctly.</p>" }, "style": { "desktop": { "color": "#cbd5e1", "fontSize": "18px" } } },
+        { "id": "vbtn0001", "type": "button", "props": { "text": "शुरू करें / Get started", "link": { "url": "#start" } }, "style": { "desktop": { "btnBg": "#f59e0b", "btnColor": "#111827" } } }
+      ]
+    },
+    {
+      "id": "vgrid001", "type": "container", "props": { "contentWidth": "boxed" },
+      "style": { "desktop": { "display": "grid", "gridTemplateColumns": "repeat(3, minmax(0, 1fr))", "gap": "24px", "padding": "48px 24px" }, "tablet": { "gridTemplateColumns": "repeat(2, minmax(0, 1fr))" }, "mobile": { "gridTemplateColumns": "1fr", "padding": "24px 16px" } },
+      "children": [
+        { "id": "vcard001", "type": "container", "props": {}, "style": { "desktop": { "display": "flex", "flexDirection": "column", "gap": "8px", "padding": "20px", "backgroundColor": "#f1f5f9", "borderRadius": "12px" } }, "children": [
+          { "id": "vch00001", "type": "heading", "props": { "text": "पहला कार्ड — First card", "tag": "h3" }, "style": {} },
+          { "id": "vct00001", "type": "text", "props": { "content": "<p>Nested container inside a grid, with mixed हिन्दी text.</p>" }, "style": {} }
+        ] },
+        { "id": "vcard002", "type": "container", "props": {}, "style": { "desktop": { "display": "flex", "flexDirection": "column", "gap": "8px", "padding": "20px", "backgroundColor": "#f1f5f9", "borderRadius": "12px" } }, "children": [
+          { "id": "vch00002", "type": "heading", "props": { "text": "Second card with an exceptionally long title that wraps several lines", "tag": "h3" }, "style": {} },
+          { "id": "vin00001", "type": "container", "props": {}, "style": { "desktop": { "display": "flex", "flexDirection": "row", "gap": "8px", "flexWrap": "wrap" } }, "children": [
+            { "id": "vbtn0002", "type": "button", "props": { "text": "एक", "variant": "outline" }, "style": {} },
+            { "id": "vbtn0003", "type": "button", "props": { "text": "Two", "variant": "ghost" }, "style": {} }
+          ] }
+        ] },
+        { "id": "vcard003", "type": "container", "props": {}, "style": { "desktop": { "display": "flex", "flexDirection": "column", "gap": "8px", "padding": "20px", "backgroundColor": "#f1f5f9", "borderRadius": "12px" } }, "children": [
+          { "id": "vch00003", "type": "heading", "props": { "text": "तीसरा", "tag": "h3" }, "style": {} },
+          { "id": "vct00003", "type": "text", "props": { "content": "<p>Hidden on mobile: this card disappears below 768px.</p>" }, "style": {} }
+        ], "advanced": { "hideOn": ["mobile"] } }
+      ]
+    }
+  ]
+}

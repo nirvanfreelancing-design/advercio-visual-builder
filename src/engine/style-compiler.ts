@@ -15,7 +15,14 @@ export interface CompilerConfig {
   containers: Record<string, boolean>;
 }
 
-export type QueryMode = 'media' | 'container';
+/**
+ * media: frontend (viewport media queries).
+ * container: container queries on a named container.
+ * device: the editor canvas; emits exactly the cascade of one device
+ *   (desktop -> laptop -> tablet -> mobile) without any query, so the canvas
+ *   shows the selected device regardless of how wide the editor window is.
+ */
+export type QueryMode = 'media' | 'container' | 'device';
 
 const BLOCK = /[;{}<>\\`]|\/\*|expression|javascript:|@import|behavior/i;
 const regexCache = new Map<string, RegExp>();
@@ -74,6 +81,8 @@ type Rule = [string, string[]];
 export interface CompileOptions {
   mode?: QueryMode;
   containerName?: string;
+  /** Target device for mode 'device'. */
+  device?: Device;
   /** Declaration used for elements hidden on a device (editor shows them faded). */
   hiddenDeclaration?: string;
   pageStyle?: StyleMap;
@@ -132,13 +141,21 @@ export function compileStyles(elements: ElementNode[], cfg: CompilerConfig, opts
   if (opts.pageSelector && opts.pageStyle) collectStyle(opts.pageSelector, opts.pageStyle, {}, false);
   collect(elements);
 
-  const at = opts.mode === 'container' ? `@container ${opts.containerName ?? 'avb-canvas'} ` : '@media ';
   const print = (list: Rule[] = []) => list.map(([s, d]) => `${s}{${d.join(';')}}`).join('');
+  const hiddenDecl = opts.hiddenDeclaration ?? 'display:none!important';
+  if (opts.mode === 'device') {
+    const target = opts.device ?? 'desktop';
+    const order: Device[] = ['desktop', 'laptop', 'tablet', 'mobile'];
+    let out = print(rules.desktop) + print(rules.hover);
+    for (const d of order.slice(1, order.indexOf(target) + 1)) out += print(rules[d]);
+    if (hidden[target]?.length) out += `${hidden[target]!.join(',')}{${hiddenDecl}}`;
+    return out;
+  }
+  const at = opts.mode === 'container' ? `@container ${opts.containerName ?? 'avb-canvas'} ` : '@media ';
   let css = print(rules.desktop) + print(rules.hover);
   for (const d of ['laptop', 'tablet', 'mobile'] as const) {
     if (rules[d]?.length) css += `${at}${deviceQuery(d, cfg.breakpoints)}{${print(rules[d])}}`;
   }
-  const hiddenDecl = opts.hiddenDeclaration ?? 'display:none!important';
   for (const d of ['desktop', 'laptop', 'tablet', 'mobile'] as const) {
     if (hidden[d]?.length) css += `${at}${rangeQuery(d, cfg.breakpoints)}{${hidden[d]!.join(',')}{${hiddenDecl}}}`;
   }

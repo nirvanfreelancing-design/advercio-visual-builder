@@ -29,8 +29,10 @@
 a.avb-w-container { color: inherit; text-decoration: none; }
 
 /* ------------------------------------------------------------------ text */
-.avb-heading-title { margin: 0; font-size: inherit; line-height: inherit; }
-:where(.avb-w-heading) { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.2; }
+/* Typography is set on the element wrapper; the h1-h6 inherits it so theme or
+   wp-admin heading rules (h1 { color }) can never override the user's styles. */
+.avb-heading-title { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }
+:where(.avb-w-heading) { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.2; font-weight: 600; }
 .avb-heading-title a { color: inherit; text-decoration: none; }
 .avb-text-content > :first-child { margin-block-start: 0; }
 .avb-text-content > :last-child { margin-block-end: 0; }
