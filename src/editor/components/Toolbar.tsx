@@ -31,6 +31,7 @@ function SaveIndicator() {
 export function Toolbar() {
   const device = useEditor((s) => s.device);
   const zoom = useEditor((s) => s.zoom);
+  const fit = useEditor((s) => s.fit);
   const canUndo = useEditor((s) => s.canUndo);
   const canRedo = useEditor((s) => s.canRedo);
   const post = useEditor((s) => s.post);
@@ -70,8 +71,8 @@ export function Toolbar() {
         </div>
         <div className="avb-zoom" role="group" aria-label={__('Zoom')}>
           <IconButton icon="minus" label={__('Zoom out')} onClick={() => s.set({ zoom: Math.max(0.25, Math.round((zoom - 0.1) * 10) / 10) })} disabled={zoom <= 0.25} />
-          <button type="button" className="avb-zoom-value" onClick={() => s.set({ zoom: 1 })} title={__('Reset zoom')}>
-            {Math.round(zoom * 100)}%
+          <button type="button" className="avb-zoom-value" onClick={() => s.set({ zoom: 1 })} title={fit < 1 ? __('Scaled to fit the window. Click to reset zoom.') : __('Reset zoom')}>
+            {Math.round(zoom * fit * 100)}%
           </button>
           <IconButton icon="plus" label={__('Zoom in')} onClick={() => s.set({ zoom: Math.min(2, Math.round((zoom + 0.1) * 10) / 10) })} disabled={zoom >= 2} />
         </div>

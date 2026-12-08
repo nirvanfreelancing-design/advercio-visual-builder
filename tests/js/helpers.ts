@@ -18,7 +18,7 @@ export function makeStore(doc: Partial<BuilderDocument> = {}): Store {
   testConfig();
   const state: EditorState = {
     doc: { schemaVersion: 1, type: 'page', settings: {}, elements: [], ...doc },
-    selection: [], hovered: null, device: 'desktop', zoom: 1, leftTab: 'elements', leftOpen: true, rightTab: 'content', styleState: 'normal',
+    selection: [], hovered: null, device: 'desktop', zoom: 1, fit: 1, leftTab: 'elements', leftOpen: true, rightTab: 'content', styleState: 'normal',
     saveStatus: 'saved', savedAt: null, version: 1, post: {} as EditorState['post'], settings: {} as EditorState['settings'],
     drag: null, drop: null, inlineEditing: null, toasts: [], contextMenu: null, modal: null, preview: false, canUndo: false, canRedo: false, historyTick: 0,
   };

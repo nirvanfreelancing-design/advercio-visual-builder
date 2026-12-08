@@ -434,6 +434,42 @@ export function Canvas() {
 
   const width = device === 'desktop' ? undefined : DEVICE_WIDTHS[device];
 
+  // Fit tablet/mobile canvases into the space left by the side panels: a scaled frame
+  // inside a wrapper of the scaled size, so no sideways scrollbar remains. When no
+  // scaling is needed the wrapper is display:contents and the layout is unchanged.
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [space, setSpace] = useState({ w: 0, h: 0, rtl: false });
+  const [frameHeight, setFrameHeight] = useState(0);
+  useEffect(() => {
+    if (!scroller) return;
+    const update = () => {
+      const cs = getComputedStyle(scroller);
+      setSpace({
+        w: scroller.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+        h: scroller.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+        rtl: cs.direction === 'rtl',
+      });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(scroller);
+    return () => ro.disconnect();
+  }, [scroller, device]);
+  const fit = width && space.w > 0 ? Math.min(1, Math.floor((space.w / width) * 100) / 100) : 1;
+  const scale = zoom * fit;
+  const scaled = !!width && scale !== 1;
+  useEffect(() => {
+    if (store().get().fit !== fit) store().set({ fit });
+  }, [fit]);
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !scaled) return;
+    const ro = new ResizeObserver(() => setFrameHeight(frame.offsetHeight));
+    ro.observe(frame);
+    setFrameHeight(frame.offsetHeight);
+    return () => ro.disconnect();
+  }, [scaled]);
+
   const onClick = useCallback((e: RMouseEvent) => {
     const s = store();
     if (s.get().preview) return;
@@ -540,7 +576,19 @@ export function Canvas() {
 
   return (
     <div className={`avb-canvas-scroll${preview ? ' is-preview' : ''}`} ref={setScroller} data-device={device}>
-      <div className="avb-canvas-frame" style={{ width: width ? width : '100%', transform: zoom !== 1 ? `scale(${zoom})` : undefined }}>
+      <div
+        className="avb-canvas-fit"
+        style={scaled ? { display: 'block', width: width! * scale, height: frameHeight * scale, marginInline: 'auto' } : undefined}
+      >
+      <div
+        className="avb-canvas-frame"
+        ref={frameRef}
+        style={
+          scaled
+            ? { width, transform: `scale(${scale})`, transformOrigin: space.rtl ? 'top right' : 'top left', minBlockSize: Math.max(0, space.h - 4) / scale }
+            : { width: width ? width : '100%', transform: zoom !== 1 ? `scale(${zoom})` : undefined }
+        }
+      >
         <div className="avb-canvas-viewport">
           <style>{css + componentCss}</style>
           <div
@@ -559,6 +607,7 @@ export function Canvas() {
             {doc.elements.length ? doc.elements.map((n) => <DraggableRoot key={n.id} node={n} />) : <EmptyCanvas />}
           </div>
         </div>
+      </div>
       </div>
       {!preview && <Overlay scroller={scroller} />}
     </div>

@@ -53,6 +53,7 @@ async function boot(): Promise<void> {
       hovered: null,
       device: 'desktop',
       zoom: 1,
+      fit: 1,
       leftTab: 'elements',
       leftOpen: true,
       rightTab: 'content',

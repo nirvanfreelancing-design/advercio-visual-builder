@@ -94,3 +94,40 @@ test('keyboard: copy/paste, duplicate, delete and shortcuts dialog', async ({ pa
   await page.keyboard.press('Escape');
   await expect(page.locator('.avb-modal')).toHaveCount(0);
 });
+
+test('tablet canvas is scaled to fit a narrow window, and selection still lines up', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await newBuilderPage(page);
+  await addWidget(page, 'heading');
+  await page.click('.avb-toolbar [role="radio"][title^="Tablet"]');
+  const scroller = page.locator('.avb-canvas-scroll');
+  const frame = page.locator('.avb-canvas-frame');
+  // The layout inside the canvas is the 768 px tablet layout (after the width transition).
+  await expect.poll(() => frame.evaluate((f) => f.offsetWidth)).toBe(768);
+  // No sideways scrolling; the whole 768 px device is visible, scaled down.
+  await expect.poll(() => scroller.evaluate((s) => s.scrollWidth - s.clientWidth)).toBeLessThanOrEqual(0);
+  const sBox = (await scroller.boundingBox())!;
+  const fBox = (await frame.boundingBox())!;
+  expect(fBox.x).toBeGreaterThanOrEqual(sBox.x);
+  expect(fBox.x + fBox.width).toBeLessThanOrEqual(sBox.x + sBox.width + 0.5);
+  expect(fBox.width).toBeLessThan(768);
+  // Toolbar groups must not overlap at this width (the end group used to spill over the zoom buttons).
+  const zoomIn = (await page.locator('.avb-zoom .avb-icon-btn').last().boundingBox())!;
+  const undo = (await page.locator('.avb-toolbar-end .avb-icon-btn').first().boundingBox())!;
+  expect(undo.x).toBeGreaterThanOrEqual(zoomIn.x + zoomIn.width);
+  const label = await page.locator('.avb-zoom-value').innerText();
+  expect(parseInt(label, 10)).toBeLessThan(100);
+  // Clicking the scaled heading selects it, and the selection box matches it.
+  const heading = page.locator('[data-avb-type="heading"]').first();
+  await page.keyboard.press('Escape');
+  await heading.click();
+  const hBox = (await heading.boundingBox())!;
+  const sel = (await page.locator('.avb-box--selected.is-primary').boundingBox())!;
+  expect(Math.abs(sel.x - hBox.x)).toBeLessThan(2);
+  expect(Math.abs(sel.width - hBox.width)).toBeLessThan(2);
+  // A wide window needs no scaling.
+  await page.setViewportSize({ width: 1700, height: 900 });
+  await expect(page.locator('.avb-zoom-value')).toHaveText('100%');
+  expect(errors).toEqual([]);
+});
