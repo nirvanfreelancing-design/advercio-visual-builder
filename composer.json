@@ -1,6 +1,6 @@
 {
     "name": "advercio/advercio-visual-builder",
-    "description": "Advercio Visual Builder \u2014 a visual website builder for WordPress.",
+    "description": "Advercio Visual Builder — a visual website builder for WordPress.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {
@@ -30,12 +30,5 @@
         "lint": "find advercio-visual-builder.php includes templates uninstall.php -name '*.php' -print0 | xargs -0 -n1 php -l",
         "stan": "phpstan analyse --memory-limit=1G",
         "test": "phpunit"
-    },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/phpstan/phpstan",
-            "no-api": true
-        }
-    ]
+    }
 }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Two suites:
+  - unit:        pure PHP logic with minimal WordPress function stubs (no WordPress needed).
+  - integration: runs inside a REAL WordPress install. Set AVB_WP_LOAD to the path of
+                 wp-load.php (see TESTING.md). Without it the suite is skipped, never faked.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/php/bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         failOnWarning="true"
+         failOnRisky="true">
+  <testsuites>
+    <testsuite name="unit">
+      <directory>tests/php/Unit</directory>
+    </testsuite>
+    <testsuite name="integration">
+      <directory>tests/php/Integration</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

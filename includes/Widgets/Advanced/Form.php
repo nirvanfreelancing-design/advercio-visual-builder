@@ -105,7 +105,8 @@ final class Form extends Widget {
 			$label = esc_html( (string) ( $field['label'] ?? '' ) ) . ( $req ? ' <span class="avb-required" aria-hidden="true">*</span>' : '' );
 			$ph    = '' !== ( $field['placeholder'] ?? '' ) ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '';
 			$ra    = $req ? ' required aria-required="true"' : '';
-			$width = in_array( $field['width'] ?? '100', array( '100', '50', '33' ), true ) ? $field['width'] : '100';
+			$width = (string) ( $field['width'] ?? '100' );
+			$width = in_array( $width, array( '100', '50', '33' ), true ) ? $width : '100';
 			switch ( $type ) {
 				case 'textarea':
 					$input = '<label for="' . esc_attr( $fid ) . '">' . $label . '</label><textarea id="' . esc_attr( $fid ) . '" name="' . esc_attr( $key ) . '" rows="5"' . $ph . $ra . '></textarea>';

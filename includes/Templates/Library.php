@@ -213,7 +213,8 @@ final class Library {
 			return new \WP_Error( 'avb_invalid_package', __( 'The package contains no templates or too many templates.', 'advercio-visual-builder' ), array( 'status' => 400 ) );
 		}
 		$previous                         = Controls::$allow_unfiltered_html;
-		Controls::$allow_unfiltered_html = current_user_can( 'unfiltered_html' );
+		// Imported packages are untrusted: never keep raw scripts, even for administrators.
+		Controls::$allow_unfiltered_html = false;
 		$sanitizer                        = new Sanitizer();
 		$created                          = array();
 		$errors                           = array();
