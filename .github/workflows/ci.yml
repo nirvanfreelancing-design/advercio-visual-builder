@@ -57,6 +57,8 @@ jobs:
       - name: Translation template is up to date
         run: node scripts/make-pot.mjs --check
       - run: npm run build
+      - name: Asset size budget (gzip)
+        run: npm run size
 
   compat:
     name: Runtime on PHP ${{ matrix.php }} + ${{ matrix.db }}${{ matrix.multisite && ' (multisite)' || '' }}

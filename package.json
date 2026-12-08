@@ -16,7 +16,8 @@
     "e2e": "playwright test --trace off",
     "i18n": "node scripts/make-pot.mjs",
     "e2e:update": "playwright test --trace off --update-snapshots",
-    "package": "node scripts/package.mjs"
+    "package": "node scripts/package.mjs",
+    "size": "node scripts/check-size.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
