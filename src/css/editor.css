@@ -241,6 +241,8 @@ textarea.avb-input { resize: vertical; line-height: 1.45; }
 
 /* ---------------------------------------------------------------- canvas */
 .avb-canvas-scroll { position: absolute; inset: 0; overflow: auto; padding: 24px; scroll-padding: 40px; }
+/* Tablet canvas: shrink the side padding (down to 0) before resorting to a sideways scroll. */
+.avb-canvas-scroll[data-device="tablet"] { padding-inline: clamp(0px, calc((100% - 768px) / 2), 24px); }
 .avb-canvas-frame { margin: 0 auto; transform-origin: top center; transition: width .25s ease; min-block-size: calc(100% - 4px); }
 .avb-canvas-scroll[data-device="desktop"] .avb-canvas-frame { max-inline-size: 100%; }
 .avb-canvas-viewport { container-type: inline-size; container-name: avb-canvas; background: #fff; min-block-size: calc(100vh - 52px - 48px); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06); color: #1f2937; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif; }

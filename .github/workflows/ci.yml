@@ -96,6 +96,15 @@ jobs:
       - name: Playwright visual regression (blocking)
         if: ${{ !inputs.generate_visual_baselines }}
         run: npx playwright test --trace off --project=setup --project=visual
+      # Artifact downloads are not available to every reviewer (for example, sandboxed
+      # agents), so on a visual failure the actual and diff images are also printed
+      # to the log as base64, one line per file.
+      - name: Print failing visual screenshots to the log (diagnostics)
+        if: failure()
+        run: |
+          find test-results -name '*-actual.png' -o -name '*-diff.png' | sort | while read -r f; do
+            echo "AVB-IMAGE $f $(base64 -w0 "$f")"
+          done
       - name: Generate candidate visual baselines (manual run only)
         if: ${{ inputs.generate_visual_baselines }}
         run: npx playwright test --trace off --project=setup --project=visual --update-snapshots=all
