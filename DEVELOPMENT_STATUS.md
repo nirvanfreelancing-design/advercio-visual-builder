@@ -1,6 +1,6 @@
 # Development status
 
-**Version:** 0.1.0 (pre-release, not published) · **Branch:** `claude/happy-mayer-a3lomq` · **Last updated:** 2026-12-08
+**Version:** 0.1.0 (pre-release, tagged `v0.1.0`) · **Branch:** `claude/happy-mayer-a3lomq` · **Last updated:** 2026-12-08
 
 Every result below was produced by actually running the suite. Anything not run is labelled **not run**.
 
@@ -31,7 +31,7 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 | `scripts/setup-wp-sqlite.sh` | — | Works **from local sources** (`WP_SOURCE_DIR`). The download path is **not run**, because wordpress.org is blocked in this sandbox. |
 | PHPStan (level 5) | — | Ran in CI only (it can't be installed locally). The first run found **5 errors**, all fixed in the following commit (below); the result of the re-run is in the commit's CI run. |
 | PHP 7.4 / 8.1 | — | **Not run** locally. CI lints the syntax on them; no tests run on them. |
-| GitHub Actions CI | — | Run 48037938274: PHPStan found 5 errors (fixed). Run 48038292200 (commit 21f7eef): PHP 7.4/8.1/8.3 (lint, PHPStan, unit), TypeScript, **real-WordPress integration** and **13 e2e/accessibility tests all pass**. The 6 **visual comparisons failed** (2–3% frontend and 7–9% editor pixel differences, same image sizes) because the runner's system fonts differ from the machine that generated the baselines. The PHP-warning check failed because of a false match on the workspace path (fixed). The visual step is now non-blocking in CI until CI-generated baselines are reviewed (see TESTING.md). The release workflow has **not run** (no tag pushed). |
+| GitHub Actions CI | — | Run 48037938274: PHPStan found 5 errors (fixed). Run 48038292200 (commit 21f7eef): PHP 7.4/8.1/8.3 (lint, PHPStan, unit), TypeScript, **real-WordPress integration** and **13 e2e/accessibility tests all pass**. The 6 **visual comparisons failed** (2–3% frontend and 7–9% editor pixel differences, same image sizes) because the runner's system fonts differ from the machine that generated the baselines. The PHP-warning check failed because of a false match on the workspace path (fixed). The visual step is now non-blocking in CI until CI-generated baselines are reviewed (see TESTING.md).  Run 48039217466 (commit c8b6d2b): **all jobs green**. The visual step reports success only because it is non-blocking (`continue-on-error`); its diffs still exist. |
 
 ## Defects found and fixed by the tests in this phase
 
