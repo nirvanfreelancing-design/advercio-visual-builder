@@ -122,6 +122,20 @@ jobs:
       - if: ${{ matrix.integration }}
         name: PHPUnit integration suite on ${{ matrix.db }}${{ matrix.multisite && ' (multisite)' || '' }}
         run: AVB_WP_LOAD="$WP_DIR/wp-load.php" vendor/bin/phpunit --testsuite integration
+      # On the network: the browser suites too (main site; PHP's built-in server has no
+      # rewrites for /site2/ URLs, so the second site is covered by PHPUnit only).
+      - if: ${{ matrix.multisite }}
+        name: Start PHP server (network)
+        run: |
+          php -S 127.0.0.1:8889 -t "$WP_DIR" > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null "http://127.0.0.1:8889/wp-login.php" && break; sleep 1; done
+      - if: ${{ matrix.multisite }}
+        run: npx playwright install --with-deps chromium
+      - if: ${{ matrix.multisite }}
+        name: Playwright e2e + visual on the network
+        env:
+          AVB_E2E_BASE_URL: http://127.0.0.1:8889
+        run: npx playwright test --trace off --project=setup --project=chromium --project=visual
       - name: Fail on PHP notices/warnings from the plugin
         if: always()
         run: |

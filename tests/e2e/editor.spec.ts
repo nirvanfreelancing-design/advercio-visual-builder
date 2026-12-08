@@ -163,8 +163,23 @@ test("classic theme: the canvas uses the theme's style.css, the editor UI does n
     await page.goto(new URL(href!, page.url()).toString());
     await expect(page.locator('.theme.active')).toHaveAttribute('data-slug', slug);
   };
-  await activate('twentytwentyone');
+  // On a multisite network a site can only activate network-enabled themes.
+  const networkToggle = async (slug: string, action: 'enable' | 'disable') => {
+    await page.goto('/wp-admin/network/themes.php');
+    const link = page.locator(`tr[data-slug="${slug}"] .${action} a`);
+    if (await link.count()) {
+      // Not followed: the redirect after this action loops under PHP's built-in server.
+      const res = await page.request.get(new URL((await link.first().getAttribute('href'))!, page.url()).toString(), { maxRedirects: 0 });
+      expect(res.status()).toBe(302);
+      return true;
+    }
+    return false;
+  };
+  await page.goto('/wp-admin/');
+  const multisite = await page.evaluate(() => document.body.classList.contains('multisite') || !!document.querySelector('#wp-admin-bar-my-sites'));
+  const enabledHere = multisite ? await networkToggle('twentytwentyone', 'enable') : false;
   try {
+    await activate('twentytwentyone');
     const id = await createPageWithDocument(page, 'Classic theme styles', {
       schemaVersion: 1,
       type: 'page',
@@ -189,5 +204,6 @@ test("classic theme: the canvas uses the theme's style.css, the editor UI does n
     expect(await page.locator('.avb-toolbar').evaluate((t) => getComputedStyle(t).fontFamily)).not.toBe(onFront.font);
   } finally {
     await activate('twentytwentyfive');
+    if (enabledHere) await networkToggle('twentytwentyone', 'disable');
   }
 });
