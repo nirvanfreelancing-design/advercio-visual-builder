@@ -627,6 +627,13 @@ function beginInlineEdit(id: string, editable: HTMLElement): void {
   if (!el) return;
   const field = editable.dataset.avbInline!;
   const original = editable.innerHTML;
+  // Where keyboard focus goes back to when editing ends with Escape or Enter.
+  const returnTo = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+  const restoreFocus = () =>
+    requestAnimationFrame(() => {
+      const target = returnTo?.isConnected ? returnTo : document.querySelector<HTMLElement>(`.avb-nav-label[data-nav-id="${id}"]`);
+      target?.focus();
+    });
   s.select(id);
   s.set({ inlineEditing: id });
   editable.contentEditable = 'true';
@@ -659,9 +666,11 @@ function beginInlineEdit(id: string, editable: HTMLElement): void {
       e.preventDefault();
       finish(false);
       editable.blur();
+      restoreFocus();
     } else if (e.key === 'Enter' && field !== 'content' && !e.shiftKey) {
       e.preventDefault();
       editable.blur();
+      restoreFocus();
     }
   };
   editable.addEventListener('blur', onBlur);

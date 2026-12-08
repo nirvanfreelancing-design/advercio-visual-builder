@@ -35,6 +35,18 @@ function isTyping(t: EventTarget | null): boolean {
   return el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName);
 }
 
+/** Once the panel has rendered, focus the match of the first selector (in priority order) that matches. */
+function focusAfterRender(...selectors: string[]): void {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      for (const sel of selectors) {
+        const el = document.querySelector<HTMLElement>(sel);
+        if (el) return el.focus();
+      }
+    }),
+  );
+}
+
 export function installShortcuts(): () => void {
   const onKey = (e: KeyboardEvent) => {
     const s = store();
@@ -62,8 +74,14 @@ export function installShortcuts(): () => void {
     else if (mod && key === 'a') {
       const p = sel.length ? tree.findParent(st.doc.elements, sel[0]) : null;
       s.set({ selection: (p ? p.children ?? [] : st.doc.elements).map((x) => x.id) });
-    } else if (mod && e.shiftKey && key === 'l') s.set({ leftTab: 'navigator', leftOpen: true });
-    else if (mod && e.shiftKey && key === 'e') s.set({ leftTab: 'elements', leftOpen: true });
+    } else if (mod && e.shiftKey && key === 'l') {
+      s.set({ leftTab: 'navigator', leftOpen: true });
+      // Keyboard users land in the tree, on the selected element.
+      focusAfterRender('.avb-navigator li[aria-selected="true"] > .avb-nav-row .avb-nav-label', '.avb-navigator .avb-nav-label');
+    } else if (mod && e.shiftKey && key === 'e') {
+      s.set({ leftTab: 'elements', leftOpen: true });
+      focusAfterRender('.avb-left input[type="search"]');
+    }
     else if (mod && e.shiftKey && key === 'p') s.set({ preview: !st.preview, selection: [] });
     else if (mod && e.shiftKey && key === 'm') {
       const order = ['desktop', 'laptop', 'tablet', 'mobile'] as const;
