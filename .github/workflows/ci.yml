@@ -102,6 +102,13 @@ jobs:
         run: composer install --no-dev --no-interaction --no-progress
       - if: ${{ matrix.integration }}
         run: composer install --no-interaction --no-progress
+      # Built assets (frontend-responsive.css and so on) are read at runtime and by tests.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - name: Create WordPress 6.8.2 site on ${{ matrix.db }}
         run: scripts/setup-wp-sqlite.sh "$WP_DIR" 6.8.2
       - name: Runtime smoke (every widget, REST save, render, updater)
