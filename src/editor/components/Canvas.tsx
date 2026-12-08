@@ -236,6 +236,7 @@ function Overlay({ scroller }: { scroller: HTMLElement | null }) {
     return () => cancelAnimationFrame(raf);
   }, [scroller, selection, hovered, drop, doc, device, zoom]);
 
+  const rtl = !!scroller && getComputedStyle(scroller).direction === 'rtl';
   const primaryId = selection[selection.length - 1];
   const primary = primaryId ? tree.findElement(doc.elements, primaryId) : null;
   const primaryBox = boxes.sel.find((b) => b.id === primaryId);
@@ -249,7 +250,13 @@ function Overlay({ scroller }: { scroller: HTMLElement | null }) {
         <div key={b.id} className={`avb-box avb-box--selected${b.id === primaryId ? ' is-primary' : ''}`} style={boxStyle(b)} />
       ))}
       {primary && primaryBox && !inline && (
-        <div className="avb-el-toolbar" style={{ top: Math.max(0, primaryBox.top - 30), left: primaryBox.left }} role="toolbar" aria-label={__('Element actions')}>
+        <div
+          className="avb-el-toolbar"
+          // Anchored to the element's inline start: its right edge in right-to-left.
+          style={rtl ? { top: Math.max(0, primaryBox.top - 30), left: primaryBox.left + primaryBox.width, transform: 'translateX(-100%)' } : { top: Math.max(0, primaryBox.top - 30), left: primaryBox.left }}
+          role="toolbar"
+          aria-label={__('Element actions')}
+        >
           <span className="avb-el-toolbar-label" draggable={!primary.locked} onDragStart={(e) => startMoveDrag(e, [primary.id])} title={__('Drag to move')}>
             <Icon name="move" /> {primary.name || widgetSchema(primary.type)?.title || primary.type}
           </span>

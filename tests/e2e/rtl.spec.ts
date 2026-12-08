@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { collectErrors, createPageWithDocument } from './helpers';
+import { addWidget, collectErrors, createPageWithDocument, newBuilderPage } from './helpers';
 
 // Right-to-left layout and keyboard behaviour on the frontend. The test site has no
 // RTL language pack, so the document is switched with dir="rtl" on <html>, which is
@@ -93,5 +93,46 @@ test.describe('right-to-left frontend', () => {
     const badge = (await page.locator('.avb-pricing-card .avb-badge').boundingBox())!;
     expect(Math.abs(badge.x + badge.width / 2 - (card.x + card.width / 2))).toBeLessThan(1.5);
     await ctx.close();
+  });
+
+  // The editor in a right-to-left admin (WordPress sets dir="rtl" and body.rtl for an RTL user locale).
+  test('editor: mirrored panels, aligned selection and toolbar, fitted tablet canvas', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.addInitScript(() =>
+      document.addEventListener('readystatechange', () => {
+        document.documentElement.dir = 'rtl';
+        document.body?.classList.add('rtl');
+      }, { once: true }),
+    );
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await newBuilderPage(page);
+    await addWidget(page, 'heading');
+    const rail = (await page.locator('.avb-rail').boundingBox())!;
+    const canvas = (await page.locator('.avb-canvas-scroll').boundingBox())!;
+    expect(rail.x).toBeGreaterThan(canvas.x); // the panel rail is on the right
+    const heading = page.locator('.avb-canvas-scroll [data-avb-type="heading"]').first();
+    const check = async () => {
+      await heading.click();
+      const el = (await heading.boundingBox())!;
+      const box = (await page.locator('.avb-box--selected.is-primary').boundingBox())!;
+      const bar = (await page.locator('.avb-el-toolbar').boundingBox())!;
+      expect(Math.abs(box.x - el.x)).toBeLessThan(2);
+      expect(Math.abs(box.width - el.width)).toBeLessThan(2);
+      // The element toolbar is anchored to the inline start (right edge).
+      expect(Math.abs(bar.x + bar.width - (el.x + el.width))).toBeLessThan(2);
+    };
+    await check();
+    await page.click('.avb-toolbar [role="radio"][title^="Tablet"]');
+    await expect.poll(() => page.locator('.avb-canvas-frame').evaluate((f) => f.offsetWidth)).toBe(768);
+    await check();
+    await page.setViewportSize({ width: 1200, height: 900 });
+    const scroller = page.locator('.avb-canvas-scroll');
+    await expect.poll(() => scroller.evaluate((s) => s.scrollWidth - s.clientWidth)).toBeLessThanOrEqual(0);
+    const frame = (await page.locator('.avb-canvas-frame').boundingBox())!;
+    const sBox = (await scroller.boundingBox())!;
+    expect(frame.x).toBeGreaterThanOrEqual(sBox.x - 0.5);
+    expect(frame.x + frame.width).toBeLessThanOrEqual(sBox.x + sBox.width + 0.5);
+    await check();
+    expect(errors).toEqual([]);
   });
 });

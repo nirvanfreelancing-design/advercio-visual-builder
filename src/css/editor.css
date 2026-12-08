@@ -295,7 +295,7 @@ textarea.avb-input { resize: vertical; line-height: 1.45; }
 .avb-shortcuts { inline-size: 100%; border-collapse: collapse; }
 .avb-shortcuts td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
 .avb-shortcuts kbd { display: inline-block; margin-inline-end: 4px; padding: 2px 6px; border: 1px solid var(--avb-ui-border); border-radius: 4px; background: #f9fafb; color: var(--avb-ui-text); }
-.avb-toasts { position: fixed; inset-block-end: 16px; inset-inline-start: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.avb-toasts { position: fixed; inset-block-end: 16px; left: 50%; transform: translateX(-50%); /* physical: centring is the same in both directions */ z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
 .avb-toast { display: flex; align-items: center; gap: 12px; max-inline-size: min(560px, 90vw); padding: 10px 12px 10px 16px; background: #111827; color: #f9fafb; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.25); pointer-events: auto; animation: avb-toast-in .2s ease; }
 .avb-toast.is-error { background: #7f1d1d; }
 .avb-toast.is-success { background: #064e3b; }
