@@ -51,7 +51,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     if ((e as Error).name === 'AbortError') throw e;
     throw new ApiError('Network error — check your connection.', 0, 'network');
   }
-  let data: unknown = null;
+  let data: unknown;
   const text = await res.text();
   try {
     data = text ? JSON.parse(text) : null;

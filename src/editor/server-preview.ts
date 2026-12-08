@@ -14,7 +14,7 @@ interface RenderResponse {
 type Resolver = (html: string) => void;
 
 const cache = new Map<string, string>();
-let queue: { el: ElementNode; key: string; resolve: Resolver[] }[] = [];
+const queue: { el: ElementNode; key: string; resolve: Resolver[] }[] = [];
 let timer = 0;
 let context = { documentId: 0, postId: 0 };
 const componentCss = new Set<string>();

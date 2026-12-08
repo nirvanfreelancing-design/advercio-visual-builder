@@ -39,5 +39,5 @@ export function sanitizeHtml(html: string): string {
 
 /** Plain text from HTML (used for inline editing of single-line fields). */
 export function textOf(el: HTMLElement): string {
-  return (el.innerText ?? el.textContent ?? '').replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trimEnd();
+  return (el.innerText ?? el.textContent ?? '').replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trimEnd();
 }

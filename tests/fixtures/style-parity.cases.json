@@ -1,0 +1,16 @@
+{
+  "breakpoints": { "laptop": 1366, "tablet": 1024, "mobile": 767 },
+  "cases": [
+    { "name": "desktop basics", "elements": [ { "id": "aaaa1111", "type": "heading", "props": {}, "style": { "desktop": { "color": "#ff0000", "fontSize": "40px", "margin": "1rem 0" } } } ] },
+    { "name": "responsive cascade", "elements": [ { "id": "bbbb2222", "type": "text", "props": {}, "style": { "desktop": { "fontSize": "20px" }, "laptop": { "fontSize": "18px" }, "tablet": { "fontSize": "16px" }, "mobile": { "fontSize": "14px", "textAlign": "center" } } } ] },
+    { "name": "hover state", "elements": [ { "id": "cccc3333", "type": "button", "props": {}, "style": { "desktop": { "opacity": "1" }, "hover": { "opacity": "0.8", "btnBg": "#000000" } } } ] },
+    { "name": "widget css controls with selector", "elements": [ { "id": "dddd4444", "type": "button", "props": {}, "style": { "desktop": { "btnBg": "#123456", "btnPadding": "10px 20px", "align": "center" }, "mobile": { "btnPadding": "8px" } } } ] },
+    { "name": "boxed container routes layout keys to inner", "elements": [ { "id": "eeee5555", "type": "container", "props": { "contentWidth": "boxed" }, "style": { "desktop": { "display": "grid", "gridTemplateColumns": "1fr 1fr", "gap": "20px", "padding": "40px 0", "backgroundColor": "#eeeeee" }, "mobile": { "gridTemplateColumns": "1fr" }, "hover": { "gap": "24px" } }, "children": [ { "id": "ffff6666", "type": "text", "props": {}, "style": { "desktop": { "color": "var(--avb-color-primary)" } } } ] } ] },
+    { "name": "full-width container keeps layout on wrapper", "elements": [ { "id": "gggg7777", "type": "container", "props": { "contentWidth": "full" }, "style": { "desktop": { "display": "flex", "flexDirection": "row" }, "tablet": { "flexDirection": "column" } } } ] },
+    { "name": "invalid and hostile values are dropped", "elements": [ { "id": "hhhh8888", "type": "heading", "props": {}, "style": { "desktop": { "color": "red;background:url(x)", "fontSize": "expression(alert(1))", "zIndex": "5", "width": "calc(100% - 20px)", "backgroundImage": "url(javascript:alert(1))", "fontFamily": "var(--wp-evil)", "unknownProp": "1px" } } } ] },
+    { "name": "background image and gradient", "elements": [ { "id": "iiii9999", "type": "container", "props": {}, "style": { "desktop": { "backgroundImage": "url(https://example.com/a.jpg)" }, "mobile": { "backgroundImage": "linear-gradient(90deg, #fff 0%, #000 100%)" } } } ] },
+    { "name": "hide on devices", "elements": [ { "id": "jjjj0000", "type": "text", "props": {}, "style": {}, "advanced": { "hideOn": ["desktop", "mobile"] } }, { "id": "kkkk1111", "type": "text", "props": {}, "style": {}, "advanced": { "hideOn": ["mobile"] } } ] },
+    { "name": "page style", "page": { "desktop": { "backgroundColor": "#fafafa" }, "mobile": { "padding": "0px" } }, "pageSelector": ".avb-doc-42", "elements": [] },
+    { "name": "unicode content does not affect css", "elements": [ { "id": "llll2222", "type": "heading", "props": { "text": "नमस्ते दुनिया — Hello" }, "style": { "desktop": { "letterSpacing": "0.02em", "lineHeight": "1.4" } } } ] }
+  ]
+}
