@@ -14,7 +14,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - support for multisite, right-to-left languages and keyboard-only use;
 - updates from GitHub releases.
 
-0.1.0 and 0.2.0 below were internal builds and were never published; together with this section they describe everything in this release. Tested on WordPress 6.8.2 with PHP 7.4 to 8.3, MySQL 5.7/8.0, MariaDB 10.6/10.11 and SQLite, in Chromium, Firefox and WebKit. Known limitations are listed in DEVELOPMENT_STATUS.md.
+The full list of changes is in CHANGELOG.md, under this version and the internal builds 0.1.0 and 0.2.0, which were never published. Tested on WordPress 6.8.2 with PHP 7.4 to 8.3, MySQL 5.7/8.0, MariaDB 10.6/10.11 and SQLite, in Chromium, Firefox and WebKit. Known limitations are listed in DEVELOPMENT_STATUS.md.
 
 ### Added since 0.2.0
 - Classic themes: the editor canvas also loads the theme's `style.css` (parent and child), scoped to the canvas like the theme.json styles. Font faces and keyframes are kept, imports are dropped, and relative URLs are made absolute. Editor-only controls inside the canvas (empty state, drop zones) keep the editor's own styles.
