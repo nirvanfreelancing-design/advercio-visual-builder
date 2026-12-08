@@ -13,7 +13,8 @@ $avb_wp_load = getenv( 'AVB_WP_LOAD' );
 if ( $avb_wp_load && is_file( $avb_wp_load ) ) {
 	define( 'AVB_TESTS_REAL_WP', true );
 	// Run as a logged-out CLI request; tests switch users explicitly.
-	$_SERVER['HTTP_HOST']   = $_SERVER['HTTP_HOST'] ?? 'localhost';
+	// Multisite needs the network's host (AVB_HTTP_HOST, e.g. 127.0.0.1:8892).
+	$_SERVER['HTTP_HOST']   = $_SERVER['HTTP_HOST'] ?? ( getenv( 'AVB_HTTP_HOST' ) ?: 'localhost' );
 	$_SERVER['REQUEST_URI'] = $_SERVER['REQUEST_URI'] ?? '/';
 	require_once $avb_wp_load;
 	if ( ! class_exists( \Advercio\VisualBuilder\Plugin::class ) ) {

@@ -38,5 +38,7 @@ require_once AVB_DIR . 'includes/Autoloader.php';
 
 register_activation_hook( __FILE__, array( \Advercio\VisualBuilder\Core\Installer::class, 'activate' ) );
 register_deactivation_hook( __FILE__, array( \Advercio\VisualBuilder\Core\Installer::class, 'deactivate' ) );
+// Multisite: set up sites created while the plugin is network-active (after core creates their tables).
+add_action( 'wp_initialize_site', array( \Advercio\VisualBuilder\Core\Installer::class, 'setup_new_site' ), 20 );
 
 add_action( 'plugins_loaded', array( \Advercio\VisualBuilder\Plugin::class, 'boot' ) );

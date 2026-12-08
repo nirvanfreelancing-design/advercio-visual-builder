@@ -22,7 +22,7 @@ if ( ! is_file( $wp_load ) ) {
 	fwrite( STDERR, "usage: php runtime-smoke.php /path/to/wp-load.php\n" );
 	exit( 2 );
 }
-$_SERVER['HTTP_HOST']   = 'localhost';
+$_SERVER['HTTP_HOST']   = getenv( 'AVB_HTTP_HOST' ) ?: 'localhost'; // Multisite: the network's host:port.
 $_SERVER['REQUEST_URI'] = '/';
 require $wp_load;
 

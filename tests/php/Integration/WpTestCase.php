@@ -32,8 +32,17 @@ abstract class WpTestCase extends TestCase {
 			wp_delete_post( $id, true );
 		}
 		require_once ABSPATH . 'wp-admin/includes/user.php';
+		if ( is_multisite() ) {
+			// wp_delete_user() only removes a user from the current site on a network.
+			require_once ABSPATH . 'wp-admin/includes/ms.php';
+		}
 		foreach ( $this->users as $id ) {
-			wp_delete_user( $id );
+			if ( is_multisite() ) {
+				revoke_super_admin( $id );
+				wpmu_delete_user( $id );
+			} else {
+				wp_delete_user( $id );
+			}
 		}
 		wp_set_current_user( 0 );
 	}
