@@ -138,7 +138,7 @@ test("canvas uses the theme's global styles, the editor UI does not", async ({ p
     schemaVersion: 1,
     type: 'page',
     settings: {},
-    elements: [{ id: 'thstext1', type: 'text', props: { text: '<p>Body copy</p>' }, style: {}, advanced: {}, children: [] }],
+    elements: [{ id: 'thstext1', type: 'text', props: { content: '<p>Body copy</p>' }, style: {}, advanced: {}, children: [] }],
   });
   const ctx = await browser.newContext();
   const front = await ctx.newPage();
@@ -154,4 +154,40 @@ test("canvas uses the theme's global styles, the editor UI does not", async ({ p
   const uiFont = await page.locator('.avb-toolbar').evaluate((t) => getComputedStyle(t).fontFamily);
   expect(uiFont).not.toBe(frontFont);
   expect(errors).toEqual([]);
+});
+
+test("classic theme: the canvas uses the theme's style.css, the editor UI does not", async ({ page, browser }) => {
+  const activate = async (slug: string) => {
+    await page.goto('/wp-admin/themes.php');
+    const href = await page.locator(`a.activate[href*="stylesheet=${slug}&"]`).first().getAttribute('href');
+    await page.goto(new URL(href!, page.url()).toString());
+    await expect(page.locator('.theme.active')).toHaveAttribute('data-slug', slug);
+  };
+  await activate('twentytwentyone');
+  try {
+    const id = await createPageWithDocument(page, 'Classic theme styles', {
+      schemaVersion: 1,
+      type: 'page',
+      settings: {},
+      elements: [{ id: 'clsthem1', type: 'text', props: { content: '<p>Body copy <a href="#x">link</a></p>' }, style: {}, advanced: {}, children: [] }],
+    });
+    const read = (p: import('@playwright/test').Page, sel: string) =>
+      p.locator(sel).evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { font: cs.fontFamily, link: getComputedStyle(el.querySelector('a')!).textDecorationLine };
+      });
+    const ctx = await browser.newContext();
+    const front = await ctx.newPage();
+    await front.goto(`/?page_id=${id}`);
+    const onFront = await read(front, '.avb-el-clsthem1 p');
+    await ctx.close();
+    expect(onFront.font).not.toContain('system-ui'); // the theme's font, not the builder default
+
+    await page.goto(`/wp-admin/admin.php?page=avb-editor&post=${id}`);
+    await page.waitForSelector('.avb-editor');
+    expect(await read(page, '[data-avb-id="clsthem1"] p')).toEqual(onFront);
+    expect(await page.locator('.avb-toolbar').evaluate((t) => getComputedStyle(t).fontFamily)).not.toBe(onFront.font);
+  } finally {
+    await activate('twentytwentyfive');
+  }
 });
