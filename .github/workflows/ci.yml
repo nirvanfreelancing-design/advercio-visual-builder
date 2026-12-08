@@ -196,3 +196,49 @@ jobs:
             playwright-report
             test-results
           retention-days: 7
+
+  browsers:
+    name: Playwright e2e on ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    needs: [php, js]
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    env:
+      AVB_E2E_BASE_URL: http://127.0.0.1:8889
+      AVB_E2E_BROWSERS: ${{ matrix.browser }}
+      WP_DIR: ${{ github.workspace }}/../wp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-dev --no-interaction --no-progress
+      - run: npm ci
+      - run: npm run build
+      - name: Create WordPress 6.8.2 + SQLite test site
+        run: scripts/setup-wp-sqlite.sh "$WP_DIR" 6.8.2
+      - name: Start PHP server
+        run: |
+          php -S 127.0.0.1:8889 -t "$WP_DIR" > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null "$AVB_E2E_BASE_URL/wp-login.php" && break; sleep 1; done
+      # The login step (setup project) runs in Chromium.
+      - run: npx playwright install --with-deps chromium ${{ matrix.browser }}
+      - name: Playwright e2e + accessibility on ${{ matrix.browser }}
+        run: npx playwright test --trace off --project=setup --project=${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

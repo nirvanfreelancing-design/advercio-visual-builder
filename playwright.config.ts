@@ -29,6 +29,22 @@ export default defineConfig({
       testIgnore: /visual\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, storageState: 'test-results/.auth/admin.json' },
     },
+    // Firefox and WebKit run the same functional specs (not the visual ones) when asked:
+    //   AVB_E2E_BROWSERS=firefox,webkit npx playwright test --project=setup --project=firefox
+    ...(process.env.AVB_E2E_BROWSERS ?? '')
+      .split(',')
+      .map((b) => b.trim())
+      .filter((b): b is 'firefox' | 'webkit' => b === 'firefox' || b === 'webkit')
+      .map((name) => ({
+        name,
+        dependencies: ['setup'],
+        testIgnore: /visual\.spec\.ts/,
+        use: {
+          ...devices[name === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
+          viewport: { width: 1440, height: 900 },
+          storageState: 'test-results/.auth/admin.json',
+        },
+      })),
     {
       name: 'visual',
       dependencies: ['setup'],
