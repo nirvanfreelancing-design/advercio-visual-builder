@@ -160,6 +160,7 @@ final class Admin {
 		wp_enqueue_style( 'avb-editor', AVB_URL . 'assets/editor.css', array( 'avb-frontend' ), AVB_VERSION );
 		wp_enqueue_script( 'avb-frontend', AVB_URL . 'assets/frontend.js', array(), AVB_VERSION, true );
 		wp_enqueue_script( 'avb-editor', AVB_URL . 'assets/editor.js', array( 'react', 'react-dom', 'wp-i18n', 'avb-frontend' ), AVB_VERSION, true );
+		CanvasThemeStyles::enqueue();
 		wp_set_script_translations( 'avb-editor', 'advercio-visual-builder', AVB_DIR . 'languages' );
 		wp_add_inline_script( 'avb-editor', 'window.avbEditorConfig = ' . wp_json_encode( $this->bootstrap( $post ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
 	}

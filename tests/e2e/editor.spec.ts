@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { COLUMN, addWidget, collectErrors, newBuilderPage, publish } from './helpers';
+import { COLUMN, addWidget, collectErrors, createPageWithDocument, newBuilderPage, publish } from './helpers';
 
 test.describe.serial('editor: build, style, undo, publish', () => {
   let postId = 0;
@@ -129,5 +129,29 @@ test('tablet canvas is scaled to fit a narrow window, and selection still lines 
   // A wide window needs no scaling.
   await page.setViewportSize({ width: 1700, height: 900 });
   await expect(page.locator('.avb-zoom-value')).toHaveText('100%');
+  expect(errors).toEqual([]);
+});
+
+test("canvas uses the theme's global styles, the editor UI does not", async ({ page, browser }) => {
+  const errors = collectErrors(page);
+  const id = await createPageWithDocument(page, 'Theme styles', {
+    schemaVersion: 1,
+    type: 'page',
+    settings: {},
+    elements: [{ id: 'thstext1', type: 'text', props: { text: '<p>Body copy</p>' }, style: {}, advanced: {}, children: [] }],
+  });
+  const ctx = await browser.newContext();
+  const front = await ctx.newPage();
+  await front.goto(`/?page_id=${id}`);
+  const frontFont = await front.locator('.avb-el-thstext1 p').evaluate((p) => getComputedStyle(p).fontFamily);
+  await ctx.close();
+
+  await page.goto(`/wp-admin/admin.php?page=avb-editor&post=${id}`);
+  await page.waitForSelector('.avb-editor');
+  const canvasFont = await page.locator('[data-avb-id="thstext1"] p').evaluate((p) => getComputedStyle(p).fontFamily);
+  expect(canvasFont).toBe(frontFont);
+  // The theme's body font must not leak into the editor chrome.
+  const uiFont = await page.locator('.avb-toolbar').evaluate((t) => getComputedStyle(t).fontFamily);
+  expect(uiFont).not.toBe(frontFont);
   expect(errors).toEqual([]);
 });
