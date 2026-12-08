@@ -1,0 +1,25 @@
+/*
+Theme Name: AVB Classic Test
+Description: Minimal classic theme used only by the Advercio Visual Builder end-to-end tests.
+Version: 1.0.0
+Requires at least: 6.0
+License: GPL-2.0-or-later
+Text Domain: avb-classic-test
+*/
+
+@font-face {
+	font-family: "AVB Classic";
+	src: url(fonts/classic.woff2) format("woff2");
+	font-display: block;
+}
+
+body {
+	margin: 0;
+	font-family: "AVB Classic", Georgia, serif;
+	color: #1d2327;
+}
+
+a {
+	color: #8a2be2;
+	text-decoration: underline wavy;
+}

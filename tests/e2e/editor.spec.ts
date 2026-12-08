@@ -177,9 +177,9 @@ test("classic theme: the canvas uses the theme's style.css, the editor UI does n
   };
   await page.goto('/wp-admin/');
   const multisite = await page.evaluate(() => document.body.classList.contains('multisite') || !!document.querySelector('#wp-admin-bar-my-sites'));
-  const enabledHere = multisite ? await networkToggle('twentytwentyone', 'enable') : false;
+  const enabledHere = multisite ? await networkToggle('avb-classic-test', 'enable') : false;
   try {
-    await activate('twentytwentyone');
+    await activate('avb-classic-test');
     const id = await createPageWithDocument(page, 'Classic theme styles', {
       schemaVersion: 1,
       type: 'page',
@@ -196,14 +196,17 @@ test("classic theme: the canvas uses the theme's style.css, the editor UI does n
     await front.goto(`/?page_id=${id}`);
     const onFront = await read(front, '.avb-el-clsthem1 p');
     await ctx.close();
-    expect(onFront.font).not.toContain('system-ui'); // the theme's font, not the builder default
+    expect(onFront.font).toContain('AVB Classic'); // the theme's font, not the builder default
+    expect(onFront.link).toBe('underline');
 
     await page.goto(`/wp-admin/admin.php?page=avb-editor&post=${id}`);
     await page.waitForSelector('.avb-editor');
     expect(await read(page, '[data-avb-id="clsthem1"] p')).toEqual(onFront);
+    // The @font-face was hoisted out of @scope and its relative url() made absolute, so the font loads.
+    await expect.poll(() => page.evaluate(() => document.fonts.check('16px "AVB Classic"') && [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'AVB Classic' && f.status === 'loaded'))).toBe(true);
     expect(await page.locator('.avb-toolbar').evaluate((t) => getComputedStyle(t).fontFamily)).not.toBe(onFront.font);
   } finally {
     await activate('twentytwentyfive');
-    if (enabledHere) await networkToggle('twentytwentyone', 'disable');
+    if (enabledHere) await networkToggle('avb-classic-test', 'disable');
   }
 });

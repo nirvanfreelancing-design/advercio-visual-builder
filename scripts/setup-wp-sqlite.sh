@@ -67,6 +67,8 @@ require_once ABSPATH . 'wp-settings.php';
 PHP
 
 ln -sfn "$PLUGIN_DIR" "$DIR/wp-content/plugins/advercio-visual-builder"
+# A minimal classic theme for the classic-theme e2e test (WordPress no longer ships one).
+ln -sfn "$PLUGIN_DIR/tests/e2e/fixtures/themes/avb-classic-test" "$DIR/wp-content/themes/avb-classic-test"
 
 php -d display_errors=stderr -r '
 define( "WP_INSTALLING", true );
