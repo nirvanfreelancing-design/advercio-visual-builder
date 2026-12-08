@@ -45,6 +45,11 @@ AVB_WP_LOAD=/tmp/avb-wp/wp-load.php php scripts/generate-style-parity.php
 
 - The frontend shots hide site chrome (theme or builder header and footer), so the baseline does not depend on the site's header.
 - **Baselines are environment-specific.** Fonts, anti-aliasing, the theme and the Chromium version all change pixels. They were generated in the environment below and must be regenerated (`npm run e2e:update`) for a different one.
+- **CI status:** the committed baselines were generated on the development machine (system font Inter, Devanagari fallback FreeSans). The GitHub runner has different fonts, and its first run differed by 2–3% of pixels on the frontend shots and 7–9% on the editor shots, with identical image sizes. Until baselines generated *in CI* are reviewed and committed, the visual step in CI is **non-blocking**: it still runs and reports, and its diffs are uploaded in the `playwright-report` artifact. Functional e2e and accessibility tests remain blocking.
+- **Making CI baselines:**
+  1. Run the CI workflow manually (*Actions → CI → Run workflow*) with *generate_visual_baselines* checked. It uploads the `candidate-visual-baselines` artifact and commits nothing.
+  2. A person opens each image and checks it against the fixture (layout, wrapping, the hidden mobile card, Devanagari shaping).
+  3. Commit the images, then remove `continue-on-error` from the visual step.
 - **Never update a baseline to make a failing run pass.** Open the `*-diff.png` in `test-results/` first. Update only after confirming that the new rendering is correct, and say why in the commit message.
 
 ## Environment matrix
