@@ -1,0 +1,10 @@
+/node_modules/
+/vendor/
+/assets/build/
+/dist/
+/test-results/
+/playwright-report/
+/tests/visual/__screenshots__/*-actual*
+.phpunit.result.cache
+*.log
+.DS_Store
