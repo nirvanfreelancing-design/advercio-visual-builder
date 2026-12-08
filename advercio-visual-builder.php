@@ -3,7 +3,7 @@
  * Plugin Name:       Advercio Visual Builder
  * Plugin URI:        https://github.com/nirvanfreelancing-design/advercio-visual-builder
  * Description:       A professional drag-and-drop visual website builder with a Theme Builder, reusable templates and news-focused widgets.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Advercio
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AVB_VERSION', '0.2.0' );
+define( 'AVB_VERSION', '0.3.0' );
 define( 'AVB_FILE', __FILE__ );
 define( 'AVB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AVB_URL', plugin_dir_url( __FILE__ ) );

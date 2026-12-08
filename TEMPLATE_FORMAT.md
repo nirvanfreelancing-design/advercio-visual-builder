@@ -6,7 +6,7 @@ Templates, theme parts and components are exported and imported as a single JSON
 {
   "format": "advercio-visual-builder-template",
   "formatVersion": 1,
-  "generator": "Advercio Visual Builder 0.2.0",
+  "generator": "Advercio Visual Builder 0.3.0",
   "exportedAt": "2026-12-08T10:00:00+00:00",
   "templates": [
     {

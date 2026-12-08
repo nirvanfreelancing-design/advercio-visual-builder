@@ -1,10 +1,10 @@
 # Development status
 
-**Version:** 0.2.0 (the `v0.2.0` tag is not on GitHub yet; see Release) · **Branch:** `claude/happy-mayer-a3lomq`, [pull request #1](https://github.com/nirvanfreelancing-design/advercio-visual-builder/pull/1) into `main` · **Last updated:** 2026-12-08
+**Version:** 0.3.0 (no version tag is on GitHub yet; see Release) · **Branch:** `claude/happy-mayer-a3lomq`, [pull request #1](https://github.com/nirvanfreelancing-design/advercio-visual-builder/pull/1) into `main` · **Last updated:** 2026-12-08
 
 Every result below was produced by actually running the suite. Anything not run is labelled **not run**.
 
-## Test results (0.2.0)
+## Test results (0.3.0)
 
 All suites ran on 2026-12-08 on these machines and sites:
 
@@ -18,21 +18,22 @@ All suites ran on 2026-12-08 on these machines and sites:
 | Suite | Real or mocked | Result |
 | --- | --- | --- |
 | `php -l` on all plugin PHP (8.3) | — | No errors |
-| PHPUnit unit | Stubbed WP functions | **50 tests, 162 assertions: pass** |
-| PHPUnit integration | **Real WordPress** | **53 tests**. On the dev, fresh and MariaDB sites: 49 pass, and the 4 multisite tests are skipped (single site). On the **network**: **all 53 pass**, multisite tests included. |
+| PHPUnit unit | Stubbed WP functions | **52 tests, 167 assertions: pass** |
+| PHPUnit integration | **Real WordPress** | **53 tests**. On the dev, fresh and MariaDB sites: 49 pass, and the 4 multisite tests are skipped (single site). On the **network**: **all 53 pass**. |
 | TypeScript `tsc --noEmit` (strict) | — | 0 errors |
 | ESLint (src, tests, scripts) | — | 0 problems |
 | Vitest | jsdom (Node for the build-script tests), no WordPress | **51 tests in 11 files: pass** |
-| Playwright e2e + accessibility (20 tests, 8 spec files) | **Real WordPress, real browser** | **Pass** on the dev, fresh and MariaDB sites (Chromium). The teardown deleted every page the run created. |
-| Playwright visual (6 screenshots) | Real | **Pass** on the same three sites. No baseline was changed in 0.2.0. |
-| New tests: do they catch the bug? | — | Each was also run against the code before its fix: the right-to-left tests (3), keyboard-only test, toolbar-overlap check, theme-styles test and the new-site multisite test **fail** there, and pass with the fix. The first version of two RTL tests passed on the old code as well (two tabs; a dot check that passed mid-scroll), so I rewrote them until they failed. |
-| Runtime smoke (`tests/smoke/runtime-smoke.php`) | Real WordPress, no PHPUnit | **6 checks pass** on the dev site, the MariaDB site and the network. While running it on the MariaDB site I found that its render check had used post 1 instead of its own page (fixed, item 21). |
+| Playwright e2e + accessibility (22 tests, 8 spec files) | **Real WordPress, real browser** | **Pass on all four sites, the network included** (Chromium). The teardown deleted every page the run created. The classic-theme test switches the site to Twenty Twenty-One and back (on the network it also network-enables the theme and disables it again); afterwards every site was on Twenty Twenty-Five. |
+| Playwright visual (6 screenshots) | Real | **Pass on all four sites.** No baseline was changed. |
+| New tests: do they catch the bug? | — | Each new test was also run against the code before its change, and **failed** there: right-to-left frontend (3), keyboard-only, toolbar overlap, theme.json styles, new-site multisite setup (0.2.0); right-to-left editor (the toolbar was 521 px off), classic-theme styles, map consent (0.3.0). The first versions of two RTL tests also passed on the old code, so I rewrote them until they failed. |
+| Runtime smoke (`tests/smoke/runtime-smoke.php`) | Real WordPress, no PHPUnit | **6 checks pass** on all four sites. |
 | Translation template (`make-pot.mjs --check`) | — | Up to date, 950 strings |
-| Asset size budget (`npm run size`) | — | Every built asset within budget. Gzip sizes: frontend.js 5.9 KB, frontend.css 6.2 KB, editor.js 41.4 KB. |
-| `debug.log` after the runs | Real | No PHP notices or warnings from the plugin on any of the four sites. The fresh site's log has two Spacer warnings from an earlier session, which I triggered on purpose to check that CI catches plugin warnings. |
-| Firefox / WebKit | Real | **Not run locally** (those browsers are not installed in this sandbox). In CI: **20 functional tests pass in each**. |
+| Asset size budget (`npm run size`) | — | All 7 built assets within budget (frontend.js 17.4 KB, about 6 KB gzip). |
+| `debug.log` | Real | No PHP notices or warnings from the plugin on any of the four sites during these runs. (The fresh site's log holds two older Spacer warnings that I caused on purpose to check that CI catches plugin warnings.) |
+| Release ZIP | — | Built with `scripts/package.mjs`, installed from the ZIP on a new site (not from the source tree): activates, runtime smoke passes, empty `debug.log`. |
+| Firefox / WebKit | Real | **Not run locally** (those browsers are not installed in this sandbox). CI runs them; see the CI row. |
 | PHPStan (level 5) | — | CI only (it can't be installed locally). |
-| GitHub Actions CI | — | **Run 48052194302 (commit 59a211c): all 12 jobs green, nothing non-blocking.** The jobs: PHP 7.4/8.1/8.3 (lint, PHPStan, unit); TypeScript (typecheck, lint, Vitest, build, size budget); real WordPress (integration 53 with 4 multisite skips, Playwright e2e 20 and visual 6); Firefox e2e 20; WebKit e2e 20; runtime smoke on PHP 7.4 + MySQL 5.7, 8.1 + MariaDB 10.6, 8.3 + MySQL 8.0 (plus integration); multisite network on 8.3 + MariaDB 10.11 (integration **53 of 53**, smoke). |
+| GitHub Actions CI | — | 0.2.0: **run 48052194302 (59a211c), all 12 jobs green**, including Firefox (20 tests), WebKit (20) and the multisite network (integration 53 of 53). 0.3.0: see the commit after this one. |
 
 ## Defects found and fixed by the tests in this phase
 
@@ -91,23 +92,31 @@ These were listed as known issues and are now fixed. Each fix has a test, and wh
     - Firefox and WebKit runs in CI;
     - a gzip size budget for the built assets.
 
+## Fixed and added in 0.3.0
+
+23. **Classic themes in the editor canvas.** Their `style.css` (parent and child) is now loaded too, scoped like the theme.json styles. Rules that `@scope` cannot hold (`@font-face`, `@keyframes`, `@property`) are placed before it, `@import` is dropped, and relative URLs are made absolute. Editor-only controls in the canvas are excluded from the scope. Checked on Twenty Twenty-One: the canvas text matches the frontend's font and link style, and the editor toolbar keeps its own font.
+24. **Right-to-left editor.** The element toolbar sat at the element's left edge instead of its start (right) edge, and toasts were off centre. Tested with the editor in `dir="rtl"`: mirrored panels, aligned selection, toolbar at the right edge, fitted tablet canvas.
+25. **Map consent** is remembered for the tab (sessionStorage), and one click loads every map on the page. A new tab asks again.
+26. **Browser suites on a multisite network.** All Playwright projects now pass on the network's main site, locally and in CI.
+27. **Test bug.** The theme-styles test set a prop the Text widget does not have (`text` instead of `content`) and was checking the widget's default text. It passed anyway; it now checks the text it sets.
+
 ## Known issues and limitations
 
 | Area | Issue |
 | --- | --- |
-| Editor canvas | A **classic** theme's `style.css` is still not loaded in the canvas, only theme.json global styles, which block themes use. Browsers without CSS `@scope` support show the canvas without theme styles. |
+| Editor canvas | Theme styles come from theme.json and the theme's `style.css`. Other stylesheets a theme enqueues (for example a separate `assets/css/main.css`) are not loaded. A theme's `@media` rules follow the editor window, not the selected device. Browsers without CSS `@scope` support show the canvas without theme styles. |
 | Editor canvas | Tablet/mobile canvases are scaled to fit narrow windows, so text in the canvas gets smaller as the window narrows (76 % at 1280 px with both panels open). Close a panel to get more room. |
 | VSK News Core | Not integrated: its API was not available to verify, and the brief allows only verified APIs. Integration is through the `avb/news/views_meta_key` and `avb/posts/query_args` filters. |
 | Static analysis | PHPStan runs only in CI. It can't be installed here: the sandbox refuses GitHub archive downloads without credentials. |
 | Dependencies | `composer.lock` was resolved on PHP 8.3. The runtime dependency (Plugin Update Checker 5.7) supports PHP 7.4+, while the dev tools (PHPUnit 11, PHPStan 2) need PHP 8.2+, so CI runs them on 8.3 only. |
-| Coverage gaps | Not tested: subdomain multisite networks, the browser suites on a network, the editor UI in an RTL admin language, other themes, page caches, translation plugins. Firefox and WebKit run in CI only, functional tests only (the visual baselines are Chromium's). PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). |
+| Coverage gaps | Not tested: subdomain multisite networks, the browser suites on a network's second site, WordPress's own RTL admin stylesheets with a real RTL language pack, themes other than Twenty Twenty-Five and Twenty Twenty-One, page caches, translation plugins. Firefox and WebKit run in CI only, functional tests only (the visual baselines are Chromium's). PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). |
 | Accessibility | Automated axe checks and a keyboard-only test. There has been **no manual screen-reader audit**, so WCAG 2.2 AA conformance is **not claimed**. |
 | Performance | Bundle sizes have a CI budget (see test results). No Lighthouse or runtime performance measurement. |
 | i18n | No translation ships. Loading one is tested with generated files for a test locale, not with a real translation. Editor and admin JS strings need `wp i18n make-json` on a translated `.po`; the template references `assets/editor.js` / `assets/admin.js` for that. |
 | Forms | The notification email is tested through core `wp_mail()` and PHPMailer up to the finished MIME message; actual delivery (SMTP or sendmail) is not, since the test site has no mail transport. On a host addressed by IP only, WordPress's default sender `wordpress@<ip>` is rejected by PHPMailer; that is core behaviour, and sites with a domain are unaffected. |
-| Map widget | Consent is per page view: the visitor's click is not remembered. Sites with a consent manager should use the `avb/map/require_consent` filter. |
+| Map widget | Consent is remembered per tab only (sessionStorage), not across tabs or visits. Sites with a consent manager should use the `avb/map/require_consent` filter. |
 | Test data | The e2e teardown deletes the pages a run creates, but a run that is killed part-way can leave pages or changed breakpoint settings. Use a throwaway site. |
-| Updates | The bundled Plugin Update Checker runs in an integration test with GitHub's API answered by fixed JSON. That covers our configuration, not GitHub itself: it has never run against a real release. It ignores pre-releases and drafts, so **0.2.0 must be published as a normal release** to be offered to sites. |
+| Updates | The bundled Plugin Update Checker runs in an integration test with GitHub's API answered by fixed JSON. That covers our configuration, not GitHub itself: it has never run against a real release. It ignores pre-releases and drafts, so **0.3.0 must be published as a normal release** to be offered to sites. |
 
 ## Commits
 
@@ -117,4 +126,4 @@ See `git log` on `claude/happy-mayer-a3lomq`, or [pull request #1](https://githu
 
 The release workflow (`.github/workflows/release.yml`) runs when a `v*` tag is pushed. It checks that the tag matches the plugin version and has a CHANGELOG entry, then builds the ZIP and creates a **draft** GitHub release.
 
-This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.2.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package. The ZIPs sent earlier were labelled 0.1.0; 0.2.0 has a higher version, so sites that installed one of them will be offered 0.2.0 once it is published.
+This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.3.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package. The ZIPs sent earlier were labelled 0.1.0 and 0.2.0; 0.3.0 is higher, so sites that installed one of them will be offered 0.3.0 once it is published. The 0.2.0 release was never published, so there is no `v0.2.0` tag to push.

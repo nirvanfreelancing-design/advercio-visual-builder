@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
+### Added
+- Classic themes: the editor canvas also loads the theme's `style.css` (parent and child), scoped to the canvas like the theme.json styles. Font faces and keyframes are kept, imports are dropped, and relative URLs are made absolute. Editor-only controls inside the canvas (empty state, drop zones) keep the editor's own styles.
+- Map widget: the visitor's consent is remembered for the tab (sessionStorage), and one click loads every map on the page.
+- Tests: the editor in a right-to-left admin; classic-theme canvas styles; the browser suites on a multisite network (locally and in CI).
+
+### Fixed
+- Right-to-left editor: the element toolbar sat at the element's left edge instead of its start (right) edge, and toasts were off centre.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added
