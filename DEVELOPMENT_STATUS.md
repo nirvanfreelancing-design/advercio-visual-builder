@@ -30,9 +30,9 @@ All suites ran on 2026-12-08 on these machines and sites:
 | Translation template (`make-pot.mjs --check`) | — | Up to date, 950 strings |
 | Asset size budget (`npm run size`) | — | Every built asset within budget. Gzip sizes: frontend.js 5.9 KB, frontend.css 6.2 KB, editor.js 41.4 KB. |
 | `debug.log` after the runs | Real | No PHP notices or warnings from the plugin on any of the four sites. The fresh site's log has two Spacer warnings from an earlier session, which I triggered on purpose to check that CI catches plugin warnings. |
-| Firefox / WebKit | Real | **Not run locally**: those browsers are not installed in this sandbox. CI runs them (see the CI row). |
+| Firefox / WebKit | Real | **Not run locally** (those browsers are not installed in this sandbox). In CI: **20 functional tests pass in each**. |
 | PHPStan (level 5) | — | CI only (it can't be installed locally). |
-| GitHub Actions CI | — | See "CI for 0.2.0" below. Last green run before 0.2.0: 48047483925 (a0d29e4). |
+| GitHub Actions CI | — | **Run 48052194302 (commit 59a211c): all 12 jobs green, nothing non-blocking.** The jobs: PHP 7.4/8.1/8.3 (lint, PHPStan, unit); TypeScript (typecheck, lint, Vitest, build, size budget); real WordPress (integration 53 with 4 multisite skips, Playwright e2e 20 and visual 6); Firefox e2e 20; WebKit e2e 20; runtime smoke on PHP 7.4 + MySQL 5.7, 8.1 + MariaDB 10.6, 8.3 + MySQL 8.0 (plus integration); multisite network on 8.3 + MariaDB 10.11 (integration **53 of 53**, smoke). |
 
 ## Defects found and fixed by the tests in this phase
 
@@ -100,7 +100,7 @@ These were listed as known issues and are now fixed. Each fix has a test, and wh
 | VSK News Core | Not integrated: its API was not available to verify, and the brief allows only verified APIs. Integration is through the `avb/news/views_meta_key` and `avb/posts/query_args` filters. |
 | Static analysis | PHPStan runs only in CI. It can't be installed here: the sandbox refuses GitHub archive downloads without credentials. |
 | Dependencies | `composer.lock` was resolved on PHP 8.3. The runtime dependency (Plugin Update Checker 5.7) supports PHP 7.4+, while the dev tools (PHPUnit 11, PHPStan 2) need PHP 8.2+, so CI runs them on 8.3 only. |
-| Coverage gaps | Not tested: subdomain multisite networks, the browser suites on a network, the editor UI in an RTL admin language, other themes, page caches, translation plugins. Firefox and WebKit run in CI only. PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). |
+| Coverage gaps | Not tested: subdomain multisite networks, the browser suites on a network, the editor UI in an RTL admin language, other themes, page caches, translation plugins. Firefox and WebKit run in CI only, functional tests only (the visual baselines are Chromium's). PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). |
 | Accessibility | Automated axe checks and a keyboard-only test. There has been **no manual screen-reader audit**, so WCAG 2.2 AA conformance is **not claimed**. |
 | Performance | Bundle sizes have a CI budget (see test results). No Lighthouse or runtime performance measurement. |
 | i18n | No translation ships. Loading one is tested with generated files for a test locale, not with a real translation. Editor and admin JS strings need `wp i18n make-json` on a translated `.po`; the template references `assets/editor.js` / `assets/admin.js` for that. |

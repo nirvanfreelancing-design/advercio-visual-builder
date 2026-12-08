@@ -37,7 +37,7 @@ A drag-and-drop visual website builder for WordPress, with a Theme Builder, reus
 - WordPress 6.4+ (tested on 6.8.2)
 - PHP 7.4+ (CI: syntax on 7.4, 8.1 and 8.3; a runtime smoke test on 7.4 + MySQL 5.7 and 8.1 + MariaDB 10.6; the full suites on 8.3)
 - MySQL 5.7+ or MariaDB 10.6+ (SQLite works too)
-- A modern browser for the editor (evergreen Chromium, Firefox, Safari). Automated tests cover Chromium only.
+- A modern browser for the editor (evergreen Chromium, Firefox, Safari). CI runs the browser tests in Chromium, Firefox and WebKit.
 
 ## Quick start
 
