@@ -40,7 +40,12 @@ const fontFaces = (
   .join('');
 
 async function pinFonts(page: Page): Promise<void> {
-  await page.addStyleTag({ content: `${fontFaces}*,*::before,*::after{font-family:"AVB Visual Sans"!important}` });
+  // The document root also gets a fixed base size, line height and weight, so text that
+  // inherits them does not depend on the theme version (theme.json presets differ between
+  // releases). Elements with their own typography keep it.
+  await page.addStyleTag({
+    content: `${fontFaces}*,*::before,*::after{font-family:"AVB Visual Sans"!important}.avb-root{font-size:16px;line-height:1.6;font-weight:400;letter-spacing:normal}`,
+  });
   await page.evaluate(async () => {
     const specs = ['400 16px', '600 16px', '700 16px', 'italic 400 16px'];
     // Load both the Latin and the Devanagari faces of every weight before the screenshot.

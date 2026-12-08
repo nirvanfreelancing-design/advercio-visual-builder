@@ -58,6 +58,63 @@ jobs:
         run: node scripts/make-pot.mjs --check
       - run: npm run build
 
+  compat:
+    name: Runtime on PHP ${{ matrix.php }} + ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    needs: [php]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '7.4', db: 'mysql:5.7' }
+          - { php: '8.1', db: 'mariadb:10.6' }
+          - { php: '8.3', db: 'mysql:8.0', integration: true }
+    services:
+      db:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: avb_test
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: avb_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot || mariadb-admin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      WP_DIR: ${{ github.workspace }}/../wp
+      AVB_DB: mysql
+      DB_HOST: 127.0.0.1
+      DB_NAME: avb_test
+      DB_USER: root
+      DB_PASSWORD: root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          coverage: none
+          tools: composer:v2
+      # PHPUnit 11 needs PHP 8.2+, so older PHP gets the production dependency only
+      # and the PHPUnit-free runtime smoke test.
+      - if: ${{ !matrix.integration }}
+        run: composer install --no-dev --no-interaction --no-progress
+      - if: ${{ matrix.integration }}
+        run: composer install --no-interaction --no-progress
+      - name: Create WordPress 6.8.2 site on ${{ matrix.db }}
+        run: scripts/setup-wp-sqlite.sh "$WP_DIR" 6.8.2
+      - name: Runtime smoke (every widget, REST save, render, updater)
+        run: php tests/smoke/runtime-smoke.php "$WP_DIR/wp-load.php"
+      - if: ${{ matrix.integration }}
+        name: PHPUnit integration suite on MySQL
+        run: AVB_WP_LOAD="$WP_DIR/wp-load.php" vendor/bin/phpunit --testsuite integration
+      - name: Fail on PHP notices/warnings from the plugin
+        if: always()
+        run: |
+          pattern='advercio-visual-builder/(includes|templates)/|advercio-visual-builder/(advercio-visual-builder|uninstall)\.php'
+          if [ -f "$WP_DIR/wp-content/debug.log" ] && grep -E "$pattern" "$WP_DIR/wp-content/debug.log"; then exit 1; fi
+
   wordpress:
     name: Real WordPress (integration + Playwright e2e/visual)
     runs-on: ubuntu-latest

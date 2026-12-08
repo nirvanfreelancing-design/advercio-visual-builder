@@ -30,6 +30,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Imported templates never keep scripts, even for administrators.
 - The PHP style compiler re-validates every CSS value (defence in depth).
 - Saves that exceed the document limits are refused instead of stored truncated.
+- Updates are offered only from a release that has the built `advercio-visual-builder.zip` asset, never from GitHub's source zipball (which lacks the built assets and would break the site).
 
 ### Fixed (during pre-release testing)
 - Built-in widget rules (news grids, form fields, menu collapse, CTA) ignored custom breakpoints; they now switch at the configured tablet and mobile widths.

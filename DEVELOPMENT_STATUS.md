@@ -19,7 +19,7 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 | --- | --- | --- |
 | `php -l` on all plugin PHP (8.3) | — | No errors |
 | PHPUnit unit | Stubbed WP functions | **46 tests, 158 assertions: pass** |
-| PHPUnit integration | **Real WordPress** | **43 tests, 133 assertions: pass** on the fresh site and on the dev site |
+| PHPUnit integration | **Real WordPress** | **47 tests, 159 assertions: pass** on the fresh site and on the dev site (SQLite) |
 | TypeScript `tsc --noEmit` (strict) | — | 0 errors |
 | ESLint (src, tests, scripts) | — | 0 problems |
 | Vitest | jsdom (Node for the build-script tests), no WordPress | **49 tests in 10 files: pass** |
@@ -29,6 +29,8 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 | Translation template (`make-pot.mjs --check`) | — | Up to date, 949 strings. `msgfmt --check` passes. Cross-checked against GNU xgettext on the PHP sources: no string missing. |
 | `debug.log` after the full e2e run | Real | No PHP notices or warnings from the plugin |
 | Release ZIP (`scripts/package.mjs`) | — | Builds. Production vendor contains only the Plugin Update Checker; secret scan clean. |
+| MariaDB 10.11 site (`AVB_DB=mysql`) | **Real WordPress on MariaDB** | Integration **47 tests: pass**; Playwright **22: pass**; runtime smoke **6 checks: pass**; no database errors or plugin warnings in debug.log |
+| Runtime smoke (`tests/smoke/runtime-smoke.php`) | Real WordPress, no PHPUnit | **Pass** on SQLite and MariaDB (PHP 8.3). I checked that it fails when a widget raises a PHP warning. |
 | `scripts/setup-wp-sqlite.sh` | — | Works **from local sources** (`WP_SOURCE_DIR`). The download path is **not run**, because wordpress.org is blocked in this sandbox. |
 | PHPStan (level 5) | — | Ran in CI only (it can't be installed locally). The first run found **5 errors**, all fixed in the following commit (below); the result of the re-run is in the commit's CI run. |
 | PHP 7.4 / 8.1 | — | **Not run** locally. CI lints the syntax on them; no tests run on them. |
@@ -70,24 +72,28 @@ These were listed as known issues and are now fixed. Each fix has a test, and wh
 6. **Visual baselines tied to installed fonts** (the CI failure). Fonts are now served by the test; see TESTING.md.
 7. **The editor tablet baseline captured part of the inspector panel.** At 1440 px the tablet canvas is clipped by its scroller, and an element screenshot includes whatever covers the clipped part. Editor shots now use a 1600 px window, and the spec asserts that the whole canvas is visible.
 8. **No `.pot`, no lock file.** Both are generated and committed, and CI checks the `.pot`.
+9. **Updates could install a broken plugin.** PUC was set to *prefer* the release ZIP. For a release without it, PUC offered GitHub's source zipball, which has no built `assets/` or `vendor/`. It now *requires* the ZIP. The new `UpdaterTest` found this: it failed before the change and passes after it.
+10. **Form email untested.** `FormHandlerTest` now runs core `wp_mail()` and checks the MIME message: recipient, Reply-To, subject and body. It also checks that a newline in the form name or in an email field cannot add a header.
+11. **Tablet canvas scrolled sideways at 1440 px.** Its side padding now shrinks before it scrolls.
+12. **Visual tests still differed in CI after font pinning.** Images printed to the CI log showed body text wrapping differently on the runner. Visual runs now pin Chromium's hinting flags and the document's base typography. Coverage was also widened: MySQL/MariaDB setup and the PHP 7.4/8.1 runtime smoke.
 
 ## Known issues and limitations
 
 | Area | Issue |
 | --- | --- |
 | Editor canvas | The theme's stylesheet is not loaded into the canvas (same-document rendering, not an iframe). Typography can differ from the frontend, for example the system font in the editor vs. the theme's Manrope on the frontend. |
-| Editor canvas | At a 1440 px window with both panels open, the canvas area is 769 px. The 768 px Tablet canvas plus its padding therefore scrolls sideways by about 23 px. It is fully reachable, just not fully visible at once. |
+| Editor canvas | Below about 1440 px of window width (with both panels open), the 768 px Tablet canvas no longer fits and scrolls sideways (73 px at 1366 px). The canvas padding already shrinks to zero first; use the zoom control to see the whole device. |
 | VSK News Core | Not integrated: its API was not available to verify, and the brief allows only verified APIs. Integration is through the `avb/news/views_meta_key` and `avb/posts/query_args` filters. |
 | Static analysis | PHPStan runs only in CI. It can't be installed here: the sandbox refuses GitHub archive downloads without credentials. |
 | Dependencies | `composer.lock` was resolved on PHP 8.3. The runtime dependency (Plugin Update Checker 5.7) supports PHP 7.4+, while the dev tools (PHPUnit 11, PHPStan 2) need PHP 8.2+, so CI runs them on 8.3 only. |
-| Coverage gaps | Not tested: PHP 7.4/8.1 runtime, MySQL/MariaDB, multisite, Firefox/WebKit, RTL languages, other themes, page caches, translation plugins. |
+| Coverage gaps | Not tested: multisite, Firefox/WebKit, RTL languages, other themes, page caches, translation plugins. PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). MySQL/MariaDB: see the test results. |
 | Accessibility | Automated axe checks only. There has been no manual screen-reader or keyboard-only audit, so WCAG 2.2 AA conformance is **not claimed**. |
 | Performance | Not measured beyond bundle size: editor.js 132 KB (41 KB gzip), frontend.js 17 KB (5.9 KB gzip), frontend.css 27.6 KB (6.3 KB gzip) plus 1.7 KB of breakpoint rules inline. No Lighthouse runs, no budget. |
 | i18n | The `.pot` is generated and checked, but no translation ships, and loading a translation has not been tested. Editor and admin JS strings need `wp i18n make-json` on a translated `.po`; the template references `assets/editor.js` / `assets/admin.js` for that. |
-| Forms | Email delivery is untested: the test site has no mail transport and the tests short-circuit `wp_mail`. |
+| Forms | The notification email is tested through core `wp_mail()` and PHPMailer up to the finished MIME message; actual delivery (SMTP or sendmail) is not, since the test site has no mail transport. On a host addressed by IP only, WordPress's default sender `wordpress@<ip>` is rejected by PHPMailer; that is core behaviour, and sites with a domain are unaffected. |
 | Map widget | Consent is per page view: the visitor's click is not remembered. Sites with a consent manager should use the `avb/map/require_consent` filter. |
 | Test data | The e2e teardown deletes the pages a run creates, but a run that is killed part-way can leave pages or changed breakpoint settings. Use a throwaway site. |
-| Updates | The Plugin Update Checker integration is wired but has never been exercised against a real GitHub release. |
+| Updates | The bundled Plugin Update Checker runs in an integration test with GitHub's API answered by fixed JSON. That covers our configuration, not GitHub itself: it has never run against a real release. By default it ignores pre-releases and drafts, so a 0.1.0 published as a pre-release is not offered to sites. |
 
 ## Commits
 

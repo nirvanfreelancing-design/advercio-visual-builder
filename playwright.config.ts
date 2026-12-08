@@ -33,7 +33,14 @@ export default defineConfig({
       name: 'visual',
       dependencies: ['setup'],
       testMatch: /visual\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], deviceScaleFactor: 1, storageState: 'test-results/.auth/admin.json' },
+      use: {
+        ...devices['Desktop Chrome'],
+        deviceScaleFactor: 1,
+        storageState: 'test-results/.auth/admin.json',
+        // Glyph rasterisation must not follow the machine's fontconfig hinting/LCD settings,
+        // which change glyph advances and therefore line wrapping (see TESTING.md).
+        launchOptions: { args: ['--font-render-hinting=none', '--disable-lcd-text'] },
+      },
     },
   ],
 });
