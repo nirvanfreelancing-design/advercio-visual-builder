@@ -29,9 +29,9 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 | `debug.log` after the full e2e run | Real | No PHP notices or warnings from the plugin |
 | Release ZIP (`scripts/package.mjs`) | — | Builds. Production vendor contains only the Plugin Update Checker; secret scan clean. |
 | `scripts/setup-wp-sqlite.sh` | — | Works **from local sources** (`WP_SOURCE_DIR`). The download path is **not run**, because wordpress.org is blocked in this sandbox. |
-| PHPStan (level 5) | — | **Not run.** It could not be installed in the development environment; the config exists and CI runs it. Expect findings on its first run. |
+| PHPStan (level 5) | — | Ran in CI only (it can't be installed locally). The first run found **5 errors**, all fixed in the following commit (below); the result of the re-run is in the commit's CI run. |
 | PHP 7.4 / 8.1 | — | **Not run** locally. CI lints the syntax on them; no tests run on them. |
-| GitHub Actions CI and release workflows | — | **Not run**: nothing has been pushed yet |
+| GitHub Actions CI | — | First run (48037938274): TypeScript and PHP 7.4/8.1 jobs passed; the PHP 8.3 job failed on PHPStan, so the real-WordPress job was skipped. The release workflow has **not run** (no tag pushed). |
 
 ## Defects found and fixed by the tests in this phase
 
@@ -44,7 +44,12 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 7. **Over-limit documents were saved truncated.** That is silent data loss; such saves are now refused with HTTP 400 and the stored copy is kept.
 8. **Accessibility.** The dynamic-content button was below the 24 px target size, and muted UI text had 4.39:1 contrast. Both fixed.
 9. **Widget search** now matches every word against the title, type or keywords, so "icon list" finds the List widget.
-10. **Small fixes:**
+10. **PHPStan findings:**
+    - core's revision hook was re-added even when another plugin had removed it;
+    - a non-variable was passed by reference to `wp_get_post_revision`;
+    - `'strlen'` was used as an `array_filter` callback;
+    - an invalid `container => false` was passed to `wp_nav_menu`.
+11. **Small fixes:**
     - missing form timestamp is now treated as a bot;
     - undefined form-field `width` notice;
     - accordion showed a double indicator;
@@ -61,7 +66,7 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 | Editor canvas | If the editor *window* is narrower than 1024 px, those same `frontend.css` media rules also apply in Desktop mode. |
 | Linked components | In the editor, CSS for `template`-widget components is compiled server-side with media queries, so it follows the window rather than the selected device. The frontend is correct. |
 | VSK News Core | Not integrated: its API was not available to verify, and the brief allows only verified APIs. Integration is through the `avb/news/views_meta_key` and `avb/posts/query_args` filters. |
-| Static analysis | PHPStan has never run (see above). |
+| Static analysis | PHPStan runs only in CI. |
 | Reproducibility | `composer.lock` is not committed. CI and the release packager resolve versions at build time. |
 | Coverage gaps | Not tested: PHP 7.4/8.1 runtime, MySQL/MariaDB, multisite, Firefox/WebKit, RTL languages, other themes, page caches, translation plugins. |
 | Accessibility | Automated axe checks only. There has been no manual screen-reader or keyboard-only audit, so WCAG 2.2 AA conformance is **not claimed**. |

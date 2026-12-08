@@ -486,7 +486,8 @@ final class RestApi {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function revision( \WP_REST_Request $request ) {
-		$rev = wp_get_post_revision( (int) $request['rev'] );
+		$rev_id = (int) $request['rev'];
+		$rev    = wp_get_post_revision( $rev_id );
 		if ( ! $rev || (int) $rev->post_parent !== (int) $request['id'] ) {
 			return new \WP_Error( 'avb_not_found', __( 'Revision not found.', 'advercio-visual-builder' ), array( 'status' => 404 ) );
 		}

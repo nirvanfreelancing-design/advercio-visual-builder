@@ -60,7 +60,7 @@ final class NavMenu extends Widget {
 		$html = $menu_id ? wp_nav_menu(
 			array(
 				'menu'        => $menu_id,
-				'container'   => false,
+				'container'   => '', // No wrapper element.
 				'menu_class'  => 'avb-menu',
 				'echo'        => false,
 				'fallback_cb' => false,

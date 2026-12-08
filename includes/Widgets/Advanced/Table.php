@@ -40,7 +40,9 @@ final class Table extends Widget {
 		);
 	}
 	public function render( array $props, array $element, RenderContext $ctx ): string {
-		$rows = array_values( array_filter( array_map( 'trim', explode( "\n", (string) ( $props['data'] ?? '' ) ) ), 'strlen' ) );
+		$rows = array_values( array_filter( array_map( 'trim', explode( "\n", (string) ( $props['data'] ?? '' ) ) ), static function ( string $line ): bool {
+			return '' !== $line;
+		} ) );
 		if ( ! $rows ) {
 			return '';
 		}

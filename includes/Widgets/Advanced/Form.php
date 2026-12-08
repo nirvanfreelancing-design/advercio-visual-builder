@@ -92,7 +92,9 @@ final class Form extends Widget {
 	 * @return array<int, string>
 	 */
 	public static function options( array $field ): array {
-		return array_values( array_filter( array_map( 'trim', explode( "\n", (string) ( $field['options'] ?? '' ) ) ), 'strlen' ) );
+		return array_values( array_filter( array_map( 'trim', explode( "\n", (string) ( $field['options'] ?? '' ) ) ), static function ( string $line ): bool {
+			return '' !== $line;
+		} ) );
 	}
 	public function render( array $props, array $element, RenderContext $ctx ): string {
 		$id   = 'avb-form-' . $element['id'];
