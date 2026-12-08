@@ -21,6 +21,16 @@ All notable changes to this project are documented here. The format follows [Kee
 - GitHub Actions CI and release workflow (draft releases), release packager, Plugin Update Checker integration.
 - Test suites: PHPUnit unit and real-WordPress integration, Vitest, Playwright e2e and visual.
 
+- Automated accessibility checks (axe-core) for frontend widgets and the editor UI.
+
 ### Security
 - Imported templates never keep scripts, even for administrators.
 - The PHP style compiler re-validates every CSS value (defence in depth).
+- Saves that exceed the document limits are refused instead of stored truncated.
+
+### Fixed (during pre-release testing)
+- REST URLs with query strings broke under plain permalinks.
+- Editor showed tablet/mobile styles in Desktop mode on narrow windows.
+- Widget-internal responsive CSS ignored the editor's device mode.
+- Theme and wp-admin heading styles overrode the user's heading colour and font.
+- Editor: target size of the dynamic-content button; contrast of muted text; multi-word widget search.

@@ -9,6 +9,8 @@ There are four layers of tests. Each one says plainly whether it uses **real Wor
 | **Vitest** | `npm test` | Node + jsdom | Unit tests of the TS engine and editor store. jsdom stands in for the browser DOM. There is no WordPress; the editor config is a minimal test fixture. |
 | **Playwright** e2e + visual | `npx playwright test --trace off` | Real browser against a running real WordPress | **Real.** It logs in, builds pages in the editor, publishes them and checks the frontend as an anonymous visitor. The main editor, theme-builder and widget flows also assert that there were no console errors or page errors (sandbox network failures such as Gravatar are ignored). |
 
+Accessibility: `tests/e2e/a11y.spec.ts` runs **axe-core** (WCAG 2.0/2.1/2.2 A and AA rules) on 22 frontend widget types, on the visual fixture page (contrast) and on the editor toolbar, panels and inspector. Automated rules catch only part of WCAG; there has been **no manual screen-reader or keyboard audit by a person**.
+
 Static checks: `npm run typecheck`, `npm run lint`, `composer lint` (`php -l`) and `composer stan` (PHPStan level 5).
 
 ## Running everything locally

@@ -73,7 +73,14 @@ function ElementsTab() {
   const docType = useEditor((s) => s.doc.type);
   const widgets = config().widgets;
   const query = q.trim().toLowerCase();
-  const matches = query ? widgets.filter((w) => w.title.toLowerCase().includes(query) || w.type.includes(query) || w.keywords.some((k) => k.toLowerCase().includes(query))) : widgets;
+  // Every word must match the title, type or a keyword ("icon list" finds the List widget, type icon-list).
+  const words = query.split(/\s+/).filter(Boolean);
+  const matches = words.length
+    ? widgets.filter((w) => {
+        const hay = [w.title.toLowerCase(), w.type, ...w.keywords.map((k) => k.toLowerCase())];
+        return words.every((q) => hay.some((h) => h.includes(q)));
+      })
+    : widgets;
   const cats = Array.from(new Set(widgets.map((w) => w.category)));
   // Theme widgets are most relevant when editing theme templates; keep them last on pages.
   if (docType === 'page' || docType === 'section') cats.sort((a, b) => (a === 'theme' ? 1 : b === 'theme' ? -1 : 0));
