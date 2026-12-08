@@ -333,20 +333,44 @@ function videos(root: ParentNode): void {
 /* ------------------------------------------------------------------ map */
 
 /** Click-to-load Google Maps: nothing is requested from Google before the click. */
+const MAP_CONSENT_KEY = 'avb-map-consent';
+
+/** Whether the visitor already agreed to load Google Maps in this tab. */
+function mapConsentGiven(): boolean {
+  try {
+    return window.sessionStorage.getItem(MAP_CONSENT_KEY) === '1';
+  } catch {
+    return false; // storage blocked: ask every time
+  }
+}
+
+function loadMap(box: HTMLElement, focus: boolean): void {
+  const src = box.dataset.embed ?? '';
+  if (!/^https:\/\/maps\.google\.com\/maps\?/.test(src)) return;
+  const f = document.createElement('iframe');
+  f.className = 'avb-map-frame';
+  f.src = src;
+  f.title = box.dataset.title || 'Map';
+  f.referrerPolicy = 'no-referrer-when-downgrade';
+  box.replaceWith(f);
+  if (focus) f.focus();
+}
+
 function maps(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>('.avb-map-consent').forEach((box) => {
     if (!once(box, 'Map')) return;
+    // Consent is remembered in sessionStorage: for this tab, until it is closed, so the
+    // visitor is not asked again on every map and page.
+    if (!inEditor() && mapConsentGiven()) return loadMap(box, false);
     box.querySelector('.avb-map-load')?.addEventListener('click', () => {
       if (inEditor()) return;
-      const src = box.dataset.embed ?? '';
-      if (!/^https:\/\/maps\.google\.com\/maps\?/.test(src)) return;
-      const f = document.createElement('iframe');
-      f.className = 'avb-map-frame';
-      f.src = src;
-      f.title = box.dataset.title || 'Map';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      box.replaceWith(f);
-      f.focus();
+      try {
+        window.sessionStorage.setItem(MAP_CONSENT_KEY, '1');
+      } catch {
+        /* storage blocked: consent applies to this map only */
+      }
+      loadMap(box, true);
+      document.querySelectorAll<HTMLElement>('.avb-map-consent').forEach((other) => loadMap(other, false));
     });
   });
 }

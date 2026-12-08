@@ -102,27 +102,40 @@ test.describe.serial('interactive widgets', () => {
     expect(errors).toEqual([]);
   });
 
-  test('map loads Google only after the visitor clicks', async ({ page, browser }) => {
+  test('map loads Google only after the visitor clicks, and remembers it for the tab', async ({ page, browser }) => {
     const id = await createPageWithDocument(page, 'Map consent', {
       schemaVersion: 1,
       type: 'page',
       settings: {},
-      elements: [{ id: 'mapc1234', type: 'map', props: { address: 'Paris' }, style: {}, advanced: {}, children: [] }],
+      elements: [
+        { id: 'mapc1234', type: 'map', props: { address: 'Paris' }, style: {}, advanced: {}, children: [] },
+        { id: 'mapc5678', type: 'map', props: { address: 'Lyon' }, style: {}, advanced: {}, children: [] },
+      ],
     });
     const ctx = await browser.newContext();
-    const p = await ctx.newPage();
     const google: string[] = [];
-    await p.route(/google\.com/, (route) => {
+    await ctx.route(/google\.com/, (route) => {
       google.push(route.request().url());
       return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>map</p>' });
     });
+    const p = await ctx.newPage();
     await p.goto(`/?page_id=${id}`);
-    await expect(p.locator('.avb-map-consent')).toBeVisible();
-    await expect(p.locator('.avb-map-link')).toHaveAttribute('href', /google\.com\/maps\/search/);
+    await expect(p.locator('.avb-map-consent')).toHaveCount(2);
+    await expect(p.locator('.avb-map-link').first()).toHaveAttribute('href', /google\.com\/maps\/search/);
     expect(google).toEqual([]);
-    await p.click('.avb-map-load');
-    await expect(p.locator('iframe.avb-map-frame')).toHaveAttribute('src', /^https:\/\/maps\.google\.com\/maps\?q=Paris/);
+    // One click loads every map on the page.
+    await p.locator('.avb-map-load').first().click();
+    await expect(p.locator('iframe.avb-map-frame')).toHaveCount(2);
+    await expect(p.locator('iframe.avb-map-frame').first()).toHaveAttribute('src', /^https:\/\/maps\.google\.com\/maps\?q=Paris/);
     await expect.poll(() => google.length).toBeGreaterThan(0);
+    // The choice holds for the rest of the browser session in this tab ...
+    await p.reload();
+    await expect(p.locator('iframe.avb-map-frame')).toHaveCount(2);
+    await expect(p.locator('.avb-map-consent')).toHaveCount(0);
+    // ... but a new tab asks again (sessionStorage is per tab).
+    const other = await ctx.newPage();
+    await other.goto(`/?page_id=${id}`);
+    await expect(other.locator('.avb-map-consent')).toHaveCount(2);
     await ctx.close();
   });
 });
