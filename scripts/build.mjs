@@ -6,6 +6,8 @@
 import * as esbuild from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { canvasResponsiveCss } from './canvas-css.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dev = process.argv.includes('--dev');
@@ -59,4 +61,7 @@ if (watch) {
   }
 } else {
   await Promise.all(configs.map((c) => esbuild.build(c)));
+  // Editor canvas: device-scoped copies of frontend.css's responsive rules (see canvas-css.mjs).
+  // Not regenerated in --watch mode; run a full build after changing frontend.css media queries.
+  appendFileSync(path.join(root, 'assets/editor.css'), '\n/* canvas device rules (generated) */\n' + canvasResponsiveCss(readFileSync(path.join(root, 'src/css/frontend.css'), 'utf8')));
 }

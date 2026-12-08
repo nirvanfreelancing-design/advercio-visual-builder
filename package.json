@@ -10,7 +10,7 @@
     "build:dev": "node scripts/build.mjs --dev",
     "watch": "node scripts/build.mjs --dev --watch",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint src tests/js",
+    "lint": "eslint src tests scripts",
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",

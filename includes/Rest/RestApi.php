@@ -313,6 +313,19 @@ final class RestApi {
 		} finally {
 			Controls::$allow_unfiltered_html = false;
 		}
+		if ( $sanitizer->limit_exceeded() ) {
+			// Never store a truncated copy of the user's work.
+			return new \WP_Error(
+				'avb_document_too_large',
+				sprintf(
+					/* translators: 1: max depth, 2: max elements */
+					__( 'The document exceeds the limits (%1$d nesting levels, %2$d elements) and was not saved. Reduce nesting or split it into templates.', 'advercio-visual-builder' ),
+					Document::MAX_DEPTH,
+					Document::MAX_ELEMENTS
+				),
+				array( 'status' => 400 )
+			);
+		}
 		$doc['type'] = $type;
 		return array( $doc, $sanitizer->errors() );
 	}

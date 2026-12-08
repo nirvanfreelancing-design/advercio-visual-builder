@@ -14,6 +14,18 @@ test.describe.serial('interactive widgets', () => {
     }
     await expect(page.locator('[data-avb-type="news-grid"] .avb-server-preview')).toBeVisible();
     await expect(page.locator('[data-avb-type="form"] form')).toBeVisible();
+
+    // Widget-internal responsive CSS (frontend.css media queries) follows the selected
+    // device, not the editor window: the 50% Name/Email fields stack in Mobile mode.
+    const fields = page.locator('[data-avb-type="form"] .avb-field');
+    const stacked = async () => {
+      const [a, b] = await fields.evaluateAll((els) => els.slice(0, 2).map((e) => e.getBoundingClientRect().top));
+      return b > a;
+    };
+    expect(await stacked()).toBe(false);
+    await page.click('.avb-toolbar [role="radio"][title^="Mobile"]');
+    await expect.poll(stacked).toBe(true);
+    await page.click('.avb-toolbar [role="radio"][title^="Desktop"]');
     await publish(page);
     expect(errors).toEqual([]);
   });

@@ -64,4 +64,17 @@ final class RestPermissionsTest extends WpTestCase {
 		$res = $this->rest( 'POST', '/avb/v1/render', array( 'documentId' => $id, 'elements' => array( self::el( 'text' ) ) ) );
 		$this->assertContains( $res->get_status(), array( 401, 403 ) );
 	}
+
+	public function test_over_limit_document_is_refused_and_saved_copy_kept(): void {
+		$this->as_admin();
+		$id = $this->page();
+		$this->assertSame( 200, $this->rest( 'POST', "/avb/v1/documents/$id", array( 'document' => self::doc( array( self::el( 'heading', array( 'text' => 'Keep me' ) ) ) ) ) )->get_status() );
+		$deep = self::el( 'text' );
+		for ( $i = 0; $i < 30; $i++ ) {
+			$deep = self::el( 'container', array(), array( $deep ) );
+		}
+		$res = $this->rest( 'POST', "/avb/v1/documents/$id", array( 'document' => self::doc( array( $deep ) ), 'force' => true ) );
+		$this->assertSame( 400, $res->get_status() );
+		$this->assertSame( 'Keep me', Repository::load( $id )['elements'][0]['props']['text'], 'no truncated copy was stored' );
+	}
 }

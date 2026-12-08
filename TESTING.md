@@ -1,0 +1,75 @@
+# Testing
+
+There are four layers of tests. Each one says plainly whether it uses **real WordPress** or **stubs/mocks**.
+
+| Suite | Command | Environment | Real or mocked |
+| --- | --- | --- | --- |
+| PHPUnit **unit** | `vendor/bin/phpunit --testsuite unit` | PHP only | **Stubbed**: `tests/php/stubs.php` defines a handful of WP functions (`__`, `sanitize_key`, `esc_url_raw`, …). It covers pure logic only: style validation, condition resolution, document migration. |
+| PHPUnit **integration** | `AVB_WP_LOAD=/path/to/wp-load.php vendor/bin/phpunit --testsuite integration` | Real WordPress + SQLite | **Real.** Loads an actual WordPress install, with real users, roles, REST dispatch, post meta and revisions. Without `AVB_WP_LOAD` every test is **skipped**, never faked. |
+| **Vitest** | `npm test` | Node + jsdom | Unit tests of the TS engine and editor store. jsdom stands in for the browser DOM. There is no WordPress; the editor config is a minimal test fixture. |
+| **Playwright** e2e + visual | `npx playwright test --trace off` | Real browser against a running real WordPress | **Real.** It logs in, builds pages in the editor, publishes them and checks the frontend as an anonymous visitor. The main editor, theme-builder and widget flows also assert that there were no console errors or page errors (sandbox network failures such as Gravatar are ignored). |
+
+Static checks: `npm run typecheck`, `npm run lint`, `composer lint` (`php -l`) and `composer stan` (PHPStan level 5).
+
+## Running everything locally
+
+```bash
+composer install && npm ci && npm run build
+scripts/setup-wp-sqlite.sh /tmp/avb-wp 6.8.2        # fresh WordPress + SQLite, plugin symlinked and active, admin/admin
+php -S 127.0.0.1:8889 -t /tmp/avb-wp &               # serve it
+vendor/bin/phpunit --testsuite unit
+AVB_WP_LOAD=/tmp/avb-wp/wp-load.php vendor/bin/phpunit --testsuite integration
+npm run typecheck && npm run lint && npm test
+npx playwright test --trace off                      # AVB_E2E_BASE_URL, AVB_E2E_USER, AVB_E2E_PASS to override
+```
+
+On machines that cannot reach wordpress.org, pass local copies: `WP_SOURCE_DIR=<extracted wordpress> SQLITE_SOURCE_DIR=<sqlite-database-integration plugin>`.
+
+The e2e tests create pages, and the theme-builder test creates a header template that it deletes again. Use a throwaway site.
+
+## PHP ↔ TS style parity
+
+`tests/fixtures/style-parity.cases.json` holds hand-written inputs, including hostile values. `tests/fixtures/style-parity.json` is **generated from the PHP compiler** inside real WordPress:
+
+```bash
+AVB_WP_LOAD=/tmp/avb-wp/wp-load.php php scripts/generate-style-parity.php
+```
+
+`StyleParityTest` (PHP) fails if the PHP output or the compiler config drifts from the committed fixture. `tests/js/style-parity.test.ts` fails if the TS compiler differs from it by a single byte. Regenerate only for an *intended* compiler change, and review the diff of the `expected` strings.
+
+## Visual regression
+
+`tests/e2e/visual.spec.ts` renders one fixture document (`tests/e2e/fixtures/visual-document.json`) with long Hindi and English text, nested flex and grid containers, hover styles and `hideOn`. It renders it on the **frontend** at 1440, 820 and 390 px, and in the **editor canvas** in Desktop, Tablet and Mobile modes. It compares against `tests/e2e/__screenshots__/` with `maxDiffPixelRatio: 0.01`. It also asserts that there is no horizontal overflow and that the mobile-hidden card is hidden.
+
+- The frontend shots hide site chrome (theme or builder header and footer), so the baseline does not depend on the site's header.
+- **Baselines are environment-specific.** Fonts, anti-aliasing, the theme and the Chromium version all change pixels. They were generated in the environment below and must be regenerated (`npm run e2e:update`) for a different one.
+- **Never update a baseline to make a failing run pass.** Open the `*-diff.png` in `test-results/` first. Update only after confirming that the new rendering is correct, and say why in the commit message.
+
+## Environment matrix
+
+| Component | Version used for the recorded results | Notes |
+| --- | --- | --- |
+| WordPress | 6.8.2 | SQLite via the `sqlite-database-integration` plugin (not MySQL) |
+| Theme | Twenty Twenty-Five | Visual baselines depend on it |
+| PHP | 8.3.6 (CLI, built-in server) | CI also lints with 7.4 and 8.1. **PHP 7.4 has not been run against the test suites.** |
+| Node | 22 | |
+| Browser | Chromium 158 (Playwright 1.63, headless, Linux) | **Firefox and WebKit are not tested.** |
+| Database | SQLite only | **MySQL/MariaDB are not tested.** |
+| Multisite | — | **Not tested.** |
+| Other themes / page caches / translation plugins | — | **Not tested.** |
+
+The latest recorded results are in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+
+## What the suites cover
+
+- **Unit (PHP):** properties and value validation; condition specificity, exclusion veto, tie-breaks and order independence; migrations, newer-schema refusal, ID regeneration, unicode.
+- **Integration (real WP):**
+  - Sanitizer: XSS, the HTML capability, links, styles, duplicate IDs, unknown widgets kept, depth, dynamic and protected meta.
+  - Repository: unicode round trip, 409 conflict, force save, HTML fallback, revisions, per-user autosave.
+  - Library: import/export round trip, drafts, no overwrite, no scripts, bad packages rejected.
+  - FormHandler: valid submission stored, validation errors, bot traps, rate limit, unpublished pages.
+  - Render: escaping, hidden elements, visibility conditions, responsive CSS and `hideOn`, boxed routing, recursion guard, `the_content`.
+  - REST permissions: anonymous, subscriber, author, contributor and editor access, 409 conflicts, over-limit refusal.
+  - Style parity.
+- **Vitest:** tree operations; history and coalescing; document normalisation and migration; HTML sanitiser; store commands (add, style per device and hover, undo/redo, lock, group, duplicate, nudge, undoable restore); clipboard (top-level copy, new IDs, foreign formats, paste style, cut); REST URL joining; style parity and editor device mode.
+- **Playwright e2e:** layout preset, click-to-add, inline editing in Hindi and English, HTML5 drag and drop, search-add, style colour, undo/redo, mobile stacking, publish, frontend render, reload without a false recovery prompt; keyboard copy/paste, duplicate, delete, undo and the shortcuts dialog; header template with server previews and an entire-site condition used on the frontend; news grid, tabs, form, accordion and counter (frontend tab keyboard navigation, accordion, form validation and submission); crash recovery restore plus undo; conflict dialog on a stale save.
