@@ -29,6 +29,9 @@ for (const [device, viewport] of Object.entries(viewports)) {
     const ctx = await browser.newContext({ viewport }); // anonymous visitor
     const page = await ctx.newPage();
     await page.goto(`/?page_id=${pageId}`);
+    // Site chrome (theme or builder header/footer) varies per site and shifts the
+    // document by fractional pixels; hide it so only the document is compared.
+    await page.addStyleTag({ content: '.wp-site-blocks > header, .wp-site-blocks > footer, .avb-site-header, .avb-site-footer, #wpadminbar { display: none !important; }' });
     const root = page.locator(`.avb-doc-${pageId}`);
     await expect(root).toBeVisible();
     await page.evaluate(() => document.fonts.ready);

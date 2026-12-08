@@ -8,17 +8,29 @@ set -euo pipefail
 
 DIR="${1:?usage: setup-wp-sqlite.sh <target-dir> [wp-version]}"
 WP_VERSION="${2:-6.8.2}"
-SQLITE_VERSION="${SQLITE_VERSION:-2.2.3}"
+# Optional local sources (offline machines): WP_SOURCE_DIR=<extracted wordpress>, SQLITE_SOURCE_DIR=<plugin dir>.
+WP_SOURCE_DIR="${WP_SOURCE_DIR:-}"
+SQLITE_SOURCE_DIR="${SQLITE_SOURCE_DIR:-}"
 URL="${AVB_E2E_BASE_URL:-http://127.0.0.1:8889}"
 PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 mkdir -p "$DIR"
 TMP="$(mktemp -d)"
-curl -fsSL "https://wordpress.org/wordpress-${WP_VERSION}.tar.gz" -o "$TMP/wp.tgz"
-tar -xzf "$TMP/wp.tgz" -C "$TMP"
-cp -R "$TMP/wordpress/." "$DIR/"
-curl -fsSL "https://downloads.wordpress.org/plugin/sqlite-database-integration.${SQLITE_VERSION}.zip" -o "$TMP/sqlite.zip"
-unzip -q "$TMP/sqlite.zip" -d "$DIR/wp-content/plugins/"
+if [ -n "$WP_SOURCE_DIR" ]; then
+  cp -R "$WP_SOURCE_DIR/." "$DIR/"
+  rm -rf "$DIR/wp-config.php" "$DIR/wp-content/database" "$DIR/wp-content/db.php" "$DIR/wp-content/debug.log" "$DIR/wp-content/uploads" "$DIR/wp-content/plugins"
+  mkdir -p "$DIR/wp-content/plugins"
+else
+  curl -fsSL "https://wordpress.org/wordpress-${WP_VERSION}.tar.gz" -o "$TMP/wp.tgz"
+  tar -xzf "$TMP/wp.tgz" -C "$TMP"
+  cp -R "$TMP/wordpress/." "$DIR/"
+fi
+if [ -n "$SQLITE_SOURCE_DIR" ]; then
+  cp -R "$SQLITE_SOURCE_DIR" "$DIR/wp-content/plugins/sqlite-database-integration"
+else
+  curl -fsSL "https://downloads.wordpress.org/plugin/sqlite-database-integration.zip" -o "$TMP/sqlite.zip"
+  unzip -q "$TMP/sqlite.zip" -d "$DIR/wp-content/plugins/"
+fi
 sed "s#{SQLITE_IMPLEMENTATION_FOLDER_PATH}#${DIR}/wp-content/plugins/sqlite-database-integration#; s#{SQLITE_PLUGIN}#sqlite-database-integration/load.php#" \
   "$DIR/wp-content/plugins/sqlite-database-integration/db.copy" > "$DIR/wp-content/db.php"
 mkdir -p "$DIR/wp-content/database"
@@ -48,6 +60,7 @@ define( "WP_INSTALLING", true );
 $_SERVER["HTTP_HOST"] = parse_url( $argv[2], PHP_URL_HOST ) . ":" . parse_url( $argv[2], PHP_URL_PORT );
 require $argv[1] . "/wp-load.php";
 require_once ABSPATH . "wp-admin/includes/upgrade.php";
+add_filter( "pre_wp_mail", "__return_true" );
 wp_install( "AVB Test", "admin", "admin@example.com", true, "", "admin" );
 update_option( "siteurl", $argv[2] ); update_option( "home", $argv[2] );
 update_option( "permalink_structure", "" );

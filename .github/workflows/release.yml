@@ -1,0 +1,39 @@
+name: Release
+
+# Runs only when a maintainer pushes a version tag (e.g. v0.2.0). It builds the
+# ZIP and creates a DRAFT release; a human reviews and publishes it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check tag matches plugin version
+        run: |
+          v=$(sed -n 's/^ \* Version: *//p' advercio-visual-builder.php)
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME != plugin version $v"; exit 1; }
+          grep -q "define( 'AVB_VERSION', '$v' )" advercio-visual-builder.php
+          grep -q "## \[$v\]" CHANGELOG.md
+      - run: node scripts/package.mjs --build
+      - name: Create draft release with ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk "/^## \[${GITHUB_REF_NAME#v}\]/{f=1;next}/^## \[/{f=0}f" CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/advercio-visual-builder.zip --draft --title "$GITHUB_REF_NAME" --notes "$notes"
