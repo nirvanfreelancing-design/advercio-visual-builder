@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- Multisite: network activation sets up every site, sites created later are set up automatically, and uninstall cleans every site of a network.
+- The editor canvas loads the theme's global styles (theme.json) and web fonts, scoped to the canvas, so its typography matches the frontend. Filter: `avb/editor/theme_styles`.
+- Tablet and mobile canvases scale down to fit narrow windows instead of scrolling sideways; the zoom label shows the effective scale.
+- Keyboard: Ctrl+Shift+E moves focus to the widget search, and Ctrl+Shift+L to the selected element in the navigator.
+- Tests: multisite integration, translation loading (PHP and editor script), right-to-left frontend, keyboard-only editing, canvas fit and theme styles. CI adds a multisite job, Firefox and WebKit runs of the functional browser tests, and a gzip size budget for the built assets.
+
+### Fixed
+- Right-to-left sites: the arrow keys in tabs, carousels and the lightbox now follow the visual order, carousel scrolling no longer assumes left-to-right, the pricing badge stays centred, and left/right popups stay on their side.
+- Focus was lost (moved to the page body) after inline text editing ended with Enter or Escape; it now returns to where it was.
+- At 1280 px the editor toolbar's right-hand buttons overlapped the zoom controls.
+- `uninstall.php` cleaned only the main site of a network; its description also did not match what it did.
+- The runtime smoke test checked the render endpoint against post 1 instead of its own page.
+
 ## [0.1.0] - 2026-12-08 (pre-release)
 
 ### Added

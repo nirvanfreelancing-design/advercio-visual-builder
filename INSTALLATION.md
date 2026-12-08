@@ -42,9 +42,13 @@ Updates come from GitHub releases through the Plugin Update Checker. The release
 - **Supported post types:** pages and posts by default. Change them with the `avb/supported_post_types` filter.
 - **Theme Builder:** Advercio → *Theme Builder*. Create a template, then set its conditions and priority.
 
+## Multisite
+
+Network-activate the plugin from *Network Admin → Plugins*: every existing site is set up, and sites created later are set up automatically. Settings, documents and templates are per site. On a network only super admins have `unfiltered_html`, so the HTML widget keeps scripts only for them; site administrators get filtered HTML.
+
 ## Uninstall
 
-Deleting the plugin from the Plugins screen runs `uninstall.php`, which removes the plugin's options.
+Deleting the plugin from the Plugins screen runs `uninstall.php`, which removes the plugin's options. On a multisite network it does this for every site.
 
 - By default, page documents, templates and form submissions are **kept**. Each builder page also keeps a plain-HTML fallback in `post_content`, so pages do not go blank.
 - To remove all data as well, define `AVB_REMOVE_ALL_DATA` as `true` in `wp-config.php` before deleting. This removes every `_avb_*` meta, all templates and all submissions, and it is irreversible.

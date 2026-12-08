@@ -1,40 +1,38 @@
 # Development status
 
-**Version:** 0.1.0 (pre-release; the `v0.1.0` tag is not on GitHub yet) · **Branch:** `claude/happy-mayer-a3lomq` · **Last updated:** 2026-12-08
+**Version:** 0.2.0 (the `v0.2.0` tag is not on GitHub yet; see Release) · **Branch:** `claude/happy-mayer-a3lomq`, [pull request #1](https://github.com/nirvanfreelancing-design/advercio-visual-builder/pull/1) into `main` · **Last updated:** 2026-12-08
 
 Every result below was produced by actually running the suite. Anything not run is labelled **not run**.
 
-## Test results
+## Test results (0.2.0)
 
-All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTING.md):
+All suites ran on 2026-12-08 on these machines and sites:
 
-- WordPress 6.8.2 + SQLite, Twenty Twenty-Five theme;
-- PHP 8.3.6;
-- Node 22;
-- headless Chromium 158 (Playwright 1.63).
-
-"Fresh site" means a site created by `scripts/setup-wp-sqlite.sh` immediately before the run. "Dev site" is the long-lived development site.
+- PHP 8.3.6, Node 22, headless Chromium 158 (Playwright 1.63), WordPress 6.8.2, Twenty Twenty-Five.
+- Four sites, each created by `scripts/setup-wp-sqlite.sh`:
+  - **dev site:** SQLite, long-lived;
+  - **fresh site:** SQLite;
+  - **MariaDB site:** MariaDB 10.11;
+  - **network:** a multisite subdirectory network on MariaDB 10.11, plugin network-activated.
 
 | Suite | Real or mocked | Result |
 | --- | --- | --- |
 | `php -l` on all plugin PHP (8.3) | — | No errors |
-| PHPUnit unit | Stubbed WP functions | **46 tests, 158 assertions: pass** |
-| PHPUnit integration | **Real WordPress** | **47 tests, 159 assertions: pass** on the fresh site and on the dev site (SQLite) |
+| PHPUnit unit | Stubbed WP functions | **50 tests, 162 assertions: pass** |
+| PHPUnit integration | **Real WordPress** | **53 tests**. On the dev, fresh and MariaDB sites: 49 pass, and the 4 multisite tests are skipped (single site). On the **network**: **all 53 pass**, multisite tests included. |
 | TypeScript `tsc --noEmit` (strict) | — | 0 errors |
 | ESLint (src, tests, scripts) | — | 0 problems |
-| Vitest | jsdom (Node for the build-script tests), no WordPress | **49 tests in 10 files: pass** |
-| Playwright e2e (11 tests) | **Real WordPress, real browser** | **Pass** on both sites. A teardown step then deleted every page the run created; the page count before and after a full run was the same (56). |
-| Playwright visual (6 screenshots) | Real | **Pass** on both sites. The baselines were regenerated on a fresh site, with test-served fonts, and reviewed by eye before committing. They also pass with the system's Inter and Devanagari fonts hidden from fontconfig; with font pinning off, the same run fails by about 3%. |
-| Playwright accessibility (3 axe scans) | Real | **Pass**: no WCAG A/AA rule violations |
-| Translation template (`make-pot.mjs --check`) | — | Up to date, 949 strings. `msgfmt --check` passes. Cross-checked against GNU xgettext on the PHP sources: no string missing. |
-| `debug.log` after the full e2e run | Real | No PHP notices or warnings from the plugin |
-| Release ZIP (`scripts/package.mjs`) | — | Builds. Production vendor contains only the Plugin Update Checker; secret scan clean. |
-| MariaDB 10.11 site (`AVB_DB=mysql`) | **Real WordPress on MariaDB** | Integration **47 tests: pass**; Playwright **22: pass**; runtime smoke **6 checks: pass**; no database errors or plugin warnings in debug.log |
-| Runtime smoke (`tests/smoke/runtime-smoke.php`) | Real WordPress, no PHPUnit | **Pass** on SQLite and MariaDB (PHP 8.3). I checked that it fails when a widget raises a PHP warning. |
-| `scripts/setup-wp-sqlite.sh` | — | Works **from local sources** (`WP_SOURCE_DIR`). The download path is **not run**, because wordpress.org is blocked in this sandbox. |
-| PHPStan (level 5) | — | Ran in CI only (it can't be installed locally). The first run found **5 errors**, all fixed in the following commit (below); the result of the re-run is in the commit's CI run. |
-| PHP 7.4 / 8.1 | — | **Not run** locally. CI lints the syntax on them; no tests run on them. |
-| GitHub Actions CI | — | Run 48037938274: PHPStan found 5 errors (fixed). Run 48038292200 (commit 21f7eef): PHP 7.4/8.1/8.3 (lint, PHPStan, unit), TypeScript, **real-WordPress integration** and **13 e2e/accessibility tests all pass**. The 6 **visual comparisons failed** (2–3% frontend and 7–9% editor pixel differences, same image sizes) because the runner's system fonts differ from the machine that generated the baselines. The PHP-warning check failed because of a false match on the workspace path (fixed). The visual step is now non-blocking in CI until CI-generated baselines are reviewed (see TESTING.md).  Run 48039217466 (commit c8b6d2b): **all jobs green**. The visual step reports success only because it is non-blocking (`continue-on-error`); its diffs still exist. Run 48045043893 (964781d) and run 48046054488 (b1eeade): 4 visual shots still differed; images printed to the CI log showed body text wrapping differently (fixed in 6c2e229). **Run 48047483925 (commit a0d29e4): all jobs green, nothing non-blocking:** PHP 7.4/8.1/8.3 (lint, PHPStan, unit); TypeScript; real-WordPress integration (47) and Playwright e2e/accessibility (14) and **visual (6)**; runtime smoke on PHP 7.4 + MySQL 5.7, PHP 8.1 + MariaDB 10.6, and PHP 8.3 + MySQL 8.0 (plus the integration suite there). |
+| Vitest | jsdom (Node for the build-script tests), no WordPress | **51 tests in 11 files: pass** |
+| Playwright e2e + accessibility (20 tests, 8 spec files) | **Real WordPress, real browser** | **Pass** on the dev, fresh and MariaDB sites (Chromium). The teardown deleted every page the run created. |
+| Playwright visual (6 screenshots) | Real | **Pass** on the same three sites. No baseline was changed in 0.2.0. |
+| New tests: do they catch the bug? | — | Each was also run against the code before its fix: the right-to-left tests (3), keyboard-only test, toolbar-overlap check, theme-styles test and the new-site multisite test **fail** there, and pass with the fix. The first version of two RTL tests passed on the old code as well (two tabs; a dot check that passed mid-scroll), so I rewrote them until they failed. |
+| Runtime smoke (`tests/smoke/runtime-smoke.php`) | Real WordPress, no PHPUnit | **6 checks pass** on the dev site, the MariaDB site and the network. While running it on the MariaDB site I found that its render check had used post 1 instead of its own page (fixed, item 21). |
+| Translation template (`make-pot.mjs --check`) | — | Up to date, 950 strings |
+| Asset size budget (`npm run size`) | — | Every built asset within budget. Gzip sizes: frontend.js 5.9 KB, frontend.css 6.2 KB, editor.js 41.4 KB. |
+| `debug.log` after the runs | Real | No PHP notices or warnings from the plugin on any of the four sites. The fresh site's log has two Spacer warnings from an earlier session, which I triggered on purpose to check that CI catches plugin warnings. |
+| Firefox / WebKit | Real | **Not run locally**: those browsers are not installed in this sandbox. CI runs them (see the CI row). |
+| PHPStan (level 5) | — | CI only (it can't be installed locally). |
+| GitHub Actions CI | — | See "CI for 0.2.0" below. Last green run before 0.2.0: 48047483925 (a0d29e4). |
 
 ## Defects found and fixed by the tests in this phase
 
@@ -77,30 +75,46 @@ These were listed as known issues and are now fixed. Each fix has a test, and wh
 11. **Tablet canvas scrolled sideways at 1440 px.** Its side padding now shrinks before it scrolls.
 12. **Visual tests still differed in CI after font pinning.** Images printed to the CI log showed body text wrapping differently on the runner. Visual runs now pin Chromium's hinting flags and the document's base typography. Coverage was also widened: MySQL/MariaDB setup and the PHP 7.4/8.1 runtime smoke.
 
+## Fixed and added in 0.2.0
+
+13. **Multisite.** Network activation set up only the main site, and `uninstall.php` cleaned only the main site. Now every site is set up on network activation, sites created later are set up through `wp_initialize_site`, and uninstall cleans each site. `MultisiteTest` covers new-site setup, per-site settings and documents, `unfiltered_html` for site admins, and uninstall. CI runs the integration suite on a network.
+14. **Theme styles in the editor canvas.** The canvas now loads the theme's global styles (theme.json) and its web fonts, scoped with `@scope` so the editor UI is not restyled. On Twenty Twenty-Five, text in the canvas now uses Manrope, as on the frontend, instead of the system font.
+15. **Tablet canvas scrolled sideways below about 1440 px.** It is now scaled to fit the space between the panels (76 % at 1280 px with both panels open), while its layout stays 768 px wide. Selection boxes follow the scale.
+16. **Toolbar overlap at 1280 px.** The right-hand toolbar buttons were drawn over the zoom controls.
+17. **Right-to-left: arrow keys.** In tabs, carousels and the lightbox, Right Arrow always meant "next", which is backwards in a right-to-left document. They now follow the visual order, as the WAI-ARIA APG describes.
+18. **Right-to-left: carousel scrolling** was computed from `offsetLeft`, which assumes left-to-right. It now measures each slide from the track's inline start. (Chromium happened to give usable values; the new code does not depend on that.)
+19. **Right-to-left: layout.** The pricing badge was shifted by a full badge width off centre, and left/right popups swapped sides.
+20. **Keyboard focus.** Ending inline editing with Enter or Escape moved focus to the page body, and the panel shortcuts (Ctrl+Shift+E, Ctrl+Shift+L) opened a panel without moving focus into it. `keyboard.spec.ts` now builds, edits and saves a page with the keyboard only.
+21. **Smoke test bug.** `runtime-smoke.php` stored its page ID in `$page`, a WordPress global that `setup_postdata()` overwrites, so its render check used post 1. It passed only on sites where post 1 existed.
+22. **Coverage added:**
+    - translation loading, both PHP `.mo` and the editor script's JSON;
+    - Firefox and WebKit runs in CI;
+    - a gzip size budget for the built assets.
+
 ## Known issues and limitations
 
 | Area | Issue |
 | --- | --- |
-| Editor canvas | The theme's stylesheet is not loaded into the canvas (same-document rendering, not an iframe). Typography can differ from the frontend, for example the system font in the editor vs. the theme's Manrope on the frontend. |
-| Editor canvas | Below about 1440 px of window width (with both panels open), the 768 px Tablet canvas no longer fits and scrolls sideways (73 px at 1366 px). The canvas padding already shrinks to zero first; use the zoom control to see the whole device. |
+| Editor canvas | A **classic** theme's `style.css` is still not loaded in the canvas, only theme.json global styles, which block themes use. Browsers without CSS `@scope` support show the canvas without theme styles. |
+| Editor canvas | Tablet/mobile canvases are scaled to fit narrow windows, so text in the canvas gets smaller as the window narrows (76 % at 1280 px with both panels open). Close a panel to get more room. |
 | VSK News Core | Not integrated: its API was not available to verify, and the brief allows only verified APIs. Integration is through the `avb/news/views_meta_key` and `avb/posts/query_args` filters. |
 | Static analysis | PHPStan runs only in CI. It can't be installed here: the sandbox refuses GitHub archive downloads without credentials. |
 | Dependencies | `composer.lock` was resolved on PHP 8.3. The runtime dependency (Plugin Update Checker 5.7) supports PHP 7.4+, while the dev tools (PHPUnit 11, PHPStan 2) need PHP 8.2+, so CI runs them on 8.3 only. |
-| Coverage gaps | Not tested: multisite, Firefox/WebKit, RTL languages, other themes, page caches, translation plugins. PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). MySQL/MariaDB: see the test results. |
-| Accessibility | Automated axe checks only. There has been no manual screen-reader or keyboard-only audit, so WCAG 2.2 AA conformance is **not claimed**. |
-| Performance | Not measured beyond bundle size: editor.js 132 KB (41 KB gzip), frontend.js 17 KB (5.9 KB gzip), frontend.css 27.6 KB (6.3 KB gzip) plus 1.7 KB of breakpoint rules inline. No Lighthouse runs, no budget. |
-| i18n | The `.pot` is generated and checked, but no translation ships, and loading a translation has not been tested. Editor and admin JS strings need `wp i18n make-json` on a translated `.po`; the template references `assets/editor.js` / `assets/admin.js` for that. |
+| Coverage gaps | Not tested: subdomain multisite networks, the browser suites on a network, the editor UI in an RTL admin language, other themes, page caches, translation plugins. Firefox and WebKit run in CI only. PHP 7.4 and 8.1 get the runtime smoke test in CI, not the PHPUnit suites (PHPUnit 11 needs PHP 8.2+). |
+| Accessibility | Automated axe checks and a keyboard-only test. There has been **no manual screen-reader audit**, so WCAG 2.2 AA conformance is **not claimed**. |
+| Performance | Bundle sizes have a CI budget (see test results). No Lighthouse or runtime performance measurement. |
+| i18n | No translation ships. Loading one is tested with generated files for a test locale, not with a real translation. Editor and admin JS strings need `wp i18n make-json` on a translated `.po`; the template references `assets/editor.js` / `assets/admin.js` for that. |
 | Forms | The notification email is tested through core `wp_mail()` and PHPMailer up to the finished MIME message; actual delivery (SMTP or sendmail) is not, since the test site has no mail transport. On a host addressed by IP only, WordPress's default sender `wordpress@<ip>` is rejected by PHPMailer; that is core behaviour, and sites with a domain are unaffected. |
 | Map widget | Consent is per page view: the visitor's click is not remembered. Sites with a consent manager should use the `avb/map/require_consent` filter. |
 | Test data | The e2e teardown deletes the pages a run creates, but a run that is killed part-way can leave pages or changed breakpoint settings. Use a throwaway site. |
-| Updates | The bundled Plugin Update Checker runs in an integration test with GitHub's API answered by fixed JSON. That covers our configuration, not GitHub itself: it has never run against a real release. By default it ignores pre-releases and drafts, so a 0.1.0 published as a pre-release is not offered to sites. |
+| Updates | The bundled Plugin Update Checker runs in an integration test with GitHub's API answered by fixed JSON. That covers our configuration, not GitHub itself: it has never run against a real release. It ignores pre-releases and drafts, so **0.2.0 must be published as a normal release** to be offered to sites. |
 
 ## Commits
 
-See `git log` on `claude/happy-mayer-a3lomq`. The branch is pushed to GitHub; the `v0.1.0` tag is not (see Release below).
+See `git log` on `claude/happy-mayer-a3lomq`, or [pull request #1](https://github.com/nirvanfreelancing-design/advercio-visual-builder/pull/1). `main` was created from the first commit (`7b3dbbe`), so the pull request shows all the work after the scaffold.
 
 ## Release
 
 The release workflow (`.github/workflows/release.yml`) runs when a `v*` tag is pushed. It checks that the tag matches the plugin version and has a CHANGELOG entry, then builds the ZIP and creates a **draft** GitHub release.
 
-This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.1.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package.
+This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.2.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package. The ZIPs sent earlier were labelled 0.1.0; 0.2.0 has a higher version, so sites that installed one of them will be offered 0.2.0 once it is published.

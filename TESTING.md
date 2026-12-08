@@ -9,9 +9,9 @@ There are four layers of tests. Each one says plainly whether it uses **real Wor
 | **Vitest** | `npm test` | Node + jsdom | Unit tests of the TS engine and editor store. jsdom stands in for the browser DOM. There is no WordPress; the editor config is a minimal test fixture. |
 | **Playwright** e2e + visual | `npx playwright test --trace off` | Real browser against a running real WordPress | **Real.** It logs in, builds pages in the editor, publishes them and checks the frontend as an anonymous visitor. The main editor, theme-builder and widget flows also assert that there were no console errors or page errors (sandbox network failures such as Gravatar are ignored). |
 
-Accessibility: `tests/e2e/a11y.spec.ts` runs **axe-core** (WCAG 2.0/2.1/2.2 A and AA rules) on 22 frontend widget types, on the visual fixture page (contrast) and on the editor toolbar, panels and inspector. Automated rules catch only part of WCAG; there has been **no manual screen-reader or keyboard audit by a person**.
+Accessibility: `tests/e2e/a11y.spec.ts` runs **axe-core** (WCAG 2.0/2.1/2.2 A and AA rules) on 22 frontend widget types, on the visual fixture page (contrast) and on the editor toolbar, panels and inspector. `tests/e2e/keyboard.spec.ts` builds, edits and saves a page with the keyboard only and checks that focus is visible and never lost. Automated checks catch only part of WCAG; there has been **no manual screen-reader audit by a person**.
 
-Static checks: `npm run typecheck`, `npm run lint`, `composer lint` (`php -l`) and `composer stan` (PHPStan level 5).
+Static checks: `npm run typecheck`, `npm run lint`, `composer lint` (`php -l`) and `composer stan` (PHPStan level 5). `npm run size` checks the gzip size of every built asset against a budget (`scripts/check-size.mjs`).
 
 ## Running everything locally
 
@@ -24,6 +24,10 @@ AVB_WP_LOAD=/tmp/avb-wp/wp-load.php vendor/bin/phpunit --testsuite integration
 npm run typecheck && npm run lint && npm test
 npx playwright test --trace off                      # AVB_E2E_BASE_URL, AVB_E2E_USER, AVB_E2E_PASS to override
 ```
+
+**Multisite:** `AVB_DB=mysql … AVB_MULTISITE=1 scripts/setup-wp-sqlite.sh <dir>` builds a subdirectory network with the plugin network-activated and a second site at `/site2/`. Run PHPUnit against it with `AVB_HTTP_HOST=<host:port of the site URL>`, so WordPress can find the network from the CLI. `MultisiteTest` runs only there (it is skipped on single sites); the rest of the integration suite runs unchanged.
+
+**Firefox and WebKit:** `AVB_E2E_BROWSERS=firefox,webkit npx playwright test --project=setup --project=firefox --project=webkit` runs the functional specs (not the visual ones) in those browsers. CI does this; locally it needs those Playwright browsers installed.
 
 On machines that cannot reach wordpress.org, pass local copies: `WP_SOURCE_DIR=<extracted wordpress> SQLITE_SOURCE_DIR=<sqlite-database-integration plugin>`.
 
@@ -59,9 +63,11 @@ AVB_WP_LOAD=/tmp/avb-wp/wp-load.php php scripts/generate-style-parity.php
 | Theme | Twenty Twenty-Five | Visual baselines depend on its layout, not its fonts |
 | PHP | 8.3.6 (CLI, built-in server) | CI lints with 7.4 and 8.1. It also runs `tests/smoke/runtime-smoke.php` on 7.4 (MySQL 5.7) and 8.1 (MariaDB 10.6): every widget rendered, a document with all of them saved through REST and rendered, the other editor endpoints, and the update checker, failing on any plugin notice or warning. PHPUnit itself needs 8.2+. |
 | Node | 22 | |
-| Browser | Chromium 158 (Playwright 1.63, headless, Linux) | **Firefox and WebKit are not tested.** |
+| Browser | Chromium 158 (Playwright 1.63, headless, Linux) | Locally Chromium only. CI also runs the functional specs in Firefox and WebKit (the `browsers` job); the visual baselines are Chromium's. |
 | Database | SQLite; MariaDB 10.11 locally | `AVB_DB=mysql scripts/setup-wp-sqlite.sh` builds the site on MySQL/MariaDB instead. Locally, the integration suite, all Playwright projects and the runtime smoke pass on MariaDB 10.11. CI adds MySQL 5.7, MySQL 8.0 and MariaDB 10.6 (the `compat` job). |
-| Multisite | — | **Not tested.** |
+| Multisite | Subdirectory network on MariaDB 10.11 locally; MariaDB 10.11 in CI | Integration suite (including `MultisiteTest`) and runtime smoke. Not tested: subdomain networks, the browser suites on a network. |
+| Right-to-left | `dir="rtl"` on the document | `rtl.spec.ts`. No RTL language pack is installed; the admin/editor UI in RTL is **not tested**. |
+| Translations | A generated `.mo` and script JSON for a test locale | `TranslationTest`. No real translation ships. |
 | Other themes / page caches / translation plugins | — | **Not tested.** |
 
 The latest recorded results are in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
@@ -76,7 +82,9 @@ The latest recorded results are in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md
   - FormHandler: valid submission stored, validation errors, bot traps, rate limit, unpublished pages. The notification email goes through core `wp_mail()` and PHPMailer up to the finished MIME message (only the transport is replaced): recipient, Reply-To, subject, body, no header injection.
   - Render: escaping, hidden elements, visibility conditions, responsive CSS and `hideOn`, boxed routing, recursion guard, `the_content`, widget CSS at custom breakpoints, component trees for the editor preview, map consent.
   - Updater: the bundled Plugin Update Checker with GitHub's API answered by fixed JSON (`pre_http_request`; nothing leaves the machine). It checks that a newer release with our ZIP is offered from that ZIP, that a release without it is **not** offered, and that no token is sent without `AVB_UPDATE_TOKEN`.
+  - Multisite (network only): a site created while the plugin is network-active is set up; settings and documents stay per site; a site administrator without `unfiltered_html` cannot store scripts; uninstall cleans a site and removes builder data only when asked.
+  - Translations: a `.mo` in `languages/` is loaded by the plugin's own textdomain call, and WordPress finds the editor script's JSON translation under the name `wp i18n make-json` gives it.
   - REST permissions: anonymous, subscriber, author, contributor and editor access, 409 conflicts, over-limit refusal.
   - Style parity.
 - **Vitest:** build helpers (canvas re-scoping, widget-breakpoint split, `.pot` extraction); tree operations; history and coalescing; document normalisation and migration; HTML sanitiser; store commands (add, style per device and hover, undo/redo, lock, group, duplicate, nudge, undoable restore); clipboard (top-level copy, new IDs, foreign formats, paste style, cut); REST URL joining; style parity and editor device mode.
-- **Playwright e2e:** layout preset, click-to-add, inline editing in Hindi and English, HTML5 drag and drop, search-add, style colour, undo/redo, mobile stacking, publish, frontend render, reload without a false recovery prompt; keyboard copy/paste, duplicate, delete, undo and the shortcuts dialog; header template with server previews and an entire-site condition used on the frontend; news grid, tabs, form, accordion and counter (frontend tab keyboard navigation, accordion, form validation and submission); crash recovery restore plus undo; conflict dialog on a stale save; form fields not stacking in Desktop mode in a 760 px editor window; widget rules at custom breakpoints on the frontend; map loads nothing from Google before the click.
+- **Playwright e2e:** layout preset, click-to-add, inline editing in Hindi and English, HTML5 drag and drop, search-add, style colour, undo/redo, mobile stacking, publish, frontend render, reload without a false recovery prompt; keyboard copy/paste, duplicate, delete, undo and the shortcuts dialog; header template with server previews and an entire-site condition used on the frontend; news grid, tabs, form, accordion and counter (frontend tab keyboard navigation, accordion, form validation and submission); crash recovery restore plus undo; conflict dialog on a stale save; form fields not stacking in Desktop mode in a 760 px editor window; widget rules at custom breakpoints on the frontend; map loads nothing from Google before the click; right-to-left tabs, carousel and pricing badge; keyboard-only editing; tablet canvas fitted to a 1280 px window with selection still aligned and no toolbar overlap; canvas typography from the theme's global styles without restyling the editor UI.
