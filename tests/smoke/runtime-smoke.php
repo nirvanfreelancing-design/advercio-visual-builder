@@ -86,7 +86,8 @@ foreach ( $widgets as $type => $widget ) {
 $ok( count( $widgets ) . ' widgets render with default props (frontend and preview)' );
 
 // 2. Save a document with every widget through REST, as the editor does.
-$page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'AVB runtime smoke' ) );
+// Not `$page`: this file runs in global scope, and setup_postdata() sets the global $page (pagination).
+$smoke_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'AVB runtime smoke' ) );
 try {
 	$doc = array(
 		'schemaVersion' => 1,
@@ -103,7 +104,7 @@ try {
 			),
 		),
 	);
-	$req = new WP_REST_Request( 'POST', '/avb/v1/documents/' . $page );
+	$req = new WP_REST_Request( 'POST', '/avb/v1/documents/' . $smoke_page );
 	$req->set_header( 'Content-Type', 'application/json' );
 	$req->set_body( (string) wp_json_encode( array( 'document' => $doc, 'status' => 'publish', 'force' => true ) ) );
 	$res = rest_do_request( $req );
@@ -112,17 +113,17 @@ try {
 	}
 	$ok( 'REST save of a document with every widget' );
 
-	$loaded = \Advercio\VisualBuilder\Document\Repository::load( $page );
+	$loaded = \Advercio\VisualBuilder\Document\Repository::load( $smoke_page );
 	if ( ! $loaded || count( $loaded['elements'][0]['children'] ) !== count( $elements ) ) {
 		$fail( 'document did not round-trip' );
 	}
 	$ok( 'document loads back with all elements' );
 
 	// 3. Frontend render through the_content, plus compiled CSS.
-	$GLOBALS['wp_query']     = new WP_Query( array( 'page_id' => $page ) );
+	$GLOBALS['wp_query']     = new WP_Query( array( 'page_id' => $smoke_page ) );
 	$GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
 	$GLOBALS['wp_query']->the_post();
-	$html = apply_filters( 'the_content', get_post_field( 'post_content', $page ) );
+	$html = apply_filters( 'the_content', get_post_field( 'post_content', $smoke_page ) );
 	if ( false === strpos( $html, 'avb-el-smkroot0' ) ) {
 		$fail( 'the_content did not render the builder document' );
 	}
@@ -135,7 +136,7 @@ try {
 	$ok( 'frontend render through the_content and CSS compile' );
 
 	// 4. Other REST endpoints the editor uses.
-	foreach ( array( array( 'GET', '/avb/v1/settings', array() ), array( 'GET', '/avb/v1/templates', array() ), array( 'POST', '/avb/v1/render', array( 'elements' => array_slice( $elements, 0, 20 ), 'documentId' => $page, 'postId' => $page ) ) ) as $call ) {
+	foreach ( array( array( 'GET', '/avb/v1/settings', array() ), array( 'GET', '/avb/v1/templates', array() ), array( 'POST', '/avb/v1/render', array( 'elements' => array_slice( $elements, 0, 20 ), 'documentId' => $smoke_page, 'postId' => $smoke_page ) ) ) as $call ) {
 		$r = new WP_REST_Request( $call[0], $call[1] );
 		if ( $call[2] ) {
 			$r->set_header( 'Content-Type', 'application/json' );
@@ -143,7 +144,7 @@ try {
 		}
 		$out = rest_do_request( $r );
 		if ( $out->get_status() >= 400 ) {
-			$fail( "$call[0] $call[1] returned " . $out->get_status() );
+			$fail( "$call[0] $call[1] returned " . $out->get_status() . ': ' . wp_json_encode( $out->get_data() ) );
 		}
 	}
 	$ok( 'settings, templates and render endpoints respond' );
@@ -153,7 +154,7 @@ try {
 	\Advercio\VisualBuilder\Updates\Updater::register();
 	$ok( 'update checker registers' );
 } finally {
-	wp_delete_post( $page, true );
+	wp_delete_post( $smoke_page, true );
 }
 
 echo "$checks checks passed\n";
