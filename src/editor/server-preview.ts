@@ -7,26 +7,31 @@ import type { ElementNode } from '../shared/types';
 
 interface RenderResponse {
   html: Record<string, string>;
-  css: string;
+  /** Element trees of linked components rendered in this batch, keyed by template id. */
+  components?: Record<string, ElementNode[]>;
   features: string[];
 }
 
 type Resolver = (html: string) => void;
 
 const cache = new Map<string, string>();
-let queue: { el: ElementNode; key: string; resolve: Resolver[] }[] = [];
+const queue: { el: ElementNode; key: string; resolve: Resolver[] }[] = [];
 let timer = 0;
 let context = { documentId: 0, postId: 0 };
-const componentCss = new Set<string>();
-let cssListener: ((css: string) => void) | null = null;
+const components = new Map<string, ElementNode[]>();
+let componentListener: ((trees: ElementNode[][]) => void) | null = null;
 
 export function setPreviewContext(documentId: number, postId: number): void {
   if (context.documentId !== documentId || context.postId !== postId) cache.clear();
   context = { documentId, postId };
 }
 
-export function onComponentCss(fn: (css: string) => void): void {
-  cssListener = fn;
+/**
+ * Subscribe to linked-component element trees. The canvas compiles their styles
+ * in device mode, like the document's own, so they follow the selected device.
+ */
+export function onComponents(fn: (trees: ElementNode[][]) => void): void {
+  componentListener = fn;
 }
 
 export function cacheKey(el: ElementNode): string {
@@ -53,10 +58,14 @@ async function flush(): Promise<void> {
   const elements = batch.map((b) => ({ ...b.el, id: b.el.id, children: undefined }));
   try {
     const res = await api<RenderResponse>('render', { method: 'POST', body: { elements, documentId: context.documentId, postId: context.postId } });
-    if (res.css && !componentCss.has(res.css)) {
-      componentCss.add(res.css);
-      cssListener?.(Array.from(componentCss).join(''));
+    let changed = false;
+    for (const [id, tree] of Object.entries(res.components ?? {})) {
+      if (JSON.stringify(components.get(id)) !== JSON.stringify(tree)) {
+        components.set(id, tree);
+        changed = true;
+      }
     }
+    if (changed) componentListener?.(Array.from(components.values()));
     for (const b of batch) {
       const html = inner(res.html[b.el.id] ?? '');
       cache.set(b.key, html);

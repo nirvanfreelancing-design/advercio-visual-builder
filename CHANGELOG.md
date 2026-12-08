@@ -1,0 +1,81 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-08
+
+**First public release.** Advercio Visual Builder is a drag-and-drop visual builder for WordPress:
+- a full-screen React editor with a live canvas, inline editing, undo/redo and device previews;
+- 67 widgets, including 18 for news sites;
+- a Theme Builder with display conditions;
+- dynamic content, forms, popups, and reusable templates and components;
+- support for multisite, right-to-left languages and keyboard-only use;
+- updates from GitHub releases.
+
+The full list of changes is in CHANGELOG.md, under this version and the internal builds 0.1.0 and 0.2.0, which were never published. Tested on WordPress 6.8.2 with PHP 7.4 to 8.3, MySQL 5.7/8.0, MariaDB 10.6/10.11 and SQLite, in Chromium, Firefox and WebKit. Known limitations are listed in DEVELOPMENT_STATUS.md.
+
+### Added since 0.2.0
+- Classic themes: the editor canvas also loads the theme's `style.css` (parent and child), scoped to the canvas like the theme.json styles. Font faces and keyframes are kept, imports are dropped, and relative URLs are made absolute. Editor-only controls inside the canvas (empty state, drop zones) keep the editor's own styles.
+- Map widget: the visitor's consent is remembered for the tab (sessionStorage), and one click loads every map on the page.
+- Tests: the editor in a right-to-left admin; classic-theme canvas styles; the browser suites on a multisite network (locally and in CI).
+
+### Fixed since 0.2.0
+- Right-to-left editor: the element toolbar sat at the element's left edge instead of its start (right) edge, and toasts were off centre.
+
+## [0.2.0] - 2026-12-08 (internal build, not published)
+
+### Added
+- Multisite: network activation sets up every site, sites created later are set up automatically, and uninstall cleans every site of a network.
+- The editor canvas loads the theme's global styles (theme.json) and web fonts, scoped to the canvas, so its typography matches the frontend. Filter: `avb/editor/theme_styles`.
+- Tablet and mobile canvases scale down to fit narrow windows instead of scrolling sideways; the zoom label shows the effective scale.
+- Keyboard: Ctrl+Shift+E moves focus to the widget search, and Ctrl+Shift+L to the selected element in the navigator.
+- Tests: multisite integration, translation loading (PHP and editor script), right-to-left frontend, keyboard-only editing, canvas fit and theme styles. CI adds a multisite job, Firefox and WebKit runs of the functional browser tests, and a gzip size budget for the built assets.
+
+### Fixed
+- Right-to-left sites: the arrow keys in tabs, carousels and the lightbox now follow the visual order, carousel scrolling no longer assumes left-to-right, the pricing badge stays centred, and left/right popups stay on their side.
+- Focus was lost (moved to the page body) after inline text editing ended with Enter or Escape; it now returns to where it was.
+- At 1280 px the editor toolbar's right-hand buttons overlapped the zoom controls.
+- `uninstall.php` cleaned only the main site of a network; its description also did not match what it did.
+- The runtime smoke test checked the render endpoint against post 1 instead of its own page.
+
+## [0.1.0] - 2026-12-08 (internal build, not published)
+
+### Added
+- Versioned JSON document engine: stable IDs, validation, migrations (v0 → v1), size, depth and count limits.
+- Editor:
+  - Full-screen React editor with canvas, inline editing, drag and drop, multi-select, clipboard, undo/redo, zoom, preview, shortcuts and context menus.
+  - Left panel: Elements, Layout presets, Navigator, Templates, Global styles, Media and History.
+  - Right panel: Content, Layout, Style (normal and hover), and Advanced (responsive, interactions, conditions).
+- Persistence: autosave (30 s, per user), local crash recovery, revisions, and optimistic locking with a conflict dialog.
+- Responsive style compiler, mirrored in PHP and TypeScript and kept identical by a shared fixture.
+- 67 widgets: 16 basic, 15 advanced, 18 news, 16 theme, plus container and form.
+- Theme Builder: 15 template types, 18 display-condition rules, and deterministic priority and conflict resolution.
+- Dynamic content (23 tags), forms with spam protection, popups, interactions, animations, design tokens.
+- Template and component library with versioned import/export.
+- GitHub Actions CI and release workflow (draft releases), release packager, Plugin Update Checker integration.
+- Test suites: PHPUnit unit and real-WordPress integration, Vitest, Playwright e2e and visual.
+
+- Automated accessibility checks (axe-core) for frontend widgets and the editor UI.
+- Translation template `languages/advercio-visual-builder.pot` (949 strings from PHP, editor and admin), generated by `npm run i18n` and checked in CI. The admin app now loads script translations too.
+- Map widget: click-to-load consent step (on by default), a no-JavaScript link to Google Maps, and the `avb/map/require_consent` filter.
+- `composer.lock` is committed, so CI and the release packager install the same dependency versions.
+
+### Security
+- Imported templates never keep scripts, even for administrators.
+- The PHP style compiler re-validates every CSS value (defence in depth).
+- Saves that exceed the document limits are refused instead of stored truncated.
+- Updates are offered only from a release that has the built `advercio-visual-builder.zip` asset, never from GitHub's source zipball (which lacks the built assets and would break the site).
+
+### Fixed (during pre-release testing)
+- Built-in widget rules (news grids, form fields, menu collapse, CTA) ignored custom breakpoints; they now switch at the configured tablet and mobile widths.
+- In a narrow editor window, those widget rules also applied in Desktop mode; the editor no longer loads them unscoped.
+- Linked components followed the editor window instead of the selected device; the canvas now compiles their styles in device mode.
+- End-to-end tests no longer leave their pages on the test site.
+- Visual tests serve their own fonts, so the baselines no longer depend on the machine's installed fonts (the cause of the CI diffs).
+- REST URLs with query strings broke under plain permalinks.
+- Editor showed tablet/mobile styles in Desktop mode on narrow windows.
+- Widget-internal responsive CSS ignored the editor's device mode.
+- Theme and wp-admin heading styles overrode the user's heading colour and font.
+- Editor: target size of the dynamic-content button; contrast of muted text; multi-word widget search.

@@ -213,46 +213,55 @@ final class Library {
 			return new \WP_Error( 'avb_invalid_package', __( 'The package contains no templates or too many templates.', 'advercio-visual-builder' ), array( 'status' => 400 ) );
 		}
 		$previous                         = Controls::$allow_unfiltered_html;
-		Controls::$allow_unfiltered_html = current_user_can( 'unfiltered_html' );
+		// Imported packages are untrusted: never keep raw scripts, even for administrators.
+		Controls::$allow_unfiltered_html = false;
 		$sanitizer                        = new Sanitizer();
 		$created                          = array();
 		$errors                           = array();
-		foreach ( $templates as $i => $t ) {
-			if ( ! is_array( $t ) ) {
-				continue;
+		try {
+			foreach ( $templates as $i => $t ) {
+				if ( ! is_array( $t ) ) {
+					continue;
+				}
+				$type = is_string( $t['type'] ?? null ) && isset( PostTypes::template_types()[ $t['type'] ] ) ? $t['type'] : '';
+				if ( '' === $type ) {
+					/* translators: %d: template index */
+					$errors[] = sprintf( __( 'Template %d has an invalid type and was skipped.', 'advercio-visual-builder' ), $i + 1 );
+					continue;
+				}
+				try {
+					$doc = $sanitizer->document( $t['document'] ?? null );
+				} catch ( \InvalidArgumentException $e ) {
+					/* translators: 1: template index, 2: error */
+					$errors[] = sprintf( __( 'Template %1$d was skipped: %2$s', 'advercio-visual-builder' ), $i + 1, $e->getMessage() );
+					continue;
+				}
+				if ( $sanitizer->limit_exceeded() ) {
+					/* translators: %d: template index */
+					$errors[] = sprintf( __( 'Template %d exceeds the nesting or element limits and was skipped.', 'advercio-visual-builder' ), $i + 1 );
+					continue;
+				}
+				$doc['elements'] = Document::regenerate_ids( (array) $doc['elements'] );
+				$id              = self::create( sanitize_text_field( (string) ( $t['title'] ?? '' ) ), $type, $doc, 'draft', (string) ( $t['category'] ?? '' ) );
+				if ( is_wp_error( $id ) ) {
+					$errors[] = $id->get_error_message();
+					continue;
+				}
+				self::update_meta(
+					$id,
+					array(
+						'conditions' => $t['conditions'] ?? array(),
+						'priority'   => (int) ( $t['priority'] ?? 0 ),
+					)
+				);
+				$created[] = $id;
+				foreach ( $sanitizer->errors() as $warning ) {
+					$errors[] = $warning;
+				}
 			}
-			$type = is_string( $t['type'] ?? null ) && isset( PostTypes::template_types()[ $t['type'] ] ) ? $t['type'] : '';
-			if ( '' === $type ) {
-				/* translators: %d: template index */
-				$errors[] = sprintf( __( 'Template %d has an invalid type and was skipped.', 'advercio-visual-builder' ), $i + 1 );
-				continue;
-			}
-			try {
-				$doc = $sanitizer->document( $t['document'] ?? null );
-			} catch ( \InvalidArgumentException $e ) {
-				/* translators: 1: template index, 2: error */
-				$errors[] = sprintf( __( 'Template %1$d was skipped: %2$s', 'advercio-visual-builder' ), $i + 1, $e->getMessage() );
-				continue;
-			}
-			$doc['elements'] = Document::regenerate_ids( (array) $doc['elements'] );
-			$id              = self::create( sanitize_text_field( (string) ( $t['title'] ?? '' ) ), $type, $doc, 'draft', (string) ( $t['category'] ?? '' ) );
-			if ( is_wp_error( $id ) ) {
-				$errors[] = $id->get_error_message();
-				continue;
-			}
-			self::update_meta(
-				$id,
-				array(
-					'conditions' => $t['conditions'] ?? array(),
-					'priority'   => (int) ( $t['priority'] ?? 0 ),
-				)
-			);
-			$created[] = $id;
-			foreach ( $sanitizer->errors() as $warning ) {
-				$errors[] = $warning;
-			}
+		} finally {
+			Controls::$allow_unfiltered_html = $previous;
 		}
-		Controls::$allow_unfiltered_html = $previous;
 		return array( 'created' => $created, 'errors' => array_values( array_unique( $errors ) ) );
 	}
 

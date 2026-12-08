@@ -16,6 +16,18 @@ interface ApiOptions {
 
 let opts: ApiOptions = { restUrl: '/wp-json/avb/v1/', nonce: '', adminUrl: '/wp-admin/' };
 
+/**
+ * Join a REST base and a route path that may carry a query string. With plain
+ * permalinks the base is `.../index.php?rest_route=/avb/v1/`, so the query must
+ * be appended with `&`, not a second `?`.
+ */
+export function joinRestUrl(base: string, path: string): string {
+  const [route, query] = path.replace(/^\//, '').split(/\?(.*)/s, 2);
+  const url = base + route;
+  if (!query) return url;
+  return url + (url.includes('?') ? '&' : '?') + query;
+}
+
 export function configureApi(o: ApiOptions): void {
   opts = o;
 }
@@ -43,7 +55,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     headers['Content-Type'] = 'application/json';
     body = JSON.stringify(init.body);
   }
-  const url = opts.restUrl + path.replace(/^\//, '');
+  const url = joinRestUrl(opts.restUrl, path);
   let res: Response;
   try {
     res = await fetch(url, { method: init.method ?? 'GET', headers, body, credentials: 'same-origin', signal: init.signal });
@@ -51,7 +63,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     if ((e as Error).name === 'AbortError') throw e;
     throw new ApiError('Network error — check your connection.', 0, 'network');
   }
-  let data: unknown = null;
+  let data: unknown;
   const text = await res.text();
   try {
     data = text ? JSON.parse(text) : null;

@@ -10,6 +10,7 @@ namespace Advercio\VisualBuilder\Render;
 use Advercio\VisualBuilder\Core\Settings;
 use Advercio\VisualBuilder\Document\Repository;
 use Advercio\VisualBuilder\Style\StyleCompiler;
+use Advercio\VisualBuilder\Style\WidgetCss;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -275,7 +276,7 @@ final class Frontend {
 			wp_register_style( 'avb-frontend', AVB_URL . 'assets/frontend.css', array(), AVB_VERSION );
 		}
 		wp_enqueue_style( 'avb-frontend' );
-		wp_add_inline_style( 'avb-frontend', Settings::tokens_css() );
+		wp_add_inline_style( 'avb-frontend', WidgetCss::responsive() . Settings::tokens_css() );
 	}
 
 	/**

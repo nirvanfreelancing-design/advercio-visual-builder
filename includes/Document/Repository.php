@@ -110,9 +110,17 @@ final class Repository {
 		$update   = array_merge( array( 'ID' => $post_id, 'post_content' => $fallback ), $post_fields );
 
 		self::$pending_revision_json = $json;
-		remove_action( 'post_updated', 'wp_save_post_revision', 10 );
+		// Suppress core's automatic revision (we create one with the document below), and
+		// restore the hook only if it was registered, so other plugins' choices are kept.
+		$core_revisions = has_action( 'post_updated', 'wp_save_post_revision' );
+		if ( false !== $core_revisions ) {
+			remove_action( 'post_updated', 'wp_save_post_revision', $core_revisions );
+		}
 		$result = wp_update_post( wp_slash( $update ), true );
-		add_action( 'post_updated', 'wp_save_post_revision', 10, 1 );
+		if ( false !== $core_revisions ) {
+			// Re-registers core's own callback exactly as WordPress does in default-filters.php.
+			add_action( 'post_updated', 'wp_save_post_revision', $core_revisions, 1 ); // @phpstan-ignore return.void
+		}
 		if ( ! is_wp_error( $result ) && post_type_supports( (string) get_post_type( $post_id ), 'revisions' ) ) {
 			wp_save_post_revision( $post_id );
 		}

@@ -10,7 +10,7 @@ import { compileStyles } from '../../engine/style-compiler';
 import * as tree from '../../engine/tree';
 import { createElement, defaultProps } from '../../engine/document';
 import { renderers } from '../renderers';
-import { cached, onComponentCss, requestPreview, setPreviewContext } from '../server-preview';
+import { cached, onComponents, requestPreview, setPreviewContext } from '../server-preview';
 import { sanitizeHtml, textOf } from '../sanitize-html';
 import { store, useEditor, rememberRecent, type DropTarget } from '../store';
 import { __, sprintf } from '../../shared/i18n';
@@ -236,6 +236,7 @@ function Overlay({ scroller }: { scroller: HTMLElement | null }) {
     return () => cancelAnimationFrame(raf);
   }, [scroller, selection, hovered, drop, doc, device, zoom]);
 
+  const rtl = !!scroller && getComputedStyle(scroller).direction === 'rtl';
   const primaryId = selection[selection.length - 1];
   const primary = primaryId ? tree.findElement(doc.elements, primaryId) : null;
   const primaryBox = boxes.sel.find((b) => b.id === primaryId);
@@ -249,7 +250,13 @@ function Overlay({ scroller }: { scroller: HTMLElement | null }) {
         <div key={b.id} className={`avb-box avb-box--selected${b.id === primaryId ? ' is-primary' : ''}`} style={boxStyle(b)} />
       ))}
       {primary && primaryBox && !inline && (
-        <div className="avb-el-toolbar" style={{ top: Math.max(0, primaryBox.top - 30), left: primaryBox.left }} role="toolbar" aria-label={__('Element actions')}>
+        <div
+          className="avb-el-toolbar"
+          // Anchored to the element's inline start: its right edge in right-to-left.
+          style={rtl ? { top: Math.max(0, primaryBox.top - 30), left: primaryBox.left + primaryBox.width, transform: 'translateX(-100%)' } : { top: Math.max(0, primaryBox.top - 30), left: primaryBox.left }}
+          role="toolbar"
+          aria-label={__('Element actions')}
+        >
           <span className="avb-el-toolbar-label" draggable={!primary.locked} onDragStart={(e) => startMoveDrag(e, [primary.id])} title={__('Drag to move')}>
             <Icon name="move" /> {primary.name || widgetSchema(primary.type)?.title || primary.type}
           </span>
@@ -397,27 +404,78 @@ export function Canvas() {
   const breakpoints = useEditor((s) => s.settings.breakpoints);
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const [componentCss, setComponentCss] = useState('');
+  const [components, setComponents] = useState<ElementNode[][]>([]);
   const hoverRaf = useRef(0);
 
   useEffect(() => {
     setPreviewContext(postId, doc.settings.previewPostId ?? (config().post.type === 'avb_template' ? 0 : postId));
   }, [postId, doc.settings.previewPostId]);
-  useEffect(() => onComponentCss(setComponentCss), []);
+  useEffect(() => onComponents(setComponents), []);
 
   const css = useMemo(
     () =>
       compileStyles(doc.elements, compilerConfig(breakpoints), {
-        mode: 'container',
-        containerName: 'avb-canvas',
+        mode: 'device',
+        device,
         hiddenDeclaration: preview ? 'display:none!important' : 'opacity:.35;outline:1px dashed #94a3b8',
         pageStyle: doc.settings.pageStyle,
         pageSelector: `.avb-doc-${postId}`,
       }),
-    [doc.elements, doc.settings.pageStyle, breakpoints, postId, preview],
+    [doc.elements, doc.settings.pageStyle, breakpoints, postId, preview, device],
+  );
+
+  // Linked components: same device-mode compilation as the document.
+  const componentCss = useMemo(
+    () =>
+      components
+        .map((tree) =>
+          compileStyles(tree, compilerConfig(breakpoints), {
+            mode: 'device',
+            device,
+            hiddenDeclaration: preview ? 'display:none!important' : 'opacity:.35;outline:1px dashed #94a3b8',
+          }),
+        )
+        .join(''),
+    [components, breakpoints, preview, device],
   );
 
   const width = device === 'desktop' ? undefined : DEVICE_WIDTHS[device];
+
+  // Fit tablet/mobile canvases into the space left by the side panels: a scaled frame
+  // inside a wrapper of the scaled size, so no sideways scrollbar remains. When no
+  // scaling is needed the wrapper is display:contents and the layout is unchanged.
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [space, setSpace] = useState({ w: 0, h: 0, rtl: false });
+  const [frameHeight, setFrameHeight] = useState(0);
+  useEffect(() => {
+    if (!scroller) return;
+    const update = () => {
+      const cs = getComputedStyle(scroller);
+      setSpace({
+        w: scroller.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+        h: scroller.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
+        rtl: cs.direction === 'rtl',
+      });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(scroller);
+    return () => ro.disconnect();
+  }, [scroller, device]);
+  const fit = width && space.w > 0 ? Math.min(1, Math.floor((space.w / width) * 100) / 100) : 1;
+  const scale = zoom * fit;
+  const scaled = !!width && scale !== 1;
+  useEffect(() => {
+    if (store().get().fit !== fit) store().set({ fit });
+  }, [fit]);
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !scaled) return;
+    const ro = new ResizeObserver(() => setFrameHeight(frame.offsetHeight));
+    ro.observe(frame);
+    setFrameHeight(frame.offsetHeight);
+    return () => ro.disconnect();
+  }, [scaled]);
 
   const onClick = useCallback((e: RMouseEvent) => {
     const s = store();
@@ -525,8 +583,20 @@ export function Canvas() {
 
   return (
     <div className={`avb-canvas-scroll${preview ? ' is-preview' : ''}`} ref={setScroller} data-device={device}>
-      <div className="avb-canvas-frame" style={{ width: width ? width : '100%', transform: zoom !== 1 ? `scale(${zoom})` : undefined }}>
-        <div className="avb-canvas-viewport" onClickCapture={preview ? undefined : undefined}>
+      <div
+        className="avb-canvas-fit"
+        style={scaled ? { display: 'block', width: width! * scale, height: frameHeight * scale, marginInline: 'auto' } : undefined}
+      >
+      <div
+        className="avb-canvas-frame"
+        ref={frameRef}
+        style={
+          scaled
+            ? { width, transform: `scale(${scale})`, transformOrigin: space.rtl ? 'top right' : 'top left', minBlockSize: Math.max(0, space.h - 4) / scale }
+            : { width: width ? width : '100%', transform: zoom !== 1 ? `scale(${zoom})` : undefined }
+        }
+      >
+        <div className="avb-canvas-viewport">
           <style>{css + componentCss}</style>
           <div
             ref={rootRef}
@@ -544,6 +614,7 @@ export function Canvas() {
             {doc.elements.length ? doc.elements.map((n) => <DraggableRoot key={n.id} node={n} />) : <EmptyCanvas />}
           </div>
         </div>
+      </div>
       </div>
       {!preview && <Overlay scroller={scroller} />}
     </div>
@@ -563,6 +634,13 @@ function beginInlineEdit(id: string, editable: HTMLElement): void {
   if (!el) return;
   const field = editable.dataset.avbInline!;
   const original = editable.innerHTML;
+  // Where keyboard focus goes back to when editing ends with Escape or Enter.
+  const returnTo = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+  const restoreFocus = () =>
+    requestAnimationFrame(() => {
+      const target = returnTo?.isConnected ? returnTo : document.querySelector<HTMLElement>(`.avb-nav-label[data-nav-id="${id}"]`);
+      target?.focus();
+    });
   s.select(id);
   s.set({ inlineEditing: id });
   editable.contentEditable = 'true';
@@ -595,9 +673,11 @@ function beginInlineEdit(id: string, editable: HTMLElement): void {
       e.preventDefault();
       finish(false);
       editable.blur();
+      restoreFocus();
     } else if (e.key === 'Enter' && field !== 'content' && !e.shiftKey) {
       e.preventDefault();
       editable.blur();
+      restoreFocus();
     }
   };
   editable.addEventListener('blur', onBlur);

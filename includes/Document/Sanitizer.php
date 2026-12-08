@@ -21,6 +21,21 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Sanitizer {
 
+	/**
+	 * Whether a structural limit (depth or element count) dropped content.
+	 *
+	 * @var bool
+	 */
+	private $limit_exceeded = false;
+
+	/**
+	 * Whether a structural limit dropped content. Saves refuse such documents
+	 * instead of storing a truncated copy.
+	 */
+	public function limit_exceeded(): bool {
+		return $this->limit_exceeded;
+	}
+
 	public const ANIMATIONS    = array( 'none', 'fade-in', 'fade-up', 'fade-down', 'fade-left', 'fade-right', 'zoom-in', 'zoom-out' );
 	public const HOVER_EFFECTS = array( 'none', 'grow', 'shrink', 'float', 'shadow' );
 	public const STATES        = array( 'hover' );
@@ -80,8 +95,9 @@ final class Sanitizer {
 	 */
 	public function document( $raw ): array {
 		$this->errors = array();
-		$this->count  = 0;
-		$this->ids    = array();
+		$this->count          = 0;
+		$this->ids            = array();
+		$this->limit_exceeded = false;
 		if ( ! is_array( $raw ) ) {
 			throw new \InvalidArgumentException( 'Document must be an object.' );
 		}
@@ -108,7 +124,8 @@ final class Sanitizer {
 	public function elements( array $list, int $depth ): array {
 		$out = array();
 		if ( $depth >= Document::MAX_DEPTH ) {
-			$this->errors[] = 'Maximum nesting depth exceeded; deeper elements were removed.';
+			$this->limit_exceeded = true;
+			$this->errors[]       = 'Maximum nesting depth exceeded; deeper elements were removed.';
 			return $out;
 		}
 		foreach ( array_values( $list ) as $raw ) {
@@ -133,6 +150,7 @@ final class Sanitizer {
 			return null;
 		}
 		if ( ++$this->count > Document::MAX_ELEMENTS ) {
+			$this->limit_exceeded = true;
 			if ( Document::MAX_ELEMENTS + 1 === $this->count ) {
 				$this->errors[] = 'Maximum element count exceeded.';
 			}

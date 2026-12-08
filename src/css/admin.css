@@ -1,0 +1,24 @@
+/* Advercio Visual Builder — Theme Builder admin screen. */
+.avba-head { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.avba-head h1 { margin: 0; }
+.avba-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; padding: 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; margin: 12px 0; }
+.avba-create, .avba-io { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.avba-filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-block-end: 8px; }
+.avba-filters .subsubsub { margin: 0; }
+.avba-filters .button-link.current { font-weight: 600; color: #000; }
+.avba-table td, .avba-table th { vertical-align: top; }
+.avba-badge { display: inline-block; margin-inline-start: 6px; padding: 1px 6px; border-radius: 10px; font-size: 11px; background: #f0f0f1; }
+.avba-badge--warn { background: #fcf0c3; color: #6b4e00; }
+.avba-danger { color: #b32d2e !important; }
+.avba-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100000; display: grid; place-items: center; padding: 16px; }
+.avba-modal { background: #fff; border-radius: 8px; inline-size: min(760px, 100%); max-block-size: calc(100vh - 40px); overflow: auto; padding: 20px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.avba-modal h2 { margin-top: 0; }
+.avba-conds { margin: 12px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.avba-conds li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; padding: 8px; background: #f6f7f7; border-radius: 4px; }
+.avba-lookup { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1; min-inline-size: 240px; }
+.avba-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; inline-size: 100%; }
+.avba-chips li { padding: 2px 4px 2px 8px; border-radius: 12px; background: #fff; border: 1px solid #dcdcde; display: inline-flex; align-items: center; gap: 4px; }
+.avba-chips button { border: 0; background: none; cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; }
+.avba-search-small { max-inline-size: 140px; }
+.avba-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.avba-empty { color: #646970; font-style: italic; }

@@ -3,7 +3,7 @@
  * Plugin Name:       Advercio Visual Builder
  * Plugin URI:        https://github.com/nirvanfreelancing-design/advercio-visual-builder
  * Description:       A professional drag-and-drop visual website builder with a Theme Builder, reusable templates and news-focused widgets.
- * Version:           0.1.0
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Advercio
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AVB_VERSION', '0.1.0' );
+define( 'AVB_VERSION', '0.3.0' );
 define( 'AVB_FILE', __FILE__ );
 define( 'AVB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AVB_URL', plugin_dir_url( __FILE__ ) );
@@ -38,5 +38,7 @@ require_once AVB_DIR . 'includes/Autoloader.php';
 
 register_activation_hook( __FILE__, array( \Advercio\VisualBuilder\Core\Installer::class, 'activate' ) );
 register_deactivation_hook( __FILE__, array( \Advercio\VisualBuilder\Core\Installer::class, 'deactivate' ) );
+// Multisite: set up sites created while the plugin is network-active (after core creates their tables).
+add_action( 'wp_initialize_site', array( \Advercio\VisualBuilder\Core\Installer::class, 'setup_new_site' ), 20 );
 
 add_action( 'plugins_loaded', array( \Advercio\VisualBuilder\Plugin::class, 'boot' ) );

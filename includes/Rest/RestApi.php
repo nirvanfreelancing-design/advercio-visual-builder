@@ -13,7 +13,6 @@ use Advercio\VisualBuilder\Document\Document;
 use Advercio\VisualBuilder\Document\Repository;
 use Advercio\VisualBuilder\Document\Sanitizer;
 use Advercio\VisualBuilder\Render\Renderer;
-use Advercio\VisualBuilder\Style\StyleCompiler;
 use Advercio\VisualBuilder\Templates\Library;
 use Advercio\VisualBuilder\Widgets\Controls;
 use Advercio\VisualBuilder\Widgets\News\PostsQuery;
@@ -313,6 +312,19 @@ final class RestApi {
 		} finally {
 			Controls::$allow_unfiltered_html = false;
 		}
+		if ( $sanitizer->limit_exceeded() ) {
+			// Never store a truncated copy of the user's work.
+			return new \WP_Error(
+				'avb_document_too_large',
+				sprintf(
+					/* translators: 1: max depth, 2: max elements */
+					__( 'The document exceeds the limits (%1$d nesting levels, %2$d elements) and was not saved. Reduce nesting or split it into templates.', 'advercio-visual-builder' ),
+					Document::MAX_DEPTH,
+					Document::MAX_ELEMENTS
+				),
+				array( 'status' => 400 )
+			);
+		}
 		$doc['type'] = $type;
 		return array( $doc, $sanitizer->errors() );
 	}
@@ -337,6 +349,9 @@ final class RestApi {
 		$post = get_post( $id );
 		$doc  = Repository::load( $id ) ?? Document::empty( self::doc_type( $post ) );
 		$auto = Repository::get_autosave( $id, get_current_user_id() );
+		if ( ! function_exists( 'wp_check_post_lock' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/post.php';
+		}
 		$lock = wp_check_post_lock( $id );
 		return rest_ensure_response(
 			array(
@@ -470,7 +485,8 @@ final class RestApi {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function revision( \WP_REST_Request $request ) {
-		$rev = wp_get_post_revision( (int) $request['rev'] );
+		$rev_id = (int) $request['rev'];
+		$rev    = wp_get_post_revision( $rev_id );
 		if ( ! $rev || (int) $rev->post_parent !== (int) $request['id'] ) {
 			return new \WP_Error( 'avb_not_found', __( 'Revision not found.', 'advercio-visual-builder' ), array( 'status' => 404 ) );
 		}
@@ -506,12 +522,21 @@ final class RestApi {
 		foreach ( $clean as $el ) {
 			$out[ $el['id'] ] = $renderer->render_element( $el, $ctx );
 		}
-		$css = '';
-		foreach ( $ctx->documents as $component ) {
-			$css .= ( new StyleCompiler() )->compile( (array) $component['elements'] );
+		// Linked components: return their element trees, not compiled CSS. The editor
+		// compiles them itself in device mode, so they follow the selected device
+		// rather than the editor window (server CSS uses viewport media queries).
+		$components = array();
+		foreach ( $ctx->documents as $component_id => $component ) {
+			$components[ (string) $component_id ] = array_values( (array) $component['elements'] );
 		}
 		wp_reset_postdata();
-		return rest_ensure_response( array( 'html' => $out, 'css' => $css, 'features' => array_keys( $ctx->features ) ) );
+		return rest_ensure_response(
+			array(
+				'html'       => $out,
+				'components' => (object) $components,
+				'features'   => array_keys( $ctx->features ),
+			)
+		);
 	}
 
 	/* --------------------------------------------------------------- Settings */

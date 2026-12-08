@@ -43,6 +43,8 @@ export interface EditorState {
   hovered: string | null;
   device: Device;
   zoom: number;
+  /** Scale applied on top of `zoom` so a tablet/mobile canvas fits the window (1 = fits). */
+  fit: number;
   leftTab: LeftTab;
   leftOpen: boolean;
   rightTab: RightTab;

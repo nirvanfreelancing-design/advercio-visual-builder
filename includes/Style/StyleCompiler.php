@@ -135,8 +135,13 @@ final class StyleCompiler {
 			$hover   = 'hover' === $device;
 			$grouped = array();
 			foreach ( $style[ $device ] as $key => $value ) {
-				$value = (string) $value;
+				// Values are validated again here (defence in depth): documents may reach
+				// the compiler without passing the save-time sanitiser (legacy data, direct meta writes).
 				if ( isset( $props[ $key ] ) ) {
+					$value = Properties::validate( $value, $props[ $key ][1], $props[ $key ][2] ?? array() );
+					if ( null === $value ) {
+						continue;
+					}
 					$sel = $selector;
 					if ( $boxed && isset( $layout[ $key ] ) ) {
 						$sel .= ( $hover ? ':hover' : '' ) . '>.avb-container-inner';
@@ -145,7 +150,11 @@ final class StyleCompiler {
 					}
 					$grouped[ $sel ][] = $props[ $key ][0] . ':' . $value;
 				} elseif ( isset( $controls[ $key ]['css'] ) ) {
-					$css = $controls[ $key ]['css'];
+					$css   = $controls[ $key ]['css'];
+					$value = Properties::validate( $value, (string) ( $css['type'] ?? '' ), (array) ( $css['enum'] ?? array() ) );
+					if ( null === $value ) {
+						continue;
+					}
 					$sub = (string) ( $css['selector'] ?? '' );
 					if ( '' === $sub ) {
 						$sel = $selector . ( $hover ? ':hover' : '' );

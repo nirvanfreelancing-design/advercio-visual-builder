@@ -105,7 +105,8 @@ final class Admin {
 	 * @param int $post_id Post ID.
 	 */
 	public static function enable_url( int $post_id ): string {
-		return wp_nonce_url( admin_url( 'admin.php?action=avb_enable&post=' . $post_id ), 'avb_enable_' . $post_id );
+		// Raw (unescaped) URL: callers escape for their context (esc_url for HTML, JSON for scripts).
+		return add_query_arg( '_wpnonce', wp_create_nonce( 'avb_enable_' . $post_id ), admin_url( 'admin.php?action=avb_enable&post=' . $post_id ) );
 	}
 
 	/**
@@ -159,6 +160,7 @@ final class Admin {
 		wp_enqueue_style( 'avb-editor', AVB_URL . 'assets/editor.css', array( 'avb-frontend' ), AVB_VERSION );
 		wp_enqueue_script( 'avb-frontend', AVB_URL . 'assets/frontend.js', array(), AVB_VERSION, true );
 		wp_enqueue_script( 'avb-editor', AVB_URL . 'assets/editor.js', array( 'react', 'react-dom', 'wp-i18n', 'avb-frontend' ), AVB_VERSION, true );
+		CanvasThemeStyles::enqueue();
 		wp_set_script_translations( 'avb-editor', 'advercio-visual-builder', AVB_DIR . 'languages' );
 		wp_add_inline_script( 'avb-editor', 'window.avbEditorConfig = ' . wp_json_encode( $this->bootstrap( $post ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
 	}
@@ -245,8 +247,9 @@ final class Admin {
 			static function () {
 				wp_enqueue_style( 'avb-admin', AVB_URL . 'assets/admin.css', array(), AVB_VERSION );
 				wp_enqueue_script( 'avb-admin', AVB_URL . 'assets/admin.js', array( 'react', 'react-dom', 'wp-i18n' ), AVB_VERSION, true );
+				wp_set_script_translations( 'avb-admin', 'advercio-visual-builder', AVB_DIR . 'languages' );
 				$config              = self::shared_config();
-				$config['newPageUrl'] = wp_nonce_url( admin_url( 'admin.php?action=avb_new_page' ), 'avb_new_page' );
+				$config['newPageUrl'] = add_query_arg( '_wpnonce', wp_create_nonce( 'avb_new_page' ), admin_url( 'admin.php?action=avb_new_page' ) );
 				unset( $config['widgets'] );
 				wp_add_inline_script( 'avb-admin', 'window.avbAdminConfig = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
 			}

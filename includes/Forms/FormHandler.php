@@ -102,7 +102,7 @@ final class FormHandler {
 		}
 		// Honeypot and minimum fill time: respond as success to avoid tipping off bots.
 		$ts = absint( $params['_avb_ts'] ?? 0 );
-		if ( '' !== (string) ( $params['_avb_hp'] ?? '' ) || ( $ts && time() - $ts < self::MIN_SECONDS ) ) {
+		if ( '' !== (string) ( $params['_avb_hp'] ?? '' ) || ( ! $ts || time() - $ts < self::MIN_SECONDS ) ) {
 			return array( 'success' => true, 'message' => '' );
 		}
 		$rate_key = 'avb_rl_' . substr( $client, 0, 32 );
