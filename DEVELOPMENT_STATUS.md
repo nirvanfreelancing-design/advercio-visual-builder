@@ -75,7 +75,7 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 ## Commits on this branch (local only, not pushed)
 
 ```
-<this commit> Accessibility checks and fixes, widget search, plan and status
+762be30 Accessibility checks and fixes, widget search, plan and status
 111c535 Refuse over-limit saves, device-scoped widget CSS in the canvas, documentation
 1723c8b Add CI and release workflows, release packager, PHPStan config; portable visual baselines
 8805e7d Add Playwright e2e and visual suites; fix REST query URLs, editor device styles, heading inheritance
