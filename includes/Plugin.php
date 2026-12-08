@@ -34,7 +34,7 @@ final class Plugin {
 		}
 		$booted = true;
 
-		load_plugin_textdomain( 'advercio-visual-builder', false, dirname( plugin_basename( AVB_FILE ) ) . '/languages' );
+		self::load_textdomain();
 
 		add_action( 'init', array( PostTypes::class, 'register' ) );
 		add_action( 'init', array( Installer::class, 'upgrade' ), 20 );
@@ -52,5 +52,13 @@ final class Plugin {
 		 * Fires when Advercio Visual Builder has loaded.
 		 */
 		do_action( 'avb/loaded' );
+	}
+
+	/**
+	 * Register the plugin's `languages/` folder for PHP translations. Files in
+	 * wp-content/languages/plugins/ still take precedence.
+	 */
+	public static function load_textdomain(): bool {
+		return load_plugin_textdomain( 'advercio-visual-builder', false, dirname( plugin_basename( AVB_FILE ) ) . '/languages' );
 	}
 }
