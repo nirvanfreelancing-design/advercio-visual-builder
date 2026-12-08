@@ -316,6 +316,27 @@ function videos(root: ParentNode): void {
   });
 }
 
+/* ------------------------------------------------------------------ map */
+
+/** Click-to-load Google Maps: nothing is requested from Google before the click. */
+function maps(root: ParentNode): void {
+  root.querySelectorAll<HTMLElement>('.avb-map-consent').forEach((box) => {
+    if (!once(box, 'Map')) return;
+    box.querySelector('.avb-map-load')?.addEventListener('click', () => {
+      if (inEditor()) return;
+      const src = box.dataset.embed ?? '';
+      if (!/^https:\/\/maps\.google\.com\/maps\?/.test(src)) return;
+      const f = document.createElement('iframe');
+      f.className = 'avb-map-frame';
+      f.src = src;
+      f.title = box.dataset.title || 'Map';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceWith(f);
+      f.focus();
+    });
+  });
+}
+
 /* ------------------------------------------------------------- lightbox */
 
 let lightbox: HTMLDialogElement | null = null;
@@ -744,6 +765,7 @@ export function init(root: ParentNode = document): void {
   counters(root);
   countdowns(root);
   videos(root);
+  maps(root);
   lightboxes(root);
   navs(root);
   interactions(root);

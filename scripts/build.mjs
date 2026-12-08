@@ -6,8 +6,8 @@
 import * as esbuild from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { appendFileSync, readFileSync } from 'node:fs';
-import { canvasResponsiveCss } from './canvas-css.mjs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { canvasResponsiveCss, splitResponsive } from './canvas-css.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dev = process.argv.includes('--dev');
@@ -64,4 +64,10 @@ if (watch) {
   // Editor canvas: device-scoped copies of frontend.css's responsive rules (see canvas-css.mjs).
   // Not regenerated in --watch mode; run a full build after changing frontend.css media queries.
   appendFileSync(path.join(root, 'assets/editor.css'), '\n/* canvas device rules (generated) */\n' + canvasResponsiveCss(readFileSync(path.join(root, 'src/css/frontend.css'), 'utf8')));
+  // Widget breakpoint rules move to frontend-responsive.css; PHP rewrites them to the
+  // configured breakpoints on the frontend and omits them in the editor (see splitResponsive).
+  const frontendCss = path.join(root, 'assets/frontend.css');
+  const { base, responsive } = splitResponsive(readFileSync(frontendCss, 'utf8'));
+  writeFileSync(frontendCss, base);
+  writeFileSync(path.join(root, 'assets/frontend-responsive.css'), responsive);
 }

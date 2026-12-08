@@ -15,7 +15,7 @@ const dist = join(root, 'dist');
 const stage = join(dist, slug);
 
 if (process.argv.includes('--build')) execFileSync('npm', ['run', 'build'], { cwd: root, stdio: 'inherit' });
-for (const f of ['editor.js', 'admin.js', 'frontend.js', 'editor.css', 'admin.css', 'frontend.css']) {
+for (const f of ['editor.js', 'admin.js', 'frontend.js', 'editor.css', 'admin.css', 'frontend.css', 'frontend-responsive.css']) {
   if (!existsSync(join(root, 'assets', f))) throw new Error(`assets/${f} missing: run npm run build`);
 }
 

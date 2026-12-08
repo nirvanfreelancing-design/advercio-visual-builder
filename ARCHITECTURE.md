@@ -7,7 +7,7 @@ includes/
   Autoloader.php                   PSR-4: Advercio\VisualBuilder\ → includes/
   Core/        PostTypes (avb_template, avb_submission), Settings (global tokens), Installer
   Document/    Document (encode/decode, IDs), Migrator, Sanitizer (validation), Repository (meta, versions, autosave, revisions)
-  Style/       Properties (style props + value patterns), Breakpoints, StyleCompiler (JSON → CSS), Parity (test fixture)
+  Style/       Properties (style props + value patterns), Breakpoints, StyleCompiler (JSON → CSS), WidgetCss (built-in widget rules at the configured breakpoints), Parity (test fixture)
   Widgets/     Widget (base), Registry, Controls (prop validation), Icons, Library (config-driven widgets), Basic/ Advanced/ News/ Theme/
   Render/      Renderer (document → HTML + CSS), RenderContext, Conditions (element visibility), Frontend (the_content, layouts, assets)
   ThemeBuilder/ Conditions (display rules + resolution), Integration (template_include, header/footer, popups)
@@ -52,8 +52,11 @@ assets/        build output (esbuild); not committed
 ## Editor rendering
 
 - **Client widgets** (heading, text, button, container, …) have React renderers in `src/editor/renderers.tsx` that mirror the PHP markup. They update instantly and support inline editing.
-- **Server widgets** (news, menus, dynamic, forms, …) render through `POST avb/v1/render`. Requests are batched (up to 25 per call) and cached by element content (type, props and dynamic bindings) and preview post. The returned HTML goes through the same `AVBFrontend.init()` as the frontend.
+- **Server widgets** (news, menus, dynamic, forms, …) render through `POST avb/v1/render`. Requests are batched (up to 25 per call) and cached by element content (type, props and dynamic bindings) and preview post. The returned HTML goes through the same `AVBFrontend.init()` as the frontend. For linked components (the `template` widget), the endpoint also returns the components' element trees; the canvas compiles their styles itself in `device` mode, like the document's own.
 - **Canvas CSS** comes from the same compiler as the frontend, in `device` mode: it emits exactly the cascade of the selected device, with no media or container queries. The canvas therefore always shows the selected device, whatever the window width.
+- **Built-in widget CSS** (news grids, form fields, menu collapse, CTA) is written in `src/css/frontend.css` with `@media (max-width: 1024px | 767px | 480px)`. The build (`scripts/canvas-css.mjs`) moves those blocks out of `assets/frontend.css`:
+  - on the frontend, `Style\WidgetCss` rewrites `assets/frontend-responsive.css` to the configured tablet and mobile breakpoints and adds it inline after `frontend.css`;
+  - in the editor, the blocks are not loaded at all; `editor.css` carries copies scoped to `.avb-canvas-scroll[data-device=…]`, so a narrow editor window never triggers phone rules in Desktop mode.
 - The canvas lives in the editor document (not an iframe). The theme's own stylesheet is therefore **not** loaded in the canvas; frontend.css and design tokens are. This is a known limitation (see DEVELOPMENT_STATUS.md).
 
 ## PHP ↔ TypeScript parity
@@ -82,6 +85,7 @@ These pieces exist in both languages and must agree:
 | `avb/news/views_meta_key` | filter | Meta key used for "most read" ordering (for example from an analytics or news plugin) |
 | `avb/dynamic/tags`, `avb/dynamic/resolve`, `avb/dynamic/meta_allowed` | filters | Add tags, resolve values, allow specific meta keys |
 | `avb/updates/enabled`, `avb/updates/repository` | filters | Update checker |
+| `avb/map/require_consent` | filter | Return `false` once a consent manager has the visitor's consent, to load Google Maps without the click-to-load step |
 
 ## VSK News Core
 

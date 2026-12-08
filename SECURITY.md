@@ -20,7 +20,7 @@ Please report privately through GitHub's **Security → Report a vulnerability**
 | **Lost or overwritten work** | Optimistic locking: a stale `baseVersion` gets 409 and a conflict dialog, never a silent overwrite. Other safeguards: per-user autosave, a local recovery copy, revisions, undoable restores, and refusal (instead of truncation) when a document exceeds the limits. |
 | **Denial of service through huge documents** | Limits of 4 MiB, 24 nesting levels and 5000 elements. Imports are limited to 50 templates and 8 MiB. Preview render requests are batched and capped. |
 | **Secrets in distributed code** | The update token is read only from the `AVB_UPDATE_TOKEN` constant in `wp-config.php`. `scripts/package.mjs` scans the release ZIP for token and key patterns and fails if it finds any. |
-| **Third-party embeds** | Videos load only after a click (a facade), from youtube-nocookie.com and player.vimeo.com only. The map widget is a keyless Google Maps embed (`loading="lazy"`). It contacts Google as soon as it scrolls into view; sites that need prior consent should use a consent plugin or avoid the widget. |
+| **Third-party embeds** | Videos load only after a click (a facade), from youtube-nocookie.com and player.vimeo.com only. The map widget (a keyless Google Maps embed) is **click-to-load by default**. Until the visitor presses *Load map*, the page contains only a notice and a link, and nothing is requested from Google; the frontend script accepts only `https://maps.google.com/maps?` URLs for the frame. Without JavaScript the link opens Google Maps in a new tab. Editors can turn the step off per widget (*Ask before loading Google Maps*), and a consent manager can skip it with the `avb/map/require_consent` filter. |
 
 ## Tests covering security
 

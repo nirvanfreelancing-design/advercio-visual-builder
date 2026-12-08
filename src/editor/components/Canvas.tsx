@@ -10,7 +10,7 @@ import { compileStyles } from '../../engine/style-compiler';
 import * as tree from '../../engine/tree';
 import { createElement, defaultProps } from '../../engine/document';
 import { renderers } from '../renderers';
-import { cached, onComponentCss, requestPreview, setPreviewContext } from '../server-preview';
+import { cached, onComponents, requestPreview, setPreviewContext } from '../server-preview';
 import { sanitizeHtml, textOf } from '../sanitize-html';
 import { store, useEditor, rememberRecent, type DropTarget } from '../store';
 import { __, sprintf } from '../../shared/i18n';
@@ -397,13 +397,13 @@ export function Canvas() {
   const breakpoints = useEditor((s) => s.settings.breakpoints);
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const [componentCss, setComponentCss] = useState('');
+  const [components, setComponents] = useState<ElementNode[][]>([]);
   const hoverRaf = useRef(0);
 
   useEffect(() => {
     setPreviewContext(postId, doc.settings.previewPostId ?? (config().post.type === 'avb_template' ? 0 : postId));
   }, [postId, doc.settings.previewPostId]);
-  useEffect(() => onComponentCss(setComponentCss), []);
+  useEffect(() => onComponents(setComponents), []);
 
   const css = useMemo(
     () =>
@@ -415,6 +415,21 @@ export function Canvas() {
         pageSelector: `.avb-doc-${postId}`,
       }),
     [doc.elements, doc.settings.pageStyle, breakpoints, postId, preview, device],
+  );
+
+  // Linked components: same device-mode compilation as the document.
+  const componentCss = useMemo(
+    () =>
+      components
+        .map((tree) =>
+          compileStyles(tree, compilerConfig(breakpoints), {
+            mode: 'device',
+            device,
+            hiddenDeclaration: preview ? 'display:none!important' : 'opacity:.35;outline:1px dashed #94a3b8',
+          }),
+        )
+        .join(''),
+    [components, breakpoints, preview, device],
   );
 
   const width = device === 'desktop' ? undefined : DEVICE_WIDTHS[device];

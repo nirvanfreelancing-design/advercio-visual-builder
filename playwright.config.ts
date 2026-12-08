@@ -21,7 +21,8 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL, trace: 'off', screenshot: 'only-on-failure', locale: 'en-US', timezoneId: 'UTC' },
   projects: [
-    { name: 'setup', testMatch: /auth\.setup\.ts/ },
+    { name: 'setup', testMatch: /auth\.setup\.ts/, teardown: 'cleanup' },
+    { name: 'cleanup', testMatch: /cleanup\.teardown\.ts/, use: { storageState: 'test-results/.auth/admin.json' } },
     {
       name: 'chromium',
       dependencies: ['setup'],

@@ -246,6 +246,7 @@ final class Admin {
 			static function () {
 				wp_enqueue_style( 'avb-admin', AVB_URL . 'assets/admin.css', array(), AVB_VERSION );
 				wp_enqueue_script( 'avb-admin', AVB_URL . 'assets/admin.js', array( 'react', 'react-dom', 'wp-i18n' ), AVB_VERSION, true );
+				wp_set_script_translations( 'avb-admin', 'advercio-visual-builder', AVB_DIR . 'languages' );
 				$config              = self::shared_config();
 				$config['newPageUrl'] = add_query_arg( '_wpnonce', wp_create_nonce( 'avb_new_page' ), admin_url( 'admin.php?action=avb_new_page' ) );
 				unset( $config['widgets'] );

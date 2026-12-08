@@ -13,7 +13,6 @@ use Advercio\VisualBuilder\Document\Document;
 use Advercio\VisualBuilder\Document\Repository;
 use Advercio\VisualBuilder\Document\Sanitizer;
 use Advercio\VisualBuilder\Render\Renderer;
-use Advercio\VisualBuilder\Style\StyleCompiler;
 use Advercio\VisualBuilder\Templates\Library;
 use Advercio\VisualBuilder\Widgets\Controls;
 use Advercio\VisualBuilder\Widgets\News\PostsQuery;
@@ -523,12 +522,21 @@ final class RestApi {
 		foreach ( $clean as $el ) {
 			$out[ $el['id'] ] = $renderer->render_element( $el, $ctx );
 		}
-		$css = '';
-		foreach ( $ctx->documents as $component ) {
-			$css .= ( new StyleCompiler() )->compile( (array) $component['elements'] );
+		// Linked components: return their element trees, not compiled CSS. The editor
+		// compiles them itself in device mode, so they follow the selected device
+		// rather than the editor window (server CSS uses viewport media queries).
+		$components = array();
+		foreach ( $ctx->documents as $component_id => $component ) {
+			$components[ (string) $component_id ] = array_values( (array) $component['elements'] );
 		}
 		wp_reset_postdata();
-		return rest_ensure_response( array( 'html' => $out, 'css' => $css, 'features' => array_keys( $ctx->features ) ) );
+		return rest_ensure_response(
+			array(
+				'html'       => $out,
+				'components' => (object) $components,
+				'features'   => array_keys( $ctx->features ),
+			)
+		);
 	}
 
 	/* --------------------------------------------------------------- Settings */

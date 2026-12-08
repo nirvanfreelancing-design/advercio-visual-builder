@@ -63,3 +63,36 @@ export function canvasResponsiveCss(css) {
   }
   return out;
 }
+
+/** Viewport widths of frontend.css's built-in widget breakpoints (desktop-first). */
+export const WIDGET_BREAKPOINTS = [1024, 767, 480];
+
+/**
+ * Split built CSS into the base rules and the top-level
+ * `@media (max-width: 1024|767|480px)` blocks. The plugin serves the blocks
+ * separately, rewritten to the site's configured breakpoints
+ * (Style\WidgetCss in PHP), and leaves them out of the editor entirely: the
+ * canvas uses the device-scoped copies from canvasResponsiveCss() instead.
+ */
+export function splitResponsive(css) {
+  const re = /@media\s*\(\s*max-width\s*:\s*(\d+)px\s*\)\s*\{/g;
+  let base = '';
+  let responsive = '';
+  let last = 0;
+  let m;
+  while ((m = re.exec(css))) {
+    let depth = 1;
+    let i = re.lastIndex;
+    for (; i < css.length && depth; i++) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') depth--;
+    }
+    re.lastIndex = i;
+    if (!WIDGET_BREAKPOINTS.includes(Number(m[1]))) continue;
+    base += css.slice(last, m.index);
+    responsive += css.slice(m.index, i) + '\n';
+    last = i;
+  }
+  base += css.slice(last);
+  return { base, responsive };
+}

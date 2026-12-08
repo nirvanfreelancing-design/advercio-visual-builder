@@ -1,0 +1,3880 @@
+# Copyright (C) 2026 Advercio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Advercio Visual Builder 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/nirvanfreelancing-design/advercio-visual-builder/issues\n"
+"POT-Creation-Date: 2026-12-08 10:46+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: advercio-visual-builder\n"
+
+#. Plugin Name of the plugin
+#: advercio-visual-builder.php
+msgid "Advercio Visual Builder"
+msgstr ""
+
+#. Description of the plugin
+#: advercio-visual-builder.php
+msgid "A professional drag-and-drop visual website builder with a Theme Builder, reusable templates and news-focused widgets."
+msgstr ""
+
+#. Author of the plugin
+#: advercio-visual-builder.php includes/Admin/Admin.php:289
+msgid "Advercio"
+msgstr ""
+
+#: advercio-visual-builder.php:30
+msgid "Advercio Visual Builder requires PHP 7.4 or newer."
+msgstr ""
+
+#: includes/Admin/Admin.php:78
+msgid "Advercio Builder"
+msgstr ""
+
+#: includes/Admin/Admin.php:79
+msgid "Theme Builder & Templates"
+msgstr ""
+
+#: includes/Admin/Admin.php:79 assets/editor.js
+msgid "Templates"
+msgstr ""
+
+#: includes/Admin/Admin.php:80 includes/Core/PostTypes.php:87
+msgid "Form Submissions"
+msgstr ""
+
+#: includes/Admin/Admin.php:80
+msgid "Submissions"
+msgstr ""
+
+#: includes/Admin/Admin.php:81
+msgid "Editor"
+msgstr ""
+
+#: includes/Admin/Admin.php:143
+msgid "Sorry, you are not allowed to edit this item with the builder."
+msgstr ""
+
+#: includes/Admin/Admin.php:236
+msgid "Loading the editor…"
+msgstr ""
+
+#: includes/Admin/Admin.php:237
+msgid "The builder requires JavaScript."
+msgstr ""
+
+#: includes/Admin/Admin.php:262 assets/editor.js assets/admin.js
+msgid "Loading…"
+msgstr ""
+
+#: includes/Admin/Admin.php:275 includes/Admin/Admin.php:308 includes/Admin/Admin.php:382 includes/Admin/Admin.php:398 assets/admin.js
+msgid "Edit with Advercio"
+msgstr ""
+
+#: includes/Admin/Admin.php:321
+msgid "Sorry, you are not allowed to create pages."
+msgstr ""
+
+#: includes/Admin/Admin.php:323 includes/Rest/RestApi.php:787
+msgid "New page"
+msgstr ""
+
+#: includes/Admin/Admin.php:339
+msgid "Sorry, you are not allowed to edit this item."
+msgstr ""
+
+#: includes/Admin/Admin.php:408
+msgid "Submitted data"
+msgstr ""
+
+#: includes/Core/PostTypes.php:32
+msgid "Header"
+msgstr ""
+
+#: includes/Core/PostTypes.php:33
+msgid "Footer"
+msgstr ""
+
+#: includes/Core/PostTypes.php:34
+msgid "Single Post"
+msgstr ""
+
+#: includes/Core/PostTypes.php:35
+msgid "Single Page"
+msgstr ""
+
+#: includes/Core/PostTypes.php:36
+msgid "Archive"
+msgstr ""
+
+#: includes/Core/PostTypes.php:37
+msgid "Search Results"
+msgstr ""
+
+#: includes/Core/PostTypes.php:38
+msgid "404 Page"
+msgstr ""
+
+#: includes/Core/PostTypes.php:39 includes/ThemeBuilder/Conditions.php:30
+msgid "Homepage"
+msgstr ""
+
+#: includes/Core/PostTypes.php:40 assets/editor.js
+msgid "Popup"
+msgstr ""
+
+#: includes/Core/PostTypes.php:41
+msgid "Announcement Bar"
+msgstr ""
+
+#: includes/Core/PostTypes.php:42
+msgid "Sidebar"
+msgstr ""
+
+#: includes/Core/PostTypes.php:43
+msgid "Mobile Navigation"
+msgstr ""
+
+#: includes/Core/PostTypes.php:44
+msgid "Saved Section"
+msgstr ""
+
+#: includes/Core/PostTypes.php:45
+msgid "Reusable Component"
+msgstr ""
+
+#: includes/Core/PostTypes.php:46
+msgid "Page Template"
+msgstr ""
+
+#: includes/Core/PostTypes.php:67
+msgid "Builder Templates"
+msgstr ""
+
+#: includes/Core/PostTypes.php:68
+msgid "Builder Template"
+msgstr ""
+
+#: includes/Core/PostTypes.php:88
+msgid "Form Submission"
+msgstr ""
+
+#: includes/Document/Repository.php:93
+msgid "This content was changed elsewhere since you opened it."
+msgstr ""
+
+#: includes/Document/Repository.php:99
+msgid "The document is too large to save."
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:26
+msgid "Post title"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:27
+msgid "Post excerpt"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:28
+msgid "Post content"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:29
+msgid "Post URL"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:30
+msgid "Publish date"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:31
+msgid "Modified date"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:32
+msgid "Post terms"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:33 includes/Widgets/News/NewsWidget.php:100
+msgid "Comments count"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:34 includes/Widgets/Theme/FeaturedImage.php:52
+msgid "Featured image"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:35
+msgid "Custom field"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:36
+msgid "Author name"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:37
+msgid "Author bio"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:38
+msgid "Author archive URL"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:39
+msgid "Author avatar"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:40
+msgid "Archive title"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:41
+msgid "Archive description"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:42
+msgid "Site title"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:43
+msgid "Site tagline"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:44
+msgid "Site URL"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:45
+msgid "Site logo"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:46
+msgid "Current date"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:47
+msgid "Logged-in user name"
+msgstr ""
+
+#: includes/Dynamic/DynamicContent.php:48
+msgid "Search query"
+msgstr ""
+
+#: includes/Forms/FormHandler.php:98
+msgid "The form could not be submitted."
+msgstr ""
+
+#: includes/Forms/FormHandler.php:111
+msgid "Too many submissions. Please try again in a minute."
+msgstr ""
+
+#. translators: %s: field label
+#: includes/Forms/FormHandler.php:127
+#, php-format
+msgid "%s is invalid."
+msgstr ""
+
+#. translators: %s: field label
+#: includes/Forms/FormHandler.php:132
+#, php-format
+msgid "%s is required."
+msgstr ""
+
+#: includes/Forms/FormHandler.php:145 includes/Widgets/Advanced/Form.php:26
+msgid "Form"
+msgstr ""
+
+#. translators: 1: form name, 2: date
+#: includes/Forms/FormHandler.php:152
+#, php-format
+msgid "%1$s — %2$s"
+msgstr ""
+
+#. translators: 1: site name, 2: form name
+#: includes/Forms/FormHandler.php:243
+#, php-format
+msgid "[%1$s] New submission: %2$s"
+msgstr ""
+
+#: includes/Render/Frontend.php:301
+msgid "This field is required."
+msgstr ""
+
+#: includes/Render/Frontend.php:302
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/Render/Frontend.php:303
+msgid "Sending…"
+msgstr ""
+
+#: includes/Render/Frontend.php:304 includes/ThemeBuilder/Integration.php:461 assets/editor.js
+msgid "Close"
+msgstr ""
+
+#: includes/Render/Frontend.php:305
+msgid "Previous slide"
+msgstr ""
+
+#: includes/Render/Frontend.php:306
+msgid "Next slide"
+msgstr ""
+
+#: includes/Render/Frontend.php:307
+#, php-format
+msgid "Go to slide %d"
+msgstr ""
+
+#: includes/Render/Frontend.php:308 includes/Widgets/News/NewsWidget.php:197
+msgid "Pause ticker"
+msgstr ""
+
+#: includes/Render/Frontend.php:309
+msgid "Play ticker"
+msgstr ""
+
+#: includes/Render/Renderer.php:111
+msgid "Unavailable element"
+msgstr ""
+
+#: includes/Rest/RestApi.php:238
+msgid "Invalid post ID."
+msgstr ""
+
+#: includes/Rest/RestApi.php:241
+msgid "This content type is not supported by the builder."
+msgstr ""
+
+#. translators: 1: max depth, 2: max elements
+#: includes/Rest/RestApi.php:321
+#, php-format
+msgid "The document exceeds the limits (%1$d nesting levels, %2$d elements) and was not saved. Reduce nesting or split it into templates."
+msgstr ""
+
+#: includes/Rest/RestApi.php:491
+msgid "Revision not found."
+msgstr ""
+
+#: includes/Rest/RestApi.php:494
+msgid "Revision has no builder data."
+msgstr ""
+
+#: includes/Rest/RestApi.php:506
+msgid "Invalid elements."
+msgstr ""
+
+#: includes/Rest/RestApi.php:612 includes/Rest/RestApi.php:628 includes/Templates/Library.php:150
+msgid "Template not found."
+msgstr ""
+
+#: includes/Rest/RestApi.php:632
+msgid "You cannot change display conditions."
+msgstr ""
+
+#: includes/Rest/RestApi.php:676
+msgid "Please upload a .json template package."
+msgstr ""
+
+#: includes/Rest/RestApi.php:681
+msgid "The package is too large."
+msgstr ""
+
+#: includes/Templates/Library.php:42
+msgid "Invalid template type."
+msgstr ""
+
+#. translators: %s: template title
+#: includes/Templates/Library.php:154
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: includes/Templates/Library.php:206
+msgid "This file is not an Advercio Visual Builder template package."
+msgstr ""
+
+#: includes/Templates/Library.php:209
+msgid "This template package was created by an unsupported version."
+msgstr ""
+
+#: includes/Templates/Library.php:213
+msgid "The package contains no templates or too many templates."
+msgstr ""
+
+#. translators: %d: template index
+#: includes/Templates/Library.php:229
+#, php-format
+msgid "Template %d has an invalid type and was skipped."
+msgstr ""
+
+#. translators: 1: template index, 2: error
+#: includes/Templates/Library.php:236
+#, php-format
+msgid "Template %1$d was skipped: %2$s"
+msgstr ""
+
+#. translators: %d: template index
+#: includes/Templates/Library.php:241
+#, php-format
+msgid "Template %d exceeds the nesting or element limits and was skipped."
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:29
+msgid "Entire website"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:31
+msgid "Posts page (blog index)"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:32
+msgid "All singular"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:33 includes/Widgets/News/NewsWidget.php:91 assets/editor.js
+msgid "Posts"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:34
+msgid "Pages"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:35
+msgid "Custom post type"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:36
+msgid "Posts in category"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:37
+msgid "Posts with tag"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:38
+msgid "Posts by author"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:39
+msgid "All archives"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:40
+msgid "Category archive"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:41
+msgid "Tag archive"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:42
+msgid "Author archive"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:43
+msgid "Post type archive"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:44
+msgid "Date archive"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:45
+msgid "Search results"
+msgstr ""
+
+#: includes/ThemeBuilder/Conditions.php:46
+msgid "404 page"
+msgstr ""
+
+#: includes/ThemeBuilder/Integration.php:417 assets/editor.js assets/admin.js
+msgid "Dismiss"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:23
+msgid "Accordion"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:54 includes/Widgets/Basic/IconList.php:40 assets/editor.js
+msgid "Items"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:57 includes/Widgets/Advanced/Cta.php:35 includes/Widgets/Advanced/Tabs.php:42 includes/Widgets/Advanced/Timeline.php:41 includes/Widgets/Basic/Audio.php:34 includes/Widgets/Basic/Carousel.php:43 includes/Widgets/Basic/Heading.php:37 assets/editor.js assets/admin.js
+msgid "Title"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:57
+msgid "Question"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:58 includes/Widgets/Advanced/Tabs.php:43 includes/Widgets/Basic/Text.php:37 assets/editor.js
+msgid "Content"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:61
+msgid "What is included?"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:61
+msgid "Everything you need to get started."
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:62
+msgid "Can I change it later?"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:62
+msgid "Yes, at any time."
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:65
+msgid "First item open"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:66
+msgid "Allow multiple open"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:67
+msgid "Output FAQ structured data"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:68 includes/Widgets/News/NewsWidget.php:108
+msgid "Title color"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:69
+msgid "Item background"
+msgstr ""
+
+#: includes/Widgets/Advanced/Accordion.php:70 includes/Widgets/Basic/Button.php:45
+msgid "Border color"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:23
+msgid "Countdown"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:36
+msgid "Due date"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:37
+msgid "Message after expiry"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:37
+msgid "The event has started!"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:38
+msgid "Box background"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:39 includes/Widgets/Basic/Counter.php:44
+msgid "Number color"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:46 assets/editor.js
+msgid "Days"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:47
+msgid "Hours"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:48
+msgid "Minutes"
+msgstr ""
+
+#: includes/Widgets/Advanced/Countdown.php:49
+msgid "Seconds"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:24
+msgid "Call to Action"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:34
+msgid "Eyebrow"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:34
+msgid "Newsletter"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:35
+msgid "Get the day’s top stories in your inbox"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:36 includes/Widgets/Advanced/Timeline.php:42
+msgid "Description"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:36
+msgid "Join thousands of readers who start their morning with us."
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:37 includes/Widgets/Advanced/PricingTable.php:53
+msgid "Button text"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:37
+msgid "Subscribe"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:38 includes/Widgets/Advanced/PricingTable.php:54
+msgid "Button link"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:39 includes/Widgets/Basic/Carousel.php:42 includes/Widgets/Basic/Image.php:24 includes/Widgets/Basic/Image.php:37 includes/Widgets/News/NewsWidget.php:93 assets/editor.js
+msgid "Image"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:41 includes/Widgets/Basic/Button.php:43 includes/Widgets/Basic/SocialIcons.php:53 assets/editor.js
+msgid "Background"
+msgstr ""
+
+#: includes/Widgets/Advanced/Cta.php:42 includes/Widgets/Basic/Button.php:44
+msgid "Text color"
+msgstr ""
+
+#: includes/Widgets/Advanced/Faq.php:23
+msgid "FAQ"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:46
+msgid "Form name"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:46
+msgid "Contact form"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:50
+msgid "Fields"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:54 assets/editor.js assets/admin.js
+msgid "Type"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:55 includes/Widgets/Basic/Counter.php:40 includes/Widgets/Basic/Progress.php:33 includes/Widgets/News/AdSlot.php:40 includes/Widgets/News/AuthorProfile.php:40
+msgid "Label"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:55
+msgid "Field"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:56
+msgid "Field key"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:57 includes/Widgets/Advanced/Search.php:34
+msgid "Placeholder"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:58
+msgid "Options (one per line)"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:59
+msgid "Required"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:60 includes/Widgets/Basic/Button.php:49 includes/Widgets/Basic/Divider.php:37 includes/Widgets/Theme/SiteLogo.php:35 assets/editor.js
+msgid "Width"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:63 includes/Widgets/Advanced/TeamMember.php:35 includes/Widgets/Basic/Testimonial.php:34 assets/editor.js
+msgid "Name"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:64
+msgid "Email"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:65
+msgid "Message"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:68
+msgid "Submit button"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:68
+msgid "Send message"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:69
+msgid "Success message"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:69
+msgid "Thank you! Your message has been sent."
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:70
+msgid "Error message"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:70
+msgid "Something went wrong. Please check the form and try again."
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:71
+msgid "Send to email"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:71
+msgid "Defaults to the site admin email."
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:72
+msgid "Store submissions"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:73
+msgid "Field background"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:74
+msgid "Field border"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:75
+msgid "Field radius"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:117 assets/editor.js
+msgid "— Select —"
+msgstr ""
+
+#: includes/Widgets/Advanced/Form.php:139
+msgid "Leave this field empty"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:26
+msgid "Map"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:39
+msgid "Ask before loading Google Maps"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:40
+msgid "Location"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:41 assets/editor.js
+msgid "Zoom"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:42 includes/Widgets/Basic/Progress.php:38 assets/editor.js
+msgid "Height"
+msgstr ""
+
+#. translators: %s: location
+#: includes/Widgets/Advanced/Map.php:52
+#, php-format
+msgid "Map of %s"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:66
+msgid "This map is provided by Google. Loading it sends your IP address and other data to Google, which may set cookies."
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:67
+msgid "Load map"
+msgstr ""
+
+#: includes/Widgets/Advanced/Map.php:68
+msgid "(opens Google Maps in a new tab)"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:23
+msgid "Pricing Table"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:33
+msgid "Plan name"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:33
+msgid "Professional"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:34
+msgid "Price"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:35
+msgid "Currency"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:36
+msgid "Period"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:36
+msgid "/month"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:37
+msgid "Badge"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:37
+msgid "Popular"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:41
+msgid "Features"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:44
+msgid "Feature"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:45
+msgid "Included"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:48
+msgid "Unlimited pages"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:49
+msgid "Theme Builder"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:50
+msgid "Priority support"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:53
+msgid "Get started"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:55 includes/Widgets/News/NewsWidget.php:109
+msgid "Accent color"
+msgstr ""
+
+#: includes/Widgets/Advanced/PricingTable.php:62
+msgid "(not included)"
+msgstr ""
+
+#: includes/Widgets/Advanced/Search.php:24 includes/Widgets/Advanced/Search.php:35
+msgid "Search"
+msgstr ""
+
+#: includes/Widgets/Advanced/Search.php:34 assets/editor.js
+msgid "Search…"
+msgstr ""
+
+#: includes/Widgets/Advanced/Search.php:35
+msgid "Button label"
+msgstr ""
+
+#: includes/Widgets/Advanced/Search.php:36
+msgid "Icon button"
+msgstr ""
+
+#: includes/Widgets/Advanced/Search.php:43
+msgid "Search for:"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:24
+msgid "Table"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:34 includes/Widgets/Basic/Image.php:39
+msgid "Caption"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:35
+msgid "Rows (cells separated by |)"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:36
+msgid "First row is header"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:37
+msgid "Striped rows"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:38
+msgid "Header background"
+msgstr ""
+
+#: includes/Widgets/Advanced/Table.php:39
+msgid "Header text"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:23 includes/Widgets/Advanced/Tabs.php:39
+msgid "Tabs"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:42
+msgid "Tab"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:46
+msgid "Overview"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:46
+msgid "Tab one content."
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:47
+msgid "Details"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:47
+msgid "Tab two content."
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:50
+msgid "Orientation"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:50
+msgid "Horizontal"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:50
+msgid "Vertical"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:51
+msgid "Active color"
+msgstr ""
+
+#: includes/Widgets/Advanced/Tabs.php:52
+msgid "Active indicator"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:24
+msgid "Team Member"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:34 includes/Widgets/Basic/Testimonial.php:36
+msgid "Photo"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:35
+msgid "Aarav Sharma"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:36 assets/editor.js
+msgid "Position"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:36
+msgid "Senior Reporter"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:37
+msgid "Bio"
+msgstr ""
+
+#: includes/Widgets/Advanced/TeamMember.php:38
+msgid "Profile / email link"
+msgstr ""
+
+#: includes/Widgets/Advanced/TemplateWidget.php:25 includes/Widgets/Advanced/TemplateWidget.php:38
+msgid "Component"
+msgstr ""
+
+#: includes/Widgets/Advanced/TemplateWidget.php:44
+msgid "Select a component"
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:24
+msgid "Timeline"
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:37
+msgid "Events"
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:40 includes/Widgets/News/NewsWidget.php:98 assets/editor.js
+msgid "Date"
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:45
+msgid "Founded"
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:45
+msgid "Where it all began."
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:46
+msgid "Expansion"
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:46
+msgid "New bureaus in five cities."
+msgstr ""
+
+#: includes/Widgets/Advanced/Timeline.php:49
+msgid "Line color"
+msgstr ""
+
+#: includes/Widgets/Advanced/Toggle.php:23
+msgid "Toggle"
+msgstr ""
+
+#: includes/Widgets/Basic/Audio.php:23
+msgid "Audio"
+msgstr ""
+
+#: includes/Widgets/Basic/Audio.php:33
+msgid "Audio file"
+msgstr ""
+
+#: includes/Widgets/Basic/Audio.php:40
+msgid "Choose an audio file"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:24 assets/editor.js
+msgid "Button"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:37 includes/Widgets/Basic/Button.php:41 includes/Widgets/Basic/Carousel.php:44 includes/Widgets/Basic/IconList.php:43 includes/Widgets/Basic/Text.php:24
+msgid "Text"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:37
+msgid "Click here"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:38 includes/Widgets/Basic/Carousel.php:45 includes/Widgets/Basic/Container.php:86 includes/Widgets/Basic/Heading.php:39 includes/Widgets/Basic/Icon.php:36 includes/Widgets/Basic/IconList.php:45 includes/Widgets/Basic/Image.php:40 includes/Widgets/Theme/ThemeText.php:48 assets/editor.js
+msgid "Link"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:39 includes/Widgets/Basic/Icon.php:24 includes/Widgets/Basic/Icon.php:34 includes/Widgets/Basic/IconList.php:44 assets/editor.js
+msgid "Icon"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:40
+msgid "Icon position"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:40
+msgid "Before"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:40
+msgid "After"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:41 includes/Widgets/Basic/Divider.php:34 assets/editor.js
+msgid "Style"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:41
+msgid "Primary"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:41
+msgid "Outline"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:46 assets/editor.js
+msgid "Padding"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:47 includes/Widgets/Basic/Image.php:48 includes/Widgets/Theme/FeaturedImage.php:37 assets/editor.js
+msgid "Radius"
+msgstr ""
+
+#: includes/Widgets/Basic/Button.php:48 assets/editor.js
+msgid "Font size"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:23 includes/Widgets/Basic/Carousel.php:78 includes/Widgets/News/NewsWidget.php:83
+msgid "Carousel"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:39
+msgid "Slides"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:48
+msgid "Slide one"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:49
+msgid "Slide two"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:50
+msgid "Slide three"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:53
+msgid "Autoplay (seconds, 0 = off)"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:54
+msgid "Arrows"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:55
+msgid "Dots"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:56
+msgid "Slides per view"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:57 includes/Widgets/Basic/Gallery.php:40 includes/Widgets/News/NewsWidget.php:105 assets/editor.js
+msgid "Gap"
+msgstr ""
+
+#: includes/Widgets/Basic/Carousel.php:58 includes/Widgets/Basic/Gallery.php:41 includes/Widgets/Basic/Image.php:45 includes/Widgets/Basic/Video.php:41 includes/Widgets/Theme/FeaturedImage.php:36 assets/editor.js
+msgid "Aspect ratio"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides
+#: includes/Widgets/Basic/Carousel.php:74
+#, php-format
+msgid "Slide %1$d of %2$d"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:27 assets/editor.js
+msgid "Container"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:64
+msgid "Content width"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:69
+msgid "Boxed"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:70
+msgid "Full width"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:73
+msgid "Boxed width"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:77 includes/Widgets/Basic/Heading.php:38 includes/Widgets/Theme/ThemeText.php:47
+msgid "HTML tag"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:94
+msgid "Background image"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:99
+msgid "Overlay color"
+msgstr ""
+
+#: includes/Widgets/Basic/Container.php:100
+msgid "Overlay opacity"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:23
+msgid "Counter"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:36
+msgid "Start"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:37
+msgid "End"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:38
+msgid "Prefix"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:39
+msgid "Suffix"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:40
+msgid "Happy readers"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:41 assets/editor.js
+msgid "Duration (ms)"
+msgstr ""
+
+#: includes/Widgets/Basic/Counter.php:43
+msgid "Number size"
+msgstr ""
+
+#: includes/Widgets/Basic/Divider.php:24
+msgid "Divider"
+msgstr ""
+
+#: includes/Widgets/Basic/Divider.php:35 assets/editor.js
+msgid "Weight"
+msgstr ""
+
+#: includes/Widgets/Basic/Divider.php:36 includes/Widgets/Basic/Icon.php:39
+msgid "Color"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:23
+msgid "Gallery"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:36
+msgid "Images"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:37 includes/Widgets/Basic/Image.php:38 includes/Widgets/Theme/FeaturedImage.php:33
+msgid "Image size"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:37 includes/Widgets/Basic/Image.php:38
+msgid "Thumbnail"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:37 includes/Widgets/Basic/Image.php:38 includes/Widgets/Theme/FeaturedImage.php:33
+msgid "Medium"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:37
+msgid "Medium large"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:37 includes/Widgets/Basic/Image.php:38 includes/Widgets/Theme/FeaturedImage.php:33
+msgid "Large"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:38
+msgid "Open in lightbox"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:39 includes/Widgets/Basic/Text.php:38 includes/Widgets/News/NewsWidget.php:104
+msgid "Columns"
+msgstr ""
+
+#: includes/Widgets/Basic/Gallery.php:47
+msgid "Add images to the gallery"
+msgstr ""
+
+#: includes/Widgets/Basic/Heading.php:24
+msgid "Heading"
+msgstr ""
+
+#: includes/Widgets/Basic/Heading.php:37
+msgid "Add your heading"
+msgstr ""
+
+#: includes/Widgets/Basic/Html.php:23
+msgid "HTML"
+msgstr ""
+
+#: includes/Widgets/Basic/Html.php:36
+msgid "HTML code"
+msgstr ""
+
+#: includes/Widgets/Basic/Html.php:36
+msgid "Scripts are only kept for users allowed to post unfiltered HTML."
+msgstr ""
+
+#: includes/Widgets/Basic/Html.php:42
+msgid "Custom HTML"
+msgstr ""
+
+#: includes/Widgets/Basic/Icon.php:35
+msgid "Accessible label"
+msgstr ""
+
+#: includes/Widgets/Basic/Icon.php:35
+msgid "Leave empty if the icon is decorative."
+msgstr ""
+
+#: includes/Widgets/Basic/Icon.php:38 includes/Widgets/Basic/SocialIcons.php:51 assets/editor.js
+msgid "Size"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:24 includes/Widgets/News/NewsWidget.php:78
+msgid "List"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:43
+msgid "List item"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:48
+msgid "First item"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:49
+msgid "Second item"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:50
+msgid "Third item"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:53 includes/Widgets/News/NewsWidget.php:81 assets/editor.js
+msgid "Numbered list"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:54 includes/Widgets/Basic/SocialIcons.php:52
+msgid "Icon color"
+msgstr ""
+
+#: includes/Widgets/Basic/IconList.php:55
+msgid "Space between"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:38 includes/Widgets/Theme/FeaturedImage.php:33
+msgid "Full"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:41
+msgid "Lazy load"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:41
+msgid "Disable for the first image visible on screen (improves LCP)."
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:43
+msgid "Image width"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:44 assets/editor.js
+msgid "Max width"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:46
+msgid "Object fit"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:47
+msgid "Focal point"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:49
+msgid "CSS filter"
+msgstr ""
+
+#: includes/Widgets/Basic/Image.php:60 assets/editor.js
+msgid "Choose an image"
+msgstr ""
+
+#: includes/Widgets/Basic/Progress.php:23
+msgid "Progress Bar"
+msgstr ""
+
+#: includes/Widgets/Basic/Progress.php:33
+msgid "Progress"
+msgstr ""
+
+#: includes/Widgets/Basic/Progress.php:34
+msgid "Percentage"
+msgstr ""
+
+#: includes/Widgets/Basic/Progress.php:35
+msgid "Show percentage"
+msgstr ""
+
+#: includes/Widgets/Basic/Progress.php:36
+msgid "Bar color"
+msgstr ""
+
+#: includes/Widgets/Basic/Progress.php:37
+msgid "Track color"
+msgstr ""
+
+#: includes/Widgets/Basic/Shortcode.php:23 includes/Widgets/Basic/Shortcode.php:33
+msgid "Shortcode"
+msgstr ""
+
+#: includes/Widgets/Basic/Shortcode.php:39
+msgid "Enter a shortcode"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:24
+msgid "Social Icons"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:38
+msgid "Profiles"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:41
+msgid "Network"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:42
+msgid "Profile URL"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:50
+msgid "Shape"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:50
+msgid "Circle"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:50
+msgid "Rounded"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:50
+msgid "Plain"
+msgstr ""
+
+#: includes/Widgets/Basic/SocialIcons.php:54 includes/Widgets/Theme/NavMenu.php:43 includes/Widgets/Theme/PostMeta.php:40 includes/Widgets/Widget.php:222 assets/editor.js
+msgid "Alignment"
+msgstr ""
+
+#: includes/Widgets/Basic/Spacer.php:24
+msgid "Spacer"
+msgstr ""
+
+#: includes/Widgets/Basic/Spacer.php:34
+msgid "Space"
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:23
+msgid "Testimonial"
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:33
+msgid "Quote"
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:33
+msgid "This product changed the way our newsroom works. Highly recommended."
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:34
+msgid "Jane Doe"
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:35
+msgid "Role"
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:35
+msgid "Editor in Chief"
+msgstr ""
+
+#: includes/Widgets/Basic/Testimonial.php:37
+msgid "Rating (0-5)"
+msgstr ""
+
+#. translators: %d: rating
+#: includes/Widgets/Basic/Testimonial.php:46
+#, php-format
+msgid "Rated %d out of 5"
+msgstr ""
+
+#: includes/Widgets/Basic/Text.php:37
+msgid "Write something meaningful. Double-click to edit this text directly on the canvas."
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:23 includes/Widgets/Basic/Video.php:38
+msgid "Video"
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:36
+msgid "Video URL"
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:37
+msgid "Poster image"
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:38
+msgid "Accessible title"
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:39
+msgid "Muted autoplay (self-hosted)"
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:40
+msgid "Loop"
+msgstr ""
+
+#: includes/Widgets/Basic/Video.php:62
+msgid "Paste a YouTube, Vimeo or MP4 URL"
+msgstr ""
+
+#. translators: %s: video title
+#: includes/Widgets/Basic/Video.php:82
+#, php-format
+msgid "Play video: %s"
+msgstr ""
+
+#: includes/Widgets/Library.php:90
+msgid "Breaking News Ticker"
+msgstr ""
+
+#: includes/Widgets/Library.php:90 includes/Widgets/News/NewsWidget.php:196
+msgid "Breaking"
+msgstr ""
+
+#: includes/Widgets/Library.php:91
+msgid "Latest News"
+msgstr ""
+
+#: includes/Widgets/Library.php:92
+msgid "Trending News"
+msgstr ""
+
+#: includes/Widgets/Library.php:92
+msgid "Trending"
+msgstr ""
+
+#: includes/Widgets/Library.php:93
+msgid "Featured News"
+msgstr ""
+
+#: includes/Widgets/Library.php:94
+msgid "News Grid"
+msgstr ""
+
+#: includes/Widgets/Library.php:95
+msgid "News List"
+msgstr ""
+
+#: includes/Widgets/Library.php:96
+msgid "Category Section"
+msgstr ""
+
+#: includes/Widgets/Library.php:96 includes/Widgets/News/NewsWidget.php:94
+msgid "Category"
+msgstr ""
+
+#: includes/Widgets/Library.php:97
+msgid "News Carousel"
+msgstr ""
+
+#: includes/Widgets/Library.php:98
+msgid "Video News"
+msgstr ""
+
+#: includes/Widgets/Library.php:98
+msgid "Videos"
+msgstr ""
+
+#: includes/Widgets/Library.php:99
+msgid "Photo Gallery News"
+msgstr ""
+
+#: includes/Widgets/Library.php:99
+msgid "In Pictures"
+msgstr ""
+
+#: includes/Widgets/Library.php:100
+msgid "Editor’s Picks"
+msgstr ""
+
+#: includes/Widgets/Library.php:101
+msgid "Most Read"
+msgstr ""
+
+#: includes/Widgets/Library.php:102
+msgid "Related Articles"
+msgstr ""
+
+#: includes/Widgets/Library.php:102
+msgid "Related Stories"
+msgstr ""
+
+#: includes/Widgets/Library.php:103
+msgid "Live Updates"
+msgstr ""
+
+#: includes/Widgets/Library.php:103
+msgid "Live"
+msgstr ""
+
+#: includes/Widgets/Library.php:104
+msgid "Special Reports"
+msgstr ""
+
+#: includes/Widgets/Library.php:105
+msgid "Archive Posts"
+msgstr ""
+
+#: includes/Widgets/Library.php:116
+msgid "Post Title"
+msgstr ""
+
+#: includes/Widgets/Library.php:117
+msgid "Post Excerpt"
+msgstr ""
+
+#: includes/Widgets/Library.php:118
+msgid "Archive Title"
+msgstr ""
+
+#: includes/Widgets/Library.php:119
+msgid "Archive Description"
+msgstr ""
+
+#: includes/Widgets/Library.php:120
+msgid "Site Title"
+msgstr ""
+
+#: includes/Widgets/Library.php:121
+msgid "Site Tagline"
+msgstr ""
+
+#: includes/Widgets/Library.php:122
+msgid "Search Query"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:23
+msgid "Ad Placement"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:36
+msgid "Ad type"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:36
+msgid "Image banner"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:36 includes/Widgets/News/AdSlot.php:39
+msgid "Ad code"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:37
+msgid "Banner image"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:38
+msgid "Banner link"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:39
+msgid "Script tags are only kept for users allowed to post unfiltered HTML."
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:40
+msgid "Advertisement"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:41
+msgid "Placement name"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:41
+msgid "Exposed as data-avb-slot for ad managers."
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:42
+msgid "Reserved height"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:52
+msgid "Ad code (rendered on the live site)"
+msgstr ""
+
+#: includes/Widgets/News/AdSlot.php:60
+msgid "Choose a banner image"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:23
+msgid "Author Profile"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:36 includes/Widgets/News/NewsWidget.php:97 includes/Widgets/Theme/PostMeta.php:33 assets/editor.js
+msgid "Author"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:36
+msgid "Current post author"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:36
+msgid "Specific user"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:37
+msgid "User ID"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:38
+msgid "Biography"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:39
+msgid "Link to all stories"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:40
+msgid "Written by"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:53
+msgid "Author profile (shows the post author on the live site)"
+msgstr ""
+
+#: includes/Widgets/News/AuthorProfile.php:59
+msgid "More stories"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:77
+msgid "Grid"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:79
+msgid "Featured + list"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:80
+msgid "Overlay cards"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:82
+msgid "Ticker"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:84
+msgid "Live timeline"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:89
+msgid "Section title"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:90
+msgid "Section link (\"View all\")"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:92 assets/editor.js
+msgid "Layout"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:95
+msgid "Excerpt"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:96
+msgid "Excerpt words"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:99
+msgid "Relative date (\"2 hours ago\")"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:101
+msgid "Title tag"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:102
+msgid "Badge label"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:102
+msgid "e.g. BREAKING, LIVE, EXCLUSIVE"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:103
+msgid "Text when no posts"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:103
+msgid "No stories found."
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:106
+msgid "Image ratio"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:107
+msgid "Title size"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:110
+msgid "Card background"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:111
+msgid "Card radius"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:112
+msgid "Card shadow"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:144
+msgid "Stories"
+msgstr ""
+
+#: includes/Widgets/News/NewsWidget.php:180
+msgid "View all"
+msgstr ""
+
+#. translators: %s: human time difference
+#: includes/Widgets/News/NewsWidget.php:231
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/Widgets/Theme/Breadcrumbs.php:24
+msgid "Breadcrumbs"
+msgstr ""
+
+#: includes/Widgets/Theme/Breadcrumbs.php:34
+msgid "Home label"
+msgstr ""
+
+#: includes/Widgets/Theme/Breadcrumbs.php:34 includes/Widgets/Theme/Breadcrumbs.php:79
+msgid "Home"
+msgstr ""
+
+#: includes/Widgets/Theme/Breadcrumbs.php:35
+msgid "Structured data"
+msgstr ""
+
+#. translators: %s: search query
+#: includes/Widgets/Theme/Breadcrumbs.php:72
+#, php-format
+msgid "Search: %s"
+msgstr ""
+
+#: includes/Widgets/Theme/Breadcrumbs.php:74
+msgid "Page not found"
+msgstr ""
+
+#: includes/Widgets/Theme/Breadcrumbs.php:87
+msgid "Breadcrumb"
+msgstr ""
+
+#: includes/Widgets/Theme/Comments.php:24 includes/Widgets/Theme/PostMeta.php:38 assets/editor.js
+msgid "Comments"
+msgstr ""
+
+#: includes/Widgets/Theme/Comments.php:34
+msgid "Comments appear here on the live site."
+msgstr ""
+
+#: includes/Widgets/Theme/FeaturedImage.php:23
+msgid "Featured Image"
+msgstr ""
+
+#: includes/Widgets/Theme/FeaturedImage.php:34
+msgid "Show caption"
+msgstr ""
+
+#: includes/Widgets/Theme/FeaturedImage.php:35
+msgid "Fallback image"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:23
+msgid "Navigation Menu"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:39 includes/Widgets/Theme/NavMenu.php:76
+msgid "Menu"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:40 assets/editor.js
+msgid "Accessible name"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:40
+msgid "Main menu"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:41
+msgid "Collapse on"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:41
+msgid "Tablet and mobile"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:41
+msgid "Mobile only"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:41
+msgid "Never"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:42
+msgid "Mobile menu"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:42
+msgid "Dropdown"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:42
+msgid "Side drawer"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:44
+msgid "Item spacing"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:45
+msgid "Link color"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:46
+msgid "Link hover color"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:47
+msgid "Dropdown background"
+msgstr ""
+
+#: includes/Widgets/Theme/NavMenu.php:71
+msgid "Create a menu in Appearance → Menus"
+msgstr ""
+
+#: includes/Widgets/Theme/Pagination.php:24 includes/Widgets/Theme/Pagination.php:37
+msgid "Pagination"
+msgstr ""
+
+#: includes/Widgets/Theme/Pagination.php:36 includes/Widgets/Theme/PostNavigation.php:50
+msgid "Previous"
+msgstr ""
+
+#: includes/Widgets/Theme/Pagination.php:36 includes/Widgets/Theme/PostNavigation.php:53
+msgid "Next"
+msgstr ""
+
+#: includes/Widgets/Theme/PostContent.php:23
+msgid "Post Content"
+msgstr ""
+
+#: includes/Widgets/Theme/PostContent.php:34
+msgid "The post content appears here."
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:23
+msgid "Post Meta"
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:34
+msgid "Published date"
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:35
+msgid "Updated date"
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:36 assets/editor.js
+msgid "Categories"
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:37 assets/editor.js
+msgid "Tags"
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:39
+msgid "Reading time"
+msgstr ""
+
+#: includes/Widgets/Theme/PostMeta.php:46
+msgid "Author · Date · Category"
+msgstr ""
+
+#. translators: %s: date
+#: includes/Widgets/Theme/PostMeta.php:61
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#. translators: %d: comments
+#: includes/Widgets/Theme/PostMeta.php:77
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: minutes
+#: includes/Widgets/Theme/PostMeta.php:82
+#, php-format
+msgid "%d min read"
+msgstr ""
+
+#: includes/Widgets/Theme/PostNavigation.php:24
+msgid "Post Navigation"
+msgstr ""
+
+#: includes/Widgets/Theme/PostNavigation.php:34
+msgid "Stay in the same category"
+msgstr ""
+
+#: includes/Widgets/Theme/PostNavigation.php:55
+msgid "Post navigation"
+msgstr ""
+
+#: includes/Widgets/Theme/SiteLogo.php:23
+msgid "Site Logo"
+msgstr ""
+
+#: includes/Widgets/Theme/SiteLogo.php:33
+msgid "Custom logo (optional)"
+msgstr ""
+
+#: includes/Widgets/Theme/SiteLogo.php:36
+msgid "Max height"
+msgstr ""
+
+#: includes/Widgets/Theme/ThemeText.php:49
+msgid "Text before"
+msgstr ""
+
+#: includes/Widgets/Theme/ThemeText.php:50
+msgid "Fallback text"
+msgstr ""
+
+#: templates/header.php:19
+msgid "Skip to content"
+msgstr ""
+
+#: assets/editor.js
+msgid "Skip to canvas"
+msgstr ""
+
+#: assets/editor.js
+msgid "Canvas"
+msgstr ""
+
+#: assets/editor.js
+msgid "Elements copied"
+msgstr ""
+
+#: assets/editor.js
+msgid "Element copied"
+msgstr ""
+
+#: assets/editor.js
+msgid "Nothing to paste. Copy an element first."
+msgstr ""
+
+#: assets/editor.js
+msgid "Paste"
+msgstr ""
+
+#: assets/editor.js
+msgid "Paste style"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Unknown element: %s"
+msgstr ""
+
+#: assets/editor.js
+msgid "Add element to this container"
+msgstr ""
+
+#: assets/editor.js
+msgid "Drop elements here"
+msgstr ""
+
+#: assets/editor.js
+msgid "Element actions"
+msgstr ""
+
+#: assets/editor.js
+msgid "Drag to move"
+msgstr ""
+
+#: assets/editor.js
+msgid "Select parent"
+msgstr ""
+
+#: assets/editor.js
+msgid "Duplicate (Ctrl+D)"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Duplicate"
+msgstr ""
+
+#: assets/editor.js
+msgid "Delete (Del)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Delete"
+msgstr ""
+
+#: assets/editor.js
+msgid "Text formatting"
+msgstr ""
+
+#: assets/editor.js
+msgid "Bold"
+msgstr ""
+
+#: assets/editor.js
+msgid "Italic"
+msgstr ""
+
+#: assets/editor.js
+msgid "Underline"
+msgstr ""
+
+#: assets/editor.js
+msgid "Bulleted list"
+msgstr ""
+
+#: assets/editor.js
+msgid "Link URL"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Insert template \"%s\""
+msgstr ""
+
+#: assets/editor.js
+msgid "Start designing"
+msgstr ""
+
+#: assets/editor.js
+msgid "Drag widgets from the left panel, or pick a layout to begin."
+msgstr ""
+
+#: assets/editor.js
+msgid "Add layout"
+msgstr ""
+
+#: assets/editor.js
+msgid "Typography"
+msgstr ""
+
+#: assets/editor.js
+msgid "Border"
+msgstr ""
+
+#: assets/editor.js
+msgid "Advanced"
+msgstr ""
+
+#: assets/editor.js
+msgid "Query"
+msgstr ""
+
+#: assets/editor.js
+msgid "Settings"
+msgstr ""
+
+#: assets/editor.js
+msgid "Meta"
+msgstr ""
+
+#: assets/editor.js
+msgid "Display"
+msgstr ""
+
+#: assets/editor.js
+msgid "Direction"
+msgstr ""
+
+#: assets/editor.js
+msgid "Justify content"
+msgstr ""
+
+#: assets/editor.js
+msgid "Align items"
+msgstr ""
+
+#: assets/editor.js
+msgid "Wrap"
+msgstr ""
+
+#: assets/editor.js
+msgid "Align content"
+msgstr ""
+
+#: assets/editor.js
+msgid "Grid columns"
+msgstr ""
+
+#: assets/editor.js
+msgid "Grid rows"
+msgstr ""
+
+#: assets/editor.js
+msgid "Auto flow"
+msgstr ""
+
+#: assets/editor.js
+msgid "Widget layout"
+msgstr ""
+
+#: assets/editor.js
+msgid "Min height"
+msgstr ""
+
+#: assets/editor.js
+msgid "Overflow"
+msgstr ""
+
+#: assets/editor.js
+msgid "Spacing"
+msgstr ""
+
+#: assets/editor.js
+msgid "Margin"
+msgstr ""
+
+#: assets/editor.js
+msgid "Grid item"
+msgstr ""
+
+#: assets/editor.js
+msgid "Flex item"
+msgstr ""
+
+#: assets/editor.js
+msgid "Align self"
+msgstr ""
+
+#: assets/editor.js
+msgid "Order"
+msgstr ""
+
+#: assets/editor.js
+msgid "Grid column"
+msgstr ""
+
+#: assets/editor.js
+msgid "Grid row"
+msgstr ""
+
+#: assets/editor.js
+msgid "Justify self"
+msgstr ""
+
+#: assets/editor.js
+msgid "Grow"
+msgstr ""
+
+#: assets/editor.js
+msgid "Shrink"
+msgstr ""
+
+#: assets/editor.js
+msgid "Basis"
+msgstr ""
+
+#: assets/editor.js
+msgid "Top"
+msgstr ""
+
+#: assets/editor.js
+msgid "Right"
+msgstr ""
+
+#: assets/editor.js
+msgid "Bottom"
+msgstr ""
+
+#: assets/editor.js
+msgid "Left"
+msgstr ""
+
+#: assets/editor.js
+msgid "Z-index"
+msgstr ""
+
+#: assets/editor.js
+msgid "Column presets"
+msgstr ""
+
+#: assets/editor.js
+msgid "Style state"
+msgstr ""
+
+#: assets/editor.js
+msgid "Normal"
+msgstr ""
+
+#: assets/editor.js
+msgid "Hover"
+msgstr ""
+
+#: assets/editor.js
+msgid "Font family"
+msgstr ""
+
+#: assets/editor.js
+msgid "Line height"
+msgstr ""
+
+#: assets/editor.js
+msgid "Letter spacing"
+msgstr ""
+
+#: assets/editor.js
+msgid "Transform"
+msgstr ""
+
+#: assets/editor.js
+msgid "Decoration"
+msgstr ""
+
+#: assets/editor.js
+msgid "Text colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "Background colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "Image or gradient"
+msgstr ""
+
+#: assets/editor.js
+msgid "Repeat"
+msgstr ""
+
+#: assets/editor.js
+msgid "Attachment"
+msgstr ""
+
+#: assets/editor.js
+msgid "Border style"
+msgstr ""
+
+#: assets/editor.js
+msgid "Border width"
+msgstr ""
+
+#: assets/editor.js
+msgid "Border colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "Box shadow"
+msgstr ""
+
+#: assets/editor.js
+msgid "Effects"
+msgstr ""
+
+#: assets/editor.js
+msgid "Opacity"
+msgstr ""
+
+#: assets/editor.js
+msgid "Transition"
+msgstr ""
+
+#: assets/editor.js
+msgid "Filter"
+msgstr ""
+
+#: assets/editor.js
+msgid "Backdrop filter"
+msgstr ""
+
+#: assets/editor.js
+msgid "Blend mode"
+msgstr ""
+
+#: assets/editor.js
+msgid "Cursor"
+msgstr ""
+
+#: assets/editor.js
+msgid "Global typography"
+msgstr ""
+
+#: assets/editor.js
+msgid "Apply preset…"
+msgstr ""
+
+#: assets/editor.js
+msgid "Advanced settings"
+msgstr ""
+
+#: assets/editor.js
+msgid "Identity"
+msgstr ""
+
+#: assets/editor.js
+msgid "Navigator name"
+msgstr ""
+
+#: assets/editor.js
+msgid "Rename"
+msgstr ""
+
+#: assets/editor.js
+msgid "CSS ID"
+msgstr ""
+
+#: assets/editor.js
+msgid "Letters, numbers, hyphens and underscores. Used for anchor links (#id)."
+msgstr ""
+
+#: assets/editor.js
+msgid "CSS classes"
+msgstr ""
+
+#: assets/editor.js
+msgid "Accessible label (aria-label)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Responsive"
+msgstr ""
+
+#: assets/editor.js
+msgid "Hide on"
+msgstr ""
+
+#: assets/editor.js
+msgid "Responsive visibility"
+msgstr ""
+
+#: assets/editor.js
+msgid "Breakpoints are configured in Global styles. Switch device in the toolbar to edit per-device values (fields show a device badge)."
+msgstr ""
+
+#: assets/editor.js
+msgid "Interactions"
+msgstr ""
+
+#: assets/editor.js
+msgid "Entrance animation"
+msgstr ""
+
+#: assets/editor.js
+msgid "Animation"
+msgstr ""
+
+#: assets/editor.js
+msgid "Delay (ms)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Animations are skipped for visitors who prefer reduced motion."
+msgstr ""
+
+#: assets/editor.js
+msgid "Hover effect"
+msgstr ""
+
+#: assets/editor.js
+msgid "On click"
+msgstr ""
+
+#: assets/editor.js
+msgid "Click action"
+msgstr ""
+
+#: assets/editor.js
+msgid "Nothing"
+msgstr ""
+
+#: assets/editor.js
+msgid "Open popup"
+msgstr ""
+
+#: assets/editor.js
+msgid "Scroll to element"
+msgstr ""
+
+#: assets/editor.js
+msgid "Toggle element visibility"
+msgstr ""
+
+#: assets/editor.js
+msgid "Popup template ID"
+msgstr ""
+
+#: assets/editor.js
+msgid "Target CSS ID"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Display conditions"
+msgstr ""
+
+#: assets/editor.js
+msgid "Visitors"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Conditions"
+msgstr ""
+
+#: assets/editor.js
+msgid "Everyone"
+msgstr ""
+
+#: assets/editor.js
+msgid "Logged-in users"
+msgstr ""
+
+#: assets/editor.js
+msgid "Logged-out visitors"
+msgstr ""
+
+#: assets/editor.js
+msgid "Only these roles"
+msgstr ""
+
+#: assets/editor.js
+msgid "Show from"
+msgstr ""
+
+#: assets/editor.js
+msgid "Show until"
+msgstr ""
+
+#: assets/editor.js
+msgid "Conditions apply on the live site; the editor always shows the element."
+msgstr ""
+
+#: assets/editor.js
+msgid "Editing"
+msgstr ""
+
+#: assets/editor.js
+msgid "Lock"
+msgstr ""
+
+#: assets/editor.js
+msgid "Unlock"
+msgstr ""
+
+#: assets/editor.js
+msgid "Lock (prevent moving and deleting)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Visibility"
+msgstr ""
+
+#: assets/editor.js
+msgid "Hide everywhere (draft element)"
+msgstr ""
+
+#: assets/editor.js
+msgid "This element has no content settings. Use the Layout and Style tabs."
+msgstr ""
+
+#: assets/editor.js
+msgid "Element settings"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "%d selected"
+msgstr ""
+
+#: assets/editor.js
+msgid "Settings tabs"
+msgstr ""
+
+#: assets/editor.js
+msgid "Basic"
+msgstr ""
+
+#: assets/editor.js
+msgid "Forms"
+msgstr ""
+
+#: assets/editor.js
+msgid "News"
+msgstr ""
+
+#: assets/editor.js
+msgid "Site & theme"
+msgstr ""
+
+#: assets/editor.js
+msgid "Elements"
+msgstr ""
+
+#: assets/editor.js
+msgid "Navigator"
+msgstr ""
+
+#: assets/editor.js
+msgid "Global styles"
+msgstr ""
+
+#: assets/editor.js
+msgid "Media"
+msgstr ""
+
+#: assets/editor.js
+msgid "History"
+msgstr ""
+
+#: assets/editor.js
+msgid "Page settings"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Add %s (click) or drag onto the canvas"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Remove %s from favourites"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Add %s to favourites"
+msgstr ""
+
+#: assets/editor.js
+msgid "Search widgets"
+msgstr ""
+
+#: assets/editor.js
+msgid "No widgets match your search."
+msgstr ""
+
+#: assets/editor.js
+msgid "Favourites"
+msgstr ""
+
+#: assets/editor.js
+msgid "Recently used"
+msgstr ""
+
+#: assets/editor.js
+msgid "Click to insert after the selection, or drag onto the canvas. Columns stack on mobile."
+msgstr ""
+
+#: assets/editor.js
+msgid "Building blocks"
+msgstr ""
+
+#: assets/editor.js
+msgid "Collapse"
+msgstr ""
+
+#: assets/editor.js
+msgid "Expand"
+msgstr ""
+
+#: assets/editor.js
+msgid "Element name"
+msgstr ""
+
+#: assets/editor.js
+msgid "Show"
+msgstr ""
+
+#: assets/editor.js
+msgid "Hide"
+msgstr ""
+
+#: assets/editor.js
+msgid "The page is empty. Add elements to see them here."
+msgstr ""
+
+#: assets/editor.js
+msgid "Expand all"
+msgstr ""
+
+#: assets/editor.js
+msgid "Collapse all"
+msgstr ""
+
+#: assets/editor.js
+msgid "Page structure"
+msgstr ""
+
+#: assets/editor.js
+msgid "Drag to reorder. Double-click or F2 to rename. Arrow keys move through the tree."
+msgstr ""
+
+#: assets/editor.js
+msgid "Filter templates"
+msgstr ""
+
+#: assets/editor.js
+msgid "Sections, components and pages"
+msgstr ""
+
+#: assets/editor.js
+msgid "Saved sections"
+msgstr ""
+
+#: assets/editor.js
+msgid "Reusable components"
+msgstr ""
+
+#: assets/editor.js
+msgid "Page templates"
+msgstr ""
+
+#: assets/editor.js
+msgid "Refresh"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save selection or page as template"
+msgstr ""
+
+#: assets/editor.js
+msgid "No templates yet. Select a section and save it to reuse it on other pages."
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "(no title)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Inserts a linked copy: editing the component updates every page using it."
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert component"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert linked"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert copy"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert"
+msgstr ""
+
+#: assets/editor.js
+msgid "Edit"
+msgstr ""
+
+#: assets/editor.js
+msgid "Global styles saved. They apply to every page built with Advercio."
+msgstr ""
+
+#: assets/editor.js
+msgid "You do not have permission to change global styles."
+msgstr ""
+
+#: assets/editor.js
+msgid "Colours"
+msgstr ""
+
+#: assets/editor.js
+msgid "Colour name"
+msgstr ""
+
+#: assets/editor.js
+msgid "Remove colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "New colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "Add colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "Typography presets"
+msgstr ""
+
+#: assets/editor.js
+msgid "Buttons"
+msgstr ""
+
+#: assets/editor.js
+msgid "Layout & breakpoints"
+msgstr ""
+
+#: assets/editor.js
+msgid "Boxed content width"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "%s breakpoint (max width, px)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Breakpoints must decrease from laptop to mobile; invalid values are reset to defaults on save."
+msgstr ""
+
+#: assets/editor.js
+msgid "Load builder CSS on every page"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Saving…"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save global styles"
+msgstr ""
+
+#: assets/editor.js
+msgid "Discard"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert media from the WordPress Media Library. Uploads respect your site’s file type and size limits."
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert image"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert gallery"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert video file"
+msgstr ""
+
+#: assets/editor.js
+msgid "Insert audio file"
+msgstr ""
+
+#: assets/editor.js
+msgid "Load this revision into the editor? Your current version stays in the undo history and nothing is saved until you click Save."
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Restore revision from %s"
+msgstr ""
+
+#: assets/editor.js
+msgid "Revision loaded. Review it and click Save to keep it, or Undo to go back."
+msgstr ""
+
+#: assets/editor.js
+msgid "Undo"
+msgstr ""
+
+#: assets/editor.js
+msgid "Actions (this session)"
+msgstr ""
+
+#: assets/editor.js
+msgid "No changes yet."
+msgstr ""
+
+#: assets/editor.js
+msgid "Current state"
+msgstr ""
+
+#: assets/editor.js
+msgid "Go back to before this action"
+msgstr ""
+
+#: assets/editor.js
+msgid "Saved revisions"
+msgstr ""
+
+#: assets/editor.js
+msgid "No revisions yet. A revision is created every time you save."
+msgstr ""
+
+#: assets/editor.js
+msgid "autosave"
+msgstr ""
+
+#: assets/editor.js
+msgid "Editor panels"
+msgstr ""
+
+#: assets/editor.js
+msgid "Close panel"
+msgstr ""
+
+#: assets/editor.js
+msgid "Copy"
+msgstr ""
+
+#: assets/editor.js
+msgid "Cut"
+msgstr ""
+
+#: assets/editor.js
+msgid "Group selection into container"
+msgstr ""
+
+#: assets/editor.js
+msgid "Wrap in container"
+msgstr ""
+
+#: assets/editor.js
+msgid "Move up"
+msgstr ""
+
+#: assets/editor.js
+msgid "Move down"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save as template"
+msgstr ""
+
+#: assets/editor.js
+msgid "Reset style"
+msgstr ""
+
+#: assets/editor.js
+msgid "Recover unsaved changes?"
+msgstr ""
+
+#: assets/editor.js
+msgid "Recovered changes discarded. The saved version is open."
+msgstr ""
+
+#: assets/editor.js
+msgid "Discard recovered changes"
+msgstr ""
+
+#: assets/editor.js
+msgid "Restore unsaved changes"
+msgstr ""
+
+#: assets/editor.js
+msgid "Unsaved changes restored. Click Save to keep them."
+msgstr ""
+
+#: assets/editor.js
+msgid "Restore changes"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "This browser kept a copy of changes made on %s that were never saved (for example after a crash or lost connection)."
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "An autosave from %s is newer than the saved version."
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Recovered copy: %d elements. Saved version: %d elements."
+msgstr ""
+
+#: assets/editor.js
+msgid "Restoring is undoable. Nothing is saved until you click Save or Publish."
+msgstr ""
+
+#: assets/editor.js
+msgid "This page was changed elsewhere"
+msgstr ""
+
+#: assets/editor.js
+msgid "Load latest version"
+msgstr ""
+
+#: assets/editor.js
+msgid "Latest version loaded. Your version is still in Undo history."
+msgstr ""
+
+#: assets/editor.js
+msgid "Load their version"
+msgstr ""
+
+#: assets/editor.js
+msgid "Overwrite with my version"
+msgstr ""
+
+#: assets/editor.js
+msgid "Someone (or another tab) saved a newer version of this document after you opened it. Saving now would overwrite their changes."
+msgstr ""
+
+#: assets/editor.js
+msgid "Choose which version to keep. A revision of the overwritten version remains available in History → Saved revisions."
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Server version: %d. Your base version: %d."
+msgstr ""
+
+#: assets/editor.js
+msgid "Untitled template"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Template \"%s\" saved."
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Cancel"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save template"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Selected elements (%d)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Whole page"
+msgstr ""
+
+#: assets/editor.js
+msgid "Sections are inserted as independent copies. Components can be inserted linked, so editing the component updates every page that uses it."
+msgstr ""
+
+#: assets/editor.js
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: assets/editor.js
+msgid "Page style"
+msgstr ""
+
+#: assets/editor.js
+msgid "Popup settings"
+msgstr ""
+
+#: assets/editor.js
+msgid "Template settings"
+msgstr ""
+
+#: assets/editor.js
+msgid "General"
+msgstr ""
+
+#: assets/editor.js
+msgid "Page layout"
+msgstr ""
+
+#: assets/editor.js
+msgid "Canvas removes the theme header and footer; full width keeps them but removes the content container."
+msgstr ""
+
+#: assets/editor.js
+msgid "Theme default"
+msgstr ""
+
+#: assets/editor.js
+msgid "Full width (with header and footer)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Canvas (blank)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Hide page title"
+msgstr ""
+
+#: assets/editor.js
+msgid "Body CSS classes"
+msgstr ""
+
+#: assets/editor.js
+msgid "Preview with post ID"
+msgstr ""
+
+#: assets/editor.js
+msgid "Dynamic content in the editor is resolved against this post."
+msgstr ""
+
+#: assets/editor.js
+msgid "Behaviour"
+msgstr ""
+
+#: assets/editor.js
+msgid "Sticky header"
+msgstr ""
+
+#: assets/editor.js
+msgid "Visitors can dismiss"
+msgstr ""
+
+#: assets/editor.js
+msgid "Announced by screen readers when the popup opens."
+msgstr ""
+
+#: assets/editor.js
+msgid "Trigger"
+msgstr ""
+
+#: assets/editor.js
+msgid "On page load"
+msgstr ""
+
+#: assets/editor.js
+msgid "After a delay"
+msgstr ""
+
+#: assets/editor.js
+msgid "After scrolling"
+msgstr ""
+
+#: assets/editor.js
+msgid "Exit intent"
+msgstr ""
+
+#: assets/editor.js
+msgid "Only on click (element interaction)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Delay (seconds)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Scroll depth (%)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Frequency"
+msgstr ""
+
+#: assets/editor.js
+msgid "Every page view"
+msgstr ""
+
+#: assets/editor.js
+msgid "Once per session"
+msgstr ""
+
+#: assets/editor.js
+msgid "Only once"
+msgstr ""
+
+#: assets/editor.js
+msgid "Once every N days"
+msgstr ""
+
+#: assets/editor.js
+msgid "Dim the page behind"
+msgstr ""
+
+#: assets/editor.js
+msgid "Close when clicking outside"
+msgstr ""
+
+#: assets/editor.js
+msgid "Show close button"
+msgstr ""
+
+#: assets/editor.js
+msgid "Applies to the whole document wrapper for the current device."
+msgstr ""
+
+#: assets/editor.js
+msgid "Background image or gradient"
+msgstr ""
+
+#: assets/editor.js
+msgid "Desktop"
+msgstr ""
+
+#: assets/editor.js
+msgid "Laptop"
+msgstr ""
+
+#: assets/editor.js
+msgid "Tablet"
+msgstr ""
+
+#: assets/editor.js
+msgid "Mobile"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Saved %s"
+msgstr ""
+
+#: assets/editor.js
+msgid "All changes saved"
+msgstr ""
+
+#: assets/editor.js
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/editor.js
+msgid "Offline — kept on this device"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save failed"
+msgstr ""
+
+#: assets/editor.js
+msgid "Conflict — newer version on server"
+msgstr ""
+
+#: assets/editor.js
+msgid "Exit editor"
+msgstr ""
+
+#: assets/editor.js
+msgid "Preview device"
+msgstr ""
+
+#: assets/editor.js
+msgid "Zoom out"
+msgstr ""
+
+#: assets/editor.js
+msgid "Reset zoom"
+msgstr ""
+
+#: assets/editor.js
+msgid "Zoom in"
+msgstr ""
+
+#: assets/editor.js
+msgid "Redo"
+msgstr ""
+
+#: assets/editor.js
+msgid "Exit preview mode"
+msgstr ""
+
+#: assets/editor.js
+msgid "Preview mode (hide editor chrome)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Preview"
+msgstr ""
+
+#: assets/editor.js
+msgid "Update"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Publish"
+msgstr ""
+
+#: assets/editor.js
+msgid "Submit for review"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save draft"
+msgstr ""
+
+#: assets/editor.js
+msgid "More save options"
+msgstr ""
+
+#: assets/editor.js
+msgid "Switch to draft"
+msgstr ""
+
+#: assets/editor.js
+msgid "View live page"
+msgstr ""
+
+#: assets/editor.js
+msgid "Open in WordPress editor"
+msgstr ""
+
+#: assets/editor.js
+msgid "Unit"
+msgstr ""
+
+#: assets/editor.js
+msgid "Edit sides separately"
+msgstr ""
+
+#: assets/editor.js
+msgid "Link sides"
+msgstr ""
+
+#: assets/editor.js
+msgid "Pick colour"
+msgstr ""
+
+#: assets/editor.js
+msgid "e.g. #1e293b"
+msgstr ""
+
+#: assets/editor.js
+msgid "Global colours"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Global colour: %s"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Default (%s)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Default"
+msgstr ""
+
+#: assets/editor.js
+msgid "This value is not valid for this property."
+msgstr ""
+
+#: assets/editor.js
+msgid "Replace image"
+msgstr ""
+
+#: assets/editor.js
+msgid "Choose image"
+msgstr ""
+
+#: assets/editor.js
+msgid "or gradient: linear-gradient(...)"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+msgid "Remove"
+msgstr ""
+
+#: assets/editor.js
+msgid "Editing values for this device. Click to switch device."
+msgstr ""
+
+#: assets/editor.js
+msgid "Reset"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Reset %s"
+msgstr ""
+
+#: assets/editor.js
+msgid "Media library unavailable. Enter an image URL:"
+msgstr ""
+
+#: assets/editor.js
+msgid "Select media"
+msgstr ""
+
+#: assets/editor.js
+msgid "Open in new tab"
+msgstr ""
+
+#: assets/editor.js
+msgid "Add nofollow"
+msgstr ""
+
+#: assets/editor.js
+msgid "Remove image"
+msgstr ""
+
+#: assets/editor.js
+msgid "Add images"
+msgstr ""
+
+#: assets/editor.js
+msgid "Replace"
+msgstr ""
+
+#: assets/editor.js
+msgid "Choose"
+msgstr ""
+
+#: assets/editor.js
+msgid "Alternative text"
+msgstr ""
+
+#: assets/editor.js
+msgid "Describe the image (leave empty if decorative)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Search icons"
+msgstr ""
+
+#: assets/editor.js
+msgid "Icons"
+msgstr ""
+
+#: assets/editor.js
+msgid "None"
+msgstr ""
+
+#: assets/editor.js assets/admin.js
+#, javascript-format
+msgid "Remove %s"
+msgstr ""
+
+#: assets/editor.js
+msgid "Source"
+msgstr ""
+
+#: assets/editor.js
+msgid "Latest posts"
+msgstr ""
+
+#: assets/editor.js
+msgid "By category"
+msgstr ""
+
+#: assets/editor.js
+msgid "By tag"
+msgstr ""
+
+#: assets/editor.js
+msgid "By author"
+msgstr ""
+
+#: assets/editor.js
+msgid "Manual selection"
+msgstr ""
+
+#: assets/editor.js
+msgid "Most commented"
+msgstr ""
+
+#: assets/editor.js
+msgid "Trending (views meta)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Related to current post"
+msgstr ""
+
+#: assets/editor.js
+msgid "Current query (archives)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Number of posts"
+msgstr ""
+
+#: assets/editor.js
+msgid "Offset"
+msgstr ""
+
+#: assets/editor.js
+msgid "Order by"
+msgstr ""
+
+#: assets/editor.js
+msgid "Last modified"
+msgstr ""
+
+#: assets/editor.js
+msgid "Random"
+msgstr ""
+
+#: assets/editor.js
+msgid "Menu order"
+msgstr ""
+
+#: assets/editor.js
+msgid "Descending"
+msgstr ""
+
+#: assets/editor.js
+msgid "Ascending"
+msgstr ""
+
+#: assets/editor.js
+msgid "Within the last N days (0 = all time)"
+msgstr ""
+
+#: assets/editor.js
+msgid "Exclude current post"
+msgstr ""
+
+#: assets/editor.js
+msgid "Avoid duplicates on page"
+msgstr ""
+
+#: assets/editor.js
+msgid "Skip posts already shown by earlier news widgets on the same page."
+msgstr ""
+
+#: assets/editor.js
+msgid "— Select template —"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "Item %d"
+msgstr ""
+
+#: assets/editor.js
+msgid "Duplicate item"
+msgstr ""
+
+#: assets/editor.js
+msgid "Remove item"
+msgstr ""
+
+#: assets/editor.js
+msgid "Add item"
+msgstr ""
+
+#: assets/editor.js
+msgid "— Select menu —"
+msgstr ""
+
+#: assets/editor.js
+msgid "Dynamic content"
+msgstr ""
+
+#: assets/editor.js
+msgid "Remove dynamic binding"
+msgstr ""
+
+#: assets/editor.js
+msgid "Custom field key"
+msgstr ""
+
+#: assets/editor.js
+msgid "Fallback"
+msgstr ""
+
+#: assets/editor.js
+msgid "The editor could not be loaded"
+msgstr ""
+
+#: assets/editor.js
+msgid "Go back"
+msgstr ""
+
+#: assets/editor.js
+#, javascript-format
+msgid "%s is currently editing this page. Saving may overwrite their work; you will be warned before any conflict."
+msgstr ""
+
+#: assets/editor.js
+msgid "Unknown error."
+msgstr ""
+
+#: assets/editor.js
+msgid "Published"
+msgstr ""
+
+#: assets/editor.js
+msgid "Saved"
+msgstr ""
+
+#: assets/editor.js
+msgid "You appear to be offline. Your changes are kept on this device and will be saved automatically."
+msgstr ""
+
+#: assets/editor.js
+msgid "Saving failed."
+msgstr ""
+
+#: assets/editor.js
+msgid "Retry"
+msgstr ""
+
+#: assets/editor.js
+msgid "Save"
+msgstr ""
+
+#: assets/editor.js
+msgid "Group into container"
+msgstr ""
+
+#: assets/editor.js
+msgid "Delete selection"
+msgstr ""
+
+#: assets/editor.js
+msgid "Select parent / clear selection"
+msgstr ""
+
+#: assets/editor.js
+msgid "Move element up / down"
+msgstr ""
+
+#: assets/editor.js
+msgid "Select all siblings"
+msgstr ""
+
+#: assets/editor.js
+msgid "Open navigator"
+msgstr ""
+
+#: assets/editor.js
+msgid "Open elements panel"
+msgstr ""
+
+#: assets/editor.js
+msgid "Toggle preview mode"
+msgstr ""
+
+#: assets/editor.js
+msgid "Cycle device"
+msgstr ""
+
+#: assets/editor.js
+msgid "Zoom in / out"
+msgstr ""
+
+#: assets/editor.js
+msgid "Edit text of selected element"
+msgstr ""
+
+#: assets/editor.js
+msgid "Show this list"
+msgstr ""
+
+#: assets/editor.js
+msgid "Edit content"
+msgstr ""
+
+#: assets/editor.js
+msgid "Edit style"
+msgstr ""
+
+#: assets/editor.js
+msgid "Add element"
+msgstr ""
+
+#: assets/editor.js
+msgid "Locked elements cannot be deleted."
+msgstr ""
+
+#: assets/editor.js
+msgid "Delete elements"
+msgstr ""
+
+#: assets/editor.js
+msgid "Delete element"
+msgstr ""
+
+#: assets/editor.js
+msgid "Locked elements cannot be moved."
+msgstr ""
+
+#: assets/editor.js
+msgid "Move element"
+msgstr ""
+
+#: assets/editor.js
+msgid "Only elements with the same parent can be grouped."
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "Add %s… (all if empty)"
+msgstr ""
+
+#: assets/admin.js
+msgid "Filter…"
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "Search %s"
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "Display conditions: %s"
+msgstr ""
+
+#: assets/admin.js
+msgid "Choose where this template is used. Exclusions always win. When several templates match, the most specific condition wins, then the higher priority, then the most recently modified."
+msgstr ""
+
+#: assets/admin.js
+msgid "No conditions: this template is not displayed anywhere yet."
+msgstr ""
+
+#: assets/admin.js
+msgid "Include or exclude"
+msgstr ""
+
+#: assets/admin.js
+msgid "Include"
+msgstr ""
+
+#: assets/admin.js
+msgid "Exclude"
+msgstr ""
+
+#: assets/admin.js
+msgid "Rule"
+msgstr ""
+
+#: assets/admin.js
+msgid "Add condition"
+msgstr ""
+
+#: assets/admin.js
+msgid "Priority"
+msgstr ""
+
+#: assets/admin.js
+msgid "Higher wins when two templates are equally specific."
+msgstr ""
+
+#: assets/admin.js
+msgid "Save conditions"
+msgstr ""
+
+#: assets/admin.js
+msgid "Post type"
+msgstr ""
+
+#: assets/admin.js
+msgid "— Post type —"
+msgstr ""
+
+#: assets/admin.js
+msgid "Not assigned"
+msgstr ""
+
+#: assets/admin.js
+msgid "Please choose a .json template package (max 8 MB)."
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "%d templates imported as drafts. Review them and their conditions before publishing."
+msgstr ""
+
+#: assets/admin.js
+msgid "Advercio Theme Builder & Templates"
+msgstr ""
+
+#: assets/admin.js
+msgid "New page with Advercio"
+msgstr ""
+
+#: assets/admin.js
+msgid "Condition overlaps detected."
+msgstr ""
+
+#: assets/admin.js
+msgid "These templates share an identical condition. Only one is shown — the higher priority, then the most recently modified:"
+msgstr ""
+
+#: assets/admin.js
+msgid "Template type"
+msgstr ""
+
+#: assets/admin.js
+msgid "Template name"
+msgstr ""
+
+#: assets/admin.js
+msgid "Create template"
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "Export %d selected"
+msgstr ""
+
+#: assets/admin.js
+msgid "Export shown"
+msgstr ""
+
+#: assets/admin.js
+msgid "Import…"
+msgstr ""
+
+#: assets/admin.js
+msgid "All"
+msgstr ""
+
+#: assets/admin.js
+msgid "Search templates"
+msgstr ""
+
+#: assets/admin.js
+msgid "Select all"
+msgstr ""
+
+#: assets/admin.js
+msgid "Status"
+msgstr ""
+
+#: assets/admin.js
+msgid "Modified"
+msgstr ""
+
+#: assets/admin.js
+msgid "No templates found. Create a header, footer or single post template to replace parts of your theme."
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "Select %s"
+msgstr ""
+
+#: assets/admin.js
+msgid "Overlap"
+msgstr ""
+
+#: assets/admin.js
+msgid "Template unpublished."
+msgstr ""
+
+#: assets/admin.js
+msgid "Template published."
+msgstr ""
+
+#: assets/admin.js
+msgid "Unpublish"
+msgstr ""
+
+#: assets/admin.js
+msgid "Template duplicated as draft."
+msgstr ""
+
+#: assets/admin.js
+#, javascript-format
+msgid "Move \"%s\" to the trash? It can be restored from the WordPress trash."
+msgstr ""
+
+#: assets/admin.js
+msgid "Template moved to trash."
+msgstr ""
+
+#: assets/admin.js
+msgid "Trash"
+msgstr ""
+
+#: assets/admin.js
+msgid "Used via component widget or shortcode"
+msgstr ""
+
+#: assets/admin.js
+msgid "Shortcode for any template:"
+msgstr ""

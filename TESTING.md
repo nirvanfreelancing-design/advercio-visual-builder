@@ -27,7 +27,7 @@ npx playwright test --trace off                      # AVB_E2E_BASE_URL, AVB_E2E
 
 On machines that cannot reach wordpress.org, pass local copies: `WP_SOURCE_DIR=<extracted wordpress> SQLITE_SOURCE_DIR=<sqlite-database-integration plugin>`.
 
-The e2e tests create pages, and the theme-builder test creates a header template that it deletes again. Use a throwaway site.
+The e2e tests create pages and record their IDs. A teardown project (`tests/e2e/cleanup.teardown.ts`) deletes them permanently after the run; set `AVB_E2E_KEEP=1` to keep them. The theme-builder test deletes its own header template. The breakpoint test changes the site's breakpoint setting and puts the defaults back afterwards. A run that is killed part-way can still leave content or changed settings behind, so use a throwaway site.
 
 ## PHP ↔ TS style parity
 
@@ -44,12 +44,9 @@ AVB_WP_LOAD=/tmp/avb-wp/wp-load.php php scripts/generate-style-parity.php
 `tests/e2e/visual.spec.ts` renders one fixture document (`tests/e2e/fixtures/visual-document.json`) with long Hindi and English text, nested flex and grid containers, hover styles and `hideOn`. It renders it on the **frontend** at 1440, 820 and 390 px, and in the **editor canvas** in Desktop, Tablet and Mobile modes. It compares against `tests/e2e/__screenshots__/` with `maxDiffPixelRatio: 0.01`. It also asserts that there is no horizontal overflow and that the mobile-hidden card is hidden.
 
 - The frontend shots hide site chrome (theme or builder header and footer), so the baseline does not depend on the site's header.
-- **Baselines are environment-specific.** Fonts, anti-aliasing, the theme and the Chromium version all change pixels. They were generated in the environment below and must be regenerated (`npm run e2e:update`) for a different one.
-- **CI status:** the committed baselines were generated on the development machine (system font Inter, Devanagari fallback FreeSans). The GitHub runner has different fonts, and its first run differed by 2–3% of pixels on the frontend shots and 7–9% on the editor shots, with identical image sizes. Until baselines generated *in CI* are reviewed and committed, the visual step in CI is **non-blocking**: it still runs and reports, and its diffs are uploaded in the `playwright-report` artifact. Functional e2e and accessibility tests remain blocking.
-- **Making CI baselines:**
-  1. Run the CI workflow manually (*Actions → CI → Run workflow*) with *generate_visual_baselines* checked. It uploads the `candidate-visual-baselines` artifact and commits nothing.
-  2. A person opens each image and checks it against the fixture (layout, wrapping, the hidden mobile card, Devanagari shaping).
-  3. Commit the images, then remove `continue-on-error` from the visual step.
+- **Fonts are served by the test.** Before each screenshot the spec injects `@font-face` rules for Inter and Noto Sans Devanagari subsets (`tests/e2e/fixtures/fonts/`, SIL OFL; see the README there) and applies them to every element. The baselines therefore do not depend on the fonts a machine has installed. The first CI runs failed by 2–3% / 7–9% of pixels for exactly that reason. I checked locally that the pinning works: with Inter, FreeSans and Unifont hidden from fontconfig, so `sans-serif` falls back to DejaVu Sans and there is no system Devanagari font at all, all six comparisons still pass. With pinning switched off, the same conditions fail by about 3%. The other inputs that change pixels (Chromium version from the locked Playwright, the theme, the WordPress version) are the same in CI and locally.
+- Editor shots use a 1600 × 2200 window, so the 768 px tablet canvas fits beside both panels. The spec asserts that the whole document is visible inside the canvas scroller, because an element screenshot of a clipped canvas would capture whatever covers it.
+- The visual step in CI is **blocking**. To inspect what a CI runner renders, run the CI workflow manually with *generate_visual_baselines*: it uploads all six images as the `candidate-visual-baselines` artifact and commits nothing.
 - **Never update a baseline to make a failing run pass.** Open the `*-diff.png` in `test-results/` first. Update only after confirming that the new rendering is correct, and say why in the commit message.
 
 ## Environment matrix
@@ -57,7 +54,7 @@ AVB_WP_LOAD=/tmp/avb-wp/wp-load.php php scripts/generate-style-parity.php
 | Component | Version used for the recorded results | Notes |
 | --- | --- | --- |
 | WordPress | 6.8.2 | SQLite via the `sqlite-database-integration` plugin (not MySQL) |
-| Theme | Twenty Twenty-Five | Visual baselines depend on it |
+| Theme | Twenty Twenty-Five | Visual baselines depend on its layout, not its fonts |
 | PHP | 8.3.6 (CLI, built-in server) | CI also lints with 7.4 and 8.1. **PHP 7.4 has not been run against the test suites.** |
 | Node | 22 | |
 | Browser | Chromium 158 (Playwright 1.63, headless, Linux) | **Firefox and WebKit are not tested.** |

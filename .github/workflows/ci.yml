@@ -54,6 +54,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: Translation template is up to date
+        run: node scripts/make-pot.mjs --check
       - run: npm run build
 
   wordpress:
@@ -89,16 +91,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Playwright e2e + accessibility (blocking)
         run: npx playwright test --trace off --project=setup --project=chromium
-      # Visual baselines in the repo were generated outside CI (different system fonts),
-      # so CI diffs are expected until CI-generated baselines are reviewed and committed.
-      # This step reports but does not block. See TESTING.md.
-      - name: Playwright visual regression (NON-BLOCKING until CI baselines exist)
+      # The visual spec serves its own fonts (tests/e2e/fixtures/fonts), so the
+      # committed baselines do not depend on the runner's installed fonts. See TESTING.md.
+      - name: Playwright visual regression (blocking)
         if: ${{ !inputs.generate_visual_baselines }}
-        continue-on-error: true
         run: npx playwright test --trace off --project=setup --project=visual
       - name: Generate candidate visual baselines (manual run only)
         if: ${{ inputs.generate_visual_baselines }}
-        run: npx playwright test --trace off --project=setup --project=visual --update-snapshots
+        run: npx playwright test --trace off --project=setup --project=visual --update-snapshots=all
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.generate_visual_baselines }}
         with:

@@ -1,4 +1,13 @@
 import { expect, type Page } from '@playwright/test';
+import { appendFileSync, mkdirSync } from 'node:fs';
+
+/** Pages created by the tests, deleted by cleanup.teardown.ts after the run. */
+export const CREATED_FILE = 'test-results/.created-pages';
+
+export function trackCreated(id: number): void {
+  mkdirSync('test-results', { recursive: true });
+  appendFileSync(CREATED_FILE, `${id}\n`);
+}
 
 export const COLUMN = '.avb-root > [data-avb-type="container"] .avb-container-inner > [data-avb-type="container"]';
 
@@ -19,14 +28,16 @@ export async function newBuilderPage(page: Page): Promise<number> {
   await page.goto('/wp-admin/admin.php?page=avb');
   await page.click('text=New page with Advercio');
   await page.waitForSelector('.avb-editor');
-  return page.evaluate(() => window.avbEditorConfig!.postId);
+  const id = await page.evaluate(() => window.avbEditorConfig!.postId);
+  trackCreated(id);
+  return id;
 }
 
 /** Creates and publishes a builder page from a document through the REST API. */
 export async function createPageWithDocument(page: Page, title: string, document: unknown): Promise<number> {
   await page.goto('/wp-admin/admin.php?page=avb');
   await page.waitForFunction(() => !!window.avbAdminConfig);
-  return page.evaluate(
+  const id = await page.evaluate(
     async ({ title, document }) => {
       const cfg = window.avbAdminConfig!;
       const headers = { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce };
@@ -37,6 +48,8 @@ export async function createPageWithDocument(page: Page, title: string, document
     },
     { title, document },
   );
+  trackCreated(id);
+  return id;
 }
 
 export async function publish(page: Page): Promise<void> {

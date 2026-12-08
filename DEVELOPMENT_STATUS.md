@@ -1,6 +1,6 @@
 # Development status
 
-**Version:** 0.1.0 (pre-release, tagged `v0.1.0`) · **Branch:** `claude/happy-mayer-a3lomq` · **Last updated:** 2026-12-08
+**Version:** 0.1.0 (pre-release; the `v0.1.0` tag is not on GitHub yet) · **Branch:** `claude/happy-mayer-a3lomq` · **Last updated:** 2026-12-08
 
 Every result below was produced by actually running the suite. Anything not run is labelled **not run**.
 
@@ -18,14 +18,15 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
 | Suite | Real or mocked | Result |
 | --- | --- | --- |
 | `php -l` on all plugin PHP (8.3) | — | No errors |
-| PHPUnit unit | Stubbed WP functions | **43 tests, 149 assertions: pass** |
-| PHPUnit integration | **Real WordPress** | **39 tests, 117 assertions: pass** on the fresh site and on the dev site |
+| PHPUnit unit | Stubbed WP functions | **46 tests, 158 assertions: pass** |
+| PHPUnit integration | **Real WordPress** | **43 tests, 133 assertions: pass** on the fresh site and on the dev site |
 | TypeScript `tsc --noEmit` (strict) | — | 0 errors |
 | ESLint (src, tests, scripts) | — | 0 problems |
-| Vitest | jsdom, no WordPress | **45 tests in 9 files: pass** |
-| Playwright e2e (10 tests) | **Real WordPress, real browser** | **Pass** on both sites |
-| Playwright visual (6 screenshots) | Real | **Pass** on both sites. The baselines were generated on the fresh site and reviewed by eye before committing. |
+| Vitest | jsdom (Node for the build-script tests), no WordPress | **49 tests in 10 files: pass** |
+| Playwright e2e (11 tests) | **Real WordPress, real browser** | **Pass** on both sites. A teardown step then deleted every page the run created; the page count before and after a full run was the same (56). |
+| Playwright visual (6 screenshots) | Real | **Pass** on both sites. The baselines were regenerated on a fresh site, with test-served fonts, and reviewed by eye before committing. They also pass with the system's Inter and Devanagari fonts hidden from fontconfig; with font pinning off, the same run fails by about 3%. |
 | Playwright accessibility (3 axe scans) | Real | **Pass**: no WCAG A/AA rule violations |
+| Translation template (`make-pot.mjs --check`) | — | Up to date, 949 strings. `msgfmt --check` passes. Cross-checked against GNU xgettext on the PHP sources: no string missing. |
 | `debug.log` after the full e2e run | Real | No PHP notices or warnings from the plugin |
 | Release ZIP (`scripts/package.mjs`) | — | Builds. Production vendor contains only the Plugin Update Checker; secret scan clean. |
 | `scripts/setup-wp-sqlite.sh` | — | Works **from local sources** (`WP_SOURCE_DIR`). The download path is **not run**, because wordpress.org is blocked in this sandbox. |
@@ -57,36 +58,43 @@ All suites ran on 2026-12-08 in the environment described in [TESTING.md](TESTIN
     - nonce URLs were escaped with `&amp;` when used from JS;
     - `wp_check_post_lock` was missing in REST.
 
+## Fixed after the first 0.1.0 build
+
+These were listed as known issues and are now fixed. Each fix has a test, and where possible I confirmed the test fails without the fix.
+
+1. **Custom breakpoints ignored by built-in widget CSS.** `Style\WidgetCss` serves those rules at the configured tablet and mobile widths. Tests: unit (`WidgetCssTest`), integration (rewritten CSS for custom breakpoints; no fixed widths left in `frontend.css`), e2e (form fields at 700 px stack with the default 767 px and not with a custom 600 px).
+2. **Phone rules in Desktop mode in a narrow editor window.** The editor no longer loads the unscoped rules. The e2e test sets a 760 px window in Desktop mode; it **fails with the old CSS** (fields stacked) and passes now.
+3. **Linked components followed the window, not the device.** `POST avb/v1/render` returns the component trees, and the canvas compiles them in device mode (integration test on the endpoint).
+4. **Google Maps loaded without consent.** It is now click-to-load (integration test for markup and filter; e2e test that no request reaches google.com before the click, and the frame loads after it).
+5. **e2e tests left pages behind.** The teardown deletes them. The first version of the teardown built a wrong URL under plain permalinks and treated the 404s as "already deleted". The page-count check caught it; it now accepts only `rest_post_invalid_id`.
+6. **Visual baselines tied to installed fonts** (the CI failure). Fonts are now served by the test; see TESTING.md.
+7. **The editor tablet baseline captured part of the inspector panel.** At 1440 px the tablet canvas is clipped by its scroller, and an element screenshot includes whatever covers the clipped part. Editor shots now use a 1600 px window, and the spec asserts that the whole canvas is visible.
+8. **No `.pot`, no lock file.** Both are generated and committed, and CI checks the `.pot`.
+
 ## Known issues and limitations
 
 | Area | Issue |
 | --- | --- |
-| Editor canvas | The theme's stylesheet is not loaded into the canvas (same-document rendering, not an iframe). Typography can differ from the frontend: system font in the editor vs. Manrope on the frontend in the visual baselines. |
-| Breakpoints | Built-in widget rules in `frontend.css` (news-grid fallback, form fields, menu collapse, CTA) use fixed 1024, 767 and 480 px and **ignore custom breakpoints**. Element styles do honour custom breakpoints. |
-| Editor canvas | If the editor *window* is narrower than 1024 px, those same `frontend.css` media rules also apply in Desktop mode. |
-| Linked components | In the editor, CSS for `template`-widget components is compiled server-side with media queries, so it follows the window rather than the selected device. The frontend is correct. |
+| Editor canvas | The theme's stylesheet is not loaded into the canvas (same-document rendering, not an iframe). Typography can differ from the frontend, for example the system font in the editor vs. the theme's Manrope on the frontend. |
+| Editor canvas | At a 1440 px window with both panels open, the canvas area is 769 px. The 768 px Tablet canvas plus its padding therefore scrolls sideways by about 23 px. It is fully reachable, just not fully visible at once. |
 | VSK News Core | Not integrated: its API was not available to verify, and the brief allows only verified APIs. Integration is through the `avb/news/views_meta_key` and `avb/posts/query_args` filters. |
-| Static analysis | PHPStan runs only in CI. |
-| Reproducibility | `composer.lock` is not committed. CI and the release packager resolve versions at build time. |
-| Visual tests in CI | Non-blocking until baselines generated in CI are reviewed and committed. I couldn't inspect the CI diff images (artifact downloads are blocked in this sandbox), so "fonts, not layout" is inferred from the identical image sizes and the font difference, not confirmed by eye. |
+| Static analysis | PHPStan runs only in CI. It can't be installed here: the sandbox refuses GitHub archive downloads without credentials. |
+| Dependencies | `composer.lock` was resolved on PHP 8.3. The runtime dependency (Plugin Update Checker 5.7) supports PHP 7.4+, while the dev tools (PHPUnit 11, PHPStan 2) need PHP 8.2+, so CI runs them on 8.3 only. |
 | Coverage gaps | Not tested: PHP 7.4/8.1 runtime, MySQL/MariaDB, multisite, Firefox/WebKit, RTL languages, other themes, page caches, translation plugins. |
 | Accessibility | Automated axe checks only. There has been no manual screen-reader or keyboard-only audit, so WCAG 2.2 AA conformance is **not claimed**. |
-| Performance | Not measured beyond bundle size: editor.js 129 KB (40 KB gzip), frontend.js 16.5 KB (5.8 KB gzip), frontend.css 28 KB (6.4 KB gzip). No Lighthouse runs, no budget. |
-| i18n | Strings are wrapped for the `advercio-visual-builder` text domain, but no `.pot` file or `languages/` folder is generated yet. |
+| Performance | Not measured beyond bundle size: editor.js 132 KB (41 KB gzip), frontend.js 17 KB (5.9 KB gzip), frontend.css 27.6 KB (6.3 KB gzip) plus 1.7 KB of breakpoint rules inline. No Lighthouse runs, no budget. |
+| i18n | The `.pot` is generated and checked, but no translation ships, and loading a translation has not been tested. Editor and admin JS strings need `wp i18n make-json` on a translated `.po`; the template references `assets/editor.js` / `assets/admin.js` for that. |
 | Forms | Email delivery is untested: the test site has no mail transport and the tests short-circuit `wp_mail`. |
-| Map widget | It embeds Google Maps without a consent step. |
-| Test data | The e2e tests leave the pages they create (the header template is removed). Run them on a throwaway site. |
+| Map widget | Consent is per page view: the visitor's click is not remembered. Sites with a consent manager should use the `avb/map/require_consent` filter. |
+| Test data | The e2e teardown deletes the pages a run creates, but a run that is killed part-way can leave pages or changed breakpoint settings. Use a throwaway site. |
 | Updates | The Plugin Update Checker integration is wired but has never been exercised against a real GitHub release. |
 
-## Commits on this branch (local only, not pushed)
+## Commits
 
-```
-762be30 Accessibility checks and fixes, widget search, plan and status
-111c535 Refuse over-limit saves, device-scoped widget CSS in the canvas, documentation
-1723c8b Add CI and release workflows, release packager, PHPStan config; portable visual baselines
-8805e7d Add Playwright e2e and visual suites; fix REST query URLs, editor device styles, heading inheritance
-0e23e3f Add Vitest suite, PHP/TS style parity fixture and ESLint; validate CSS in PHP compiler
-fd8c467 Add PHPUnit unit and real-WordPress integration suites; harden imports
-81ec05f Add editor UI, frontend runtime, theme builder admin app, styles and build
-7b3dbbe Scaffold plugin core: document engine, widgets, renderer, REST, theme builder, editor engine
-```
+See `git log` on `claude/happy-mayer-a3lomq`. The branch is pushed to GitHub; the `v0.1.0` tag is not (see Release below).
+
+## Release
+
+The release workflow (`.github/workflows/release.yml`) runs when a `v*` tag is pushed. It checks that the tag matches the plugin version and has a CHANGELOG entry, then builds the ZIP and creates a **draft** GitHub release.
+
+This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.1.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package.

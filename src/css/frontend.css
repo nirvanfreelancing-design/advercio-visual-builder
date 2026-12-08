@@ -76,6 +76,9 @@ a.avb-w-container { color: inherit; text-decoration: none; }
 .avb-audio-player { inline-size: 100%; }
 .avb-audio-title { margin: 0 0 6px; font-weight: 600; }
 .avb-map-frame { inline-size: 100%; min-block-size: 300px; border: 0; display: block; }
+.avb-map-consent { min-block-size: 300px; display: flex; flex-wrap: wrap; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: #f1f5f9; color: #334155; border-radius: 8px; }
+.avb-map-note { margin: 0; max-inline-size: 46ch; font-size: .9em; }
+.avb-map-link { color: inherit; font-size: .9em; }
 
 /* --------------------------------------------------------------- gallery */
 .avb-gallery-grid { display: grid; grid-template-columns: repeat(var(--avb-columns, 3), minmax(0, 1fr)); gap: var(--avb-gap, 12px); }
