@@ -1,6 +1,6 @@
 # Development status
 
-**Version:** 0.3.0 (no version tag is on GitHub yet; see Release) · **Branch:** `claude/happy-mayer-a3lomq`, [pull request #1](https://github.com/nirvanfreelancing-design/advercio-visual-builder/pull/1) into `main` · **Last updated:** 2026-12-08
+**Version:** 0.3.0, the **first public release** (not published yet; no tag or release exists on GitHub. See Release) · **Branch:** `claude/happy-mayer-a3lomq`, [pull request #1](https://github.com/nirvanfreelancing-design/advercio-visual-builder/pull/1) into `main` · **Last updated:** 2026-12-08
 
 Every result below was produced by actually running the suite. Anything not run is labelled **not run**.
 
@@ -126,4 +126,4 @@ See `git log` on `claude/happy-mayer-a3lomq`, or [pull request #1](https://githu
 
 The release workflow (`.github/workflows/release.yml`) runs when a `v*` tag is pushed. It checks that the tag matches the plugin version and has a CHANGELOG entry, then builds the ZIP and creates a **draft** GitHub release.
 
-This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.3.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package. The ZIPs sent earlier were labelled 0.1.0 and 0.2.0; 0.3.0 is higher, so sites that installed one of them will be offered 0.3.0 once it is published. The 0.2.0 release was never published, so there is no `v0.2.0` tag to push.
+This sandbox can push branches but not tags: the git proxy answers a tag push with HTTP 403. So `v0.3.0` must be pushed by a maintainer, or created on GitHub when drafting the release. Until then, the ZIP built locally by `node scripts/package.mjs --build` is the same package. 0.1.0 and 0.2.0 were internal builds (ZIPs sent for review), never published; if one was installed on a site, 0.3.0 is a higher version and will be offered as an update once published.

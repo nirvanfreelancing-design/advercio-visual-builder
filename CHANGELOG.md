@@ -6,15 +6,25 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [0.3.0] - 2026-12-08
 
-### Added
+**First public release.** Advercio Visual Builder is a drag-and-drop visual builder for WordPress:
+- a full-screen React editor with a live canvas, inline editing, undo/redo and device previews;
+- 67 widgets, including 18 for news sites;
+- a Theme Builder with display conditions;
+- dynamic content, forms, popups, and reusable templates and components;
+- support for multisite, right-to-left languages and keyboard-only use;
+- updates from GitHub releases.
+
+0.1.0 and 0.2.0 below were internal builds and were never published; together with this section they describe everything in this release. Tested on WordPress 6.8.2 with PHP 7.4 to 8.3, MySQL 5.7/8.0, MariaDB 10.6/10.11 and SQLite, in Chromium, Firefox and WebKit. Known limitations are listed in DEVELOPMENT_STATUS.md.
+
+### Added since 0.2.0
 - Classic themes: the editor canvas also loads the theme's `style.css` (parent and child), scoped to the canvas like the theme.json styles. Font faces and keyframes are kept, imports are dropped, and relative URLs are made absolute. Editor-only controls inside the canvas (empty state, drop zones) keep the editor's own styles.
 - Map widget: the visitor's consent is remembered for the tab (sessionStorage), and one click loads every map on the page.
 - Tests: the editor in a right-to-left admin; classic-theme canvas styles; the browser suites on a multisite network (locally and in CI).
 
-### Fixed
+### Fixed since 0.2.0
 - Right-to-left editor: the element toolbar sat at the element's left edge instead of its start (right) edge, and toasts were off centre.
 
-## [0.2.0] - 2026-12-08
+## [0.2.0] - 2026-12-08 (internal build, not published)
 
 ### Added
 - Multisite: network activation sets up every site, sites created later are set up automatically, and uninstall cleans every site of a network.
@@ -30,7 +40,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `uninstall.php` cleaned only the main site of a network; its description also did not match what it did.
 - The runtime smoke test checked the render endpoint against post 1 instead of its own page.
 
-## [0.1.0] - 2026-12-08 (pre-release)
+## [0.1.0] - 2026-12-08 (internal build, not published)
 
 ### Added
 - Versioned JSON document engine: stable IDs, validation, migrations (v0 → v1), size, depth and count limits.
