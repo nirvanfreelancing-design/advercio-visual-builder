@@ -162,7 +162,7 @@ a.avb-gallery-item:hover img { transform: scale(1.04); }
 
 /* --------------------------------------------------------------- pricing */
 .avb-pricing-card { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 32px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; text-align: center; block-size: 100%; }
-.avb-pricing-card .avb-badge { position: absolute; inset-block-start: -12px; inset-inline-start: 50%; transform: translateX(-50%); background: var(--avb-accent, #2563eb); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.avb-pricing-card .avb-badge { position: absolute; inset-block-start: -12px; inset-inline: 0; margin-inline: auto; inline-size: max-content; background: var(--avb-accent, #2563eb); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .avb-pricing-title { margin: 0; font-size: 1.25rem; }
 .avb-pricing-price { font-size: 2.75rem; font-weight: 800; line-height: 1; color: var(--avb-accent, inherit); }
 .avb-currency { font-size: .5em; vertical-align: super; }
@@ -354,6 +354,9 @@ a.avb-gallery-item:hover img { transform: scale(1.04); }
 .avb-popup--right { justify-content: flex-end; padding: 0; }
 .avb-popup--left .avb-popup-dialog, .avb-popup--right .avb-popup-dialog { block-size: 100%; max-block-size: 100vh; border-radius: 0; transform: translateX(-24px); }
 .avb-popup--right .avb-popup-dialog { transform: translateX(24px); }
+/* Left and right are physical sides, also in right-to-left documents. */
+.avb-popup--left:dir(rtl) { justify-content: flex-end; }
+.avb-popup--right:dir(rtl) { justify-content: flex-start; }
 .avb-popup-close { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; inline-size: 40px; block-size: 40px; border: 0; border-radius: 50%; background: rgba(15,23,42,.06); color: inherit; font-size: 24px; line-height: 1; cursor: pointer; z-index: 3; }
 .avb-popup-close:hover, .avb-popup-close:focus-visible { background: rgba(15,23,42,.14); }
 html.avb-popup-open { overflow: hidden; }

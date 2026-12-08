@@ -69,8 +69,10 @@ function tabs(root: ParentNode): void {
       const i = tabsList.indexOf(document.activeElement as HTMLButtonElement);
       if (i < 0) return;
       const vertical = list.getAttribute('aria-orientation') === 'vertical';
-      const next = vertical ? 'ArrowDown' : 'ArrowRight';
-      const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
+      // Right-to-left: the arrow keys follow the visual order (WAI-ARIA APG).
+      const rtl = isRtl(list);
+      const next = vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
+      const prev = vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
       let j = -1;
       if (e.key === next) j = (i + 1) % tabsList.length;
       else if (e.key === prev) j = (i - 1 + tabsList.length) % tabsList.length;
@@ -102,6 +104,11 @@ function accordions(root: ParentNode): void {
   });
 }
 
+/** Whether an element is laid out right-to-left (from `dir`/`direction`, inherited). */
+function isRtl(el: Element): boolean {
+  return getComputedStyle(el).direction === 'rtl';
+}
+
 /* ------------------------------------------------------------- carousel */
 
 function carousels(root: ParentNode): void {
@@ -111,17 +118,24 @@ function carousels(root: ParentNode): void {
     if (!track) return;
     const slides = () => Array.from(track.children) as HTMLElement[];
     if (slides().length < 2) return;
+    // Distance of a slide from the track's inline start, in either direction.
+    // (RTL scrollLeft runs from 0 down to negative values, so offsetLeft can't be used.)
+    const fromStart = (el: HTMLElement) => {
+      const t = track.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      return isRtl(track) ? t.right - r.right : r.left - t.left;
+    };
     const go = (i: number) => {
       const s = slides();
       const target = s[(i + s.length) % s.length];
-      track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: reduced() ? 'auto' : 'smooth' });
+      const d = fromStart(target);
+      track.scrollTo({ left: track.scrollLeft + (isRtl(track) ? -d : d), behavior: reduced() ? 'auto' : 'smooth' });
     };
     const current = () => {
       const s = slides();
-      const x = track.scrollLeft;
       let best = 0;
       s.forEach((el, i) => {
-        if (Math.abs(el.offsetLeft - track.offsetLeft - x) < Math.abs(s[best].offsetLeft - track.offsetLeft - x)) best = i;
+        if (Math.abs(fromStart(el)) < Math.abs(fromStart(s[best]))) best = i;
       });
       return best;
     };
@@ -160,8 +174,8 @@ function carousels(root: ParentNode): void {
       sync();
     }
     track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') go(current() + 1);
-      else if (e.key === 'ArrowLeft') go(current() - 1);
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (step) go(current() + (isRtl(track) ? -step : step));
       else return;
       e.preventDefault();
     });
@@ -377,8 +391,10 @@ function openLightbox(items: HTMLAnchorElement[], index: number): void {
     show();
   };
   lb.onkeydown = (e) => {
-    if (e.key === 'ArrowRight') (lb.querySelector('.avb-lb-next') as HTMLButtonElement).click();
-    else if (e.key === 'ArrowLeft') (lb.querySelector('.avb-lb-prev') as HTMLButtonElement).click();
+    const forward = isRtl(lb) ? 'ArrowLeft' : 'ArrowRight';
+    const back = isRtl(lb) ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === forward) (lb.querySelector('.avb-lb-next') as HTMLButtonElement).click();
+    else if (e.key === back) (lb.querySelector('.avb-lb-prev') as HTMLButtonElement).click();
   };
   const opener = items[index];
   lb.onclose = () => opener.focus();
