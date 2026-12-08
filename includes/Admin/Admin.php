@@ -105,7 +105,8 @@ final class Admin {
 	 * @param int $post_id Post ID.
 	 */
 	public static function enable_url( int $post_id ): string {
-		return wp_nonce_url( admin_url( 'admin.php?action=avb_enable&post=' . $post_id ), 'avb_enable_' . $post_id );
+		// Raw (unescaped) URL: callers escape for their context (esc_url for HTML, JSON for scripts).
+		return add_query_arg( '_wpnonce', wp_create_nonce( 'avb_enable_' . $post_id ), admin_url( 'admin.php?action=avb_enable&post=' . $post_id ) );
 	}
 
 	/**
@@ -246,7 +247,7 @@ final class Admin {
 				wp_enqueue_style( 'avb-admin', AVB_URL . 'assets/admin.css', array(), AVB_VERSION );
 				wp_enqueue_script( 'avb-admin', AVB_URL . 'assets/admin.js', array( 'react', 'react-dom', 'wp-i18n' ), AVB_VERSION, true );
 				$config              = self::shared_config();
-				$config['newPageUrl'] = wp_nonce_url( admin_url( 'admin.php?action=avb_new_page' ), 'avb_new_page' );
+				$config['newPageUrl'] = add_query_arg( '_wpnonce', wp_create_nonce( 'avb_new_page' ), admin_url( 'admin.php?action=avb_new_page' ) );
 				unset( $config['widgets'] );
 				wp_add_inline_script( 'avb-admin', 'window.avbAdminConfig = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
 			}

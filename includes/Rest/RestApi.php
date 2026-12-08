@@ -337,6 +337,9 @@ final class RestApi {
 		$post = get_post( $id );
 		$doc  = Repository::load( $id ) ?? Document::empty( self::doc_type( $post ) );
 		$auto = Repository::get_autosave( $id, get_current_user_id() );
+		if ( ! function_exists( 'wp_check_post_lock' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/post.php';
+		}
 		$lock = wp_check_post_lock( $id );
 		return rest_ensure_response(
 			array(
